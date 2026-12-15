@@ -58,7 +58,7 @@ def wall_with_openings(p0, p1, openings, z0, H, t, inward, frame=0.06):
     L = float(np.linalg.norm(p1 - p0))
     out = {"wall": [], "glass": [], "frame": [], "door": []}
     ops = sorted(openings, key=lambda o: o["offset"])
-    cur = 0.0
+    cur = t  # corner square belongs to the previous wall: no overlapping faces
     for o in ops:
         a, b = o["offset"], o["offset"] + o["width"]
         s, h = o["sill"], o["sill"] + o["height"]
@@ -118,11 +118,13 @@ def build(b):
             tin = "left" if is_ccw(tp) else "right"
             ring = Polygon(poly).exterior
             ph = lv["terrace"]["parapet"]
-            for p0, p1 in edges(tp):
-                mid = Point((p0 + p1) / 2)
-                if ring.distance(mid) < 1e-6:
+            E = edges(tp)
+            keep = [ring.distance(Point((p0 + p1) / 2)) > 1e-6 for p0, p1 in E]
+            for k, (p0, p1) in enumerate(E):
+                if not keep[k]:
                     continue
-                add(name, "parapet", box_on_edge(p0, p1, 0, 0.2, 0, 0.2, ze, ze + ph, tin))
+                u0 = 0.2 if keep[k - 1] else 0.0
+                add(name, "parapet", box_on_edge(p0, p1, u0, float(np.linalg.norm(p1 - p0)), 0, 0.2, ze, ze + ph, tin))
     top = levels[-1]
     ztop = top["elevation"] + top["height"]
     add("roof", "slab", extrude(top["outline"], ztop, ztop + st))
@@ -130,7 +132,7 @@ def build(b):
     if rp > 0:
         inward = "left" if is_ccw(top["outline"]) else "right"
         for p0, p1 in edges(top["outline"]):
-            add("roof", "parapet", box_on_edge(p0, p1, 0, float(np.linalg.norm(p1 - p0)), 0, 0.2,
+            add("roof", "parapet", box_on_edge(p0, p1, 0.2, float(np.linalg.norm(p1 - p0)), 0, 0.2,
                                                ztop + st, ztop + st + rp, inward))
     merged = {}
     for g, cats in groups.items():

@@ -71,6 +71,17 @@ def check(b, groups, glb_bounds=None):
         # count glazing pieces = connected components in glass + door meshes
         n_model = sum(len(g[c].split(only_watertight=False)) for c in ("glass", "door") if c in g)
         r(f"{lv['name']}: teshiklar soni", n_data == n_model, f"model {n_model} / chizma {n_data}")
+    # parapets: plan length of the built parapet = expected run (terrace open edges + roof perimeter)
+    for i, lv in enumerate(levels):
+        if "terrace" not in lv:
+            continue
+        ring = Polygon(lv["outline"]).exterior
+        exp = sum(float(np.linalg.norm(p1 - p0)) for p0, p1 in edges(lv["terrace"]["polygon"])
+                  if ring.distance(Point((p0 + p1) / 2)) > 1e-6)
+        m = groups[f"L{i}"]["parapet"]
+        got = m.volume / (0.2 * lv["terrace"]["parapet"]) + 0.2 * 0  # length along centre = volume / (thickness*height)
+        r(f"{lv['name']}: terrasa parapeti uzunligi", abs(got - exp) < 0.5,
+          f"model {got:.2f} m / chizma {exp:.2f} m (burchaklarda 0.2 m farq mumkin)")
     for a in b["meta"].get("assumptions", []):
         r("Taxmin", True, a, kind="assumption")
     return res

@@ -1,7 +1,7 @@
 {
  "summary": {
-  "passed": 38,
-  "total": 38,
+  "passed": 39,
+  "total": 39,
   "assumptions": [
    "Butun bino namunaviy: o'lchamlar chizmadan emas, sinov uchun tanlangan.",
    "Devor qalinligi 0.30 m, yopma 0.25 m deb olingan.",
@@ -211,6 +211,12 @@
    "name": "2-qavat: teshiklar soni",
    "ok": true,
    "detail": "model 8 / chizma 8",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat: terrasa parapeti uzunligi",
+   "ok": true,
+   "detail": "model 15.60 m / chizma 16.00 m (burchaklarda 0.2 m farq mumkin)",
    "kind": "check"
   },
   {
