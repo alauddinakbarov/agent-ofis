@@ -8,7 +8,7 @@ BR = 'origin/claude/project-thread-dam6du'; P = 'ALAUDDIN_AI_HOLDING/05_NEGA_SHU
 B = '/Applications/Blender.app/Contents/MacOS/Blender'
 OUT = os.environ.get('AGENT_OUT', W + '/out'); os.makedirs(W + '/renders', exist_ok=True); os.makedirs(OUT, exist_ok=True)
 subprocess.run(['git', '-C', D, 'fetch', 'origin', 'claude/project-thread-dam6du'], check=True)
-for f in ('ns04.py', 'shots_v4.json', 'build_ae4.py', 'timing_v4.json'):
+for f in ('ns04.py', 'shots_v4.json', 'build_ae4.py', 'overlay_v4.json'):
     r = subprocess.run(['git', '-C', D, 'show', BR + ':' + P + f], capture_output=True)
     if r.returncode == 0: open(W + '/' + f, 'wb').write(r.stdout)
 for f in ('mix_v4.flac',):
@@ -48,3 +48,24 @@ else:
         for i, im in enumerate(ims): sheet.paste(im, (216 * (i % 7), 384 * (i // 7)))
         sheet.save(OUT + '/ns_v4_kadrlar.jpg', quality=85)
     except Exception as ex: print('sheet', ex)
+
+# ---- After Effects montaj (NS_AE=1): jsx yaratish -> AE (osascript DoScript, uzun timeout) -> natija AGENT_OUT ga ----
+if os.environ.get('NS_AE'):
+    import glob
+    missing = [s['shot'] for s in SH if len(glob.glob('%s/renders/%s/f_*.png' % (W, s['shot']))) < s['frames']]
+    if missing:
+        print('AE to\'xtatildi, renderi to\'liq emas:', missing); log.write('AE skip, missing %s\n' % missing)
+    else:
+        os.makedirs(W + '/ae', exist_ok=True); os.makedirs(W + '/out', exist_ok=True)
+        jsx = W + '/ae/NS01_v4.jsx'
+        subprocess.run(['python3', W + '/build_ae4.py', W + '/overlay_v4.json', jsx, W], check=True)
+        apps = sorted(glob.glob('/Applications/Adobe After Effects */Adobe After Effects *.app'))
+        app = os.path.basename(apps[-1])[:-4] if apps else 'Adobe After Effects 2027'
+        t0 = time.time()
+        r = subprocess.run(['osascript', '-e', 'with timeout of 7200 seconds\ntell application "%s" to DoScript "$.evalFile(\\"%s\\")"\nend timeout' % (app, jsx)], capture_output=True, text=True)
+        bl = open(W + '/ae/build_log.txt').read() if os.path.exists(W + '/ae/build_log.txt') else ''
+        msg = 'AE %s rc=%d %.0fs %s | %s' % (app, r.returncode, time.time() - t0, r.stderr[-300:], bl[-600:])
+        print(msg); log.write(msg + '\n'); log.flush()
+        mp4 = W + '/out/NS01_v4.mp4'
+        if os.path.exists(mp4):
+            shutil.copy(mp4, OUT + '/NS01_v4_AE.mp4')
