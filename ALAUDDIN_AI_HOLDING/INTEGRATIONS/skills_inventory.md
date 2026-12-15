@@ -1,0 +1,29 @@
+# Skill inventari — 2026-12-15 (bulut sessiyasiga sinxronlangan)
+
+Manba: claude.ai'dagi sinxron skill'lar. MacBook'dagi Desktop skill papkasi, ~/.claude, ~/.agents va Keyframes Full Visual paketi O'QILMADI (Mac ulanmagan).
+
+## Alauddinning o'z skill'lari (holding skill'lari ularga tayanadi)
+
+| Skill | Tavsif | Qaysi holding skill'i ishlatadi |
+|---|---|---|
+| temur-buyruq | Use when Aladdin gives Temur (Agent Ofis CEO) any new project or task in the Claude app: ask up to 10 multiple… | temur-holding-ceo |
+| agent-ofis | Run the user's 25-agent virtual company 'Agent Ofis' with Uzbek-named roles (Temur, Dilshod, Laylo...). Use wh… | temur-holding-ceo |
+| agent-ofis-n8n-boshqaruv | Use when a task should run through Alauddin's n8n Agent Ofis: sending a brief to Temur, generating reference-b… | automation-lab-engineer, temur |
+| bir-martada-tushunish | Use when Alauddin gives a task with a reference (video, reel, screenshot, site, photo) or says 'xuddi shunaqa'… | temur-holding-ceo |
+| mcp-ornatuvchi | Use when Alauddin asks to set up, install or connect MCP servers (Revit, Rhino, Archicad, AutoCAD, Blender, Ad… | automation-lab-engineer, temur |
+| bu-nimadan-yasalgan-video | Use when making a \Bu nimadan yasalgan?\ short: an Uzbek, phrase-by-phrase animated tech explainer (3D teardow… | bu-nimadan-yasalgan-production |
+| pc-video-fon-tizimi | Use when making any Blender PC-build tutorial scene: the per-step living background system (black base, tinted… | bu-nimadan-yasalgan-production |
+| sochniy-video-darajasi | Use when making or upgrading any explainer reel (Bu nimadan yasalgan, Nega shunday): the detail-density checkl… | bny, nega-shunday |
+| nega-shunday-reels-qoidalari | Use when making any 'Nega shunday?' physics Reels (script, frame list, 2D/3D scenes, render, posting): Alauddi… | nega-shunday-physics |
+| hasan-aka-ukalar-video-qoidalari | Use when making any 'Hasan va aka-ukalar' kids' episode (script, song, shots, montage, posting): Alauddin's st… | hasan-aka-ukalar-studio |
+| chizmadan-renderga | Use for architecture visualisation from drawings: floor-plan PDFs to an accurate Blender model, real surroundi… | ai-architecture-studio, sxf |
+| sayt-dizayn-didi | Use when building, restyling or reviewing a landing or company site so it does not look templated or 'AI-made'… | sxf-house-studio |
+| scroll-tur-sayt | Use when building a reel-style real-estate or product site: full-screen scroll tour of photoreal stills, floor… | sxf-house-studio |
+
+## Sotib olingan / tashqi skill paketlari (sinxronlangan)
+
+ai-video-director, anatomy, anima, animate, auto-editor, auto-editor-export, auto-editor-transcribe, banner-design, brand, cold-script, davinci-resolve-editor, design-system, diagram-design, everygen-video, factory, famous-ig-carousel, find-skills, grilling, handoff, humanizer, hyperframes, hyperframes-cli, impeccable, instagram-content-growth, machine, manim-video, media-use, remotion-best-practices, remotion-captions, remotion-create, remotion-render, research, reverse-any-video, seecode, teach, teardown, to-questionnaire, ui-styling, ui-ux-pro-max, video-use, wait-what, web-motion-design-kit, 
+
+Plagin to'plamlari: social-media-skills (~100), zizi-skills, superpowers, small-business, marketing, engineering, productivity, code-modernization, unity, unreal-engine, frontend-design.
+
+⚠️ "Keyframes Full Visual" nomli paket sinxron ro'yxatda topilmadi. U Mac'da bo'lsa — Mac ulanganda audit qilinadi.

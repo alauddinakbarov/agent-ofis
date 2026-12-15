@@ -1,0 +1,17 @@
+# TEMUR — AI Holding — Claude Code ko'rsatmasi
+
+Loyiha: `temur` · Egasi: Alauddin · Til: o'zbek (lotin), kod va dastur nomlari inglizcha.
+
+## Majburiy o'qish tartibi
+1. `PROJECT.md` (missiya va brend), `brand/` (brend kartasi — qat'iy).
+2. `STATUS.md` va `TASKS.md` (hozirgi holat; ishni takrorlama).
+3. `QUALITY_STANDARDS.md` + `../SHARED_SKILLS/quality-control/SKILL.md`.
+4. Loyiha skill'i: `.claude/skills/temur-holding-ceo/SKILL.md`.
+
+## Qoidalar
+- Ijro protokoli: Understand → Audit → Research → Plan → Design → Build → Test → Review → Fix → Validate → Deliver → Document.
+- Har topshiriq: `project_id`, `run_id`, `status`, `inputs`, `outputs`, `acceptance_criteria` (`../00_TEMUR/schemas/task.schema.json`).
+- Pul, pullik generatsiya, nashr, production workflowni yoqish — faqat egasining aniq "ha"si bilan.
+- Maxfiy kalit chatga, faylga, gitga yozilmaydi. Mavjud fayllar ruxsatsiz o'chirilmaydi/ko'chirilmaydi.
+- Render qilinmagan video, ishlatilmagan kod, tekshirilmagan integratsiya "tayyor" deyilmaydi.
+- Mavjud skill'lar: temur-buyruq, agent-ofis, agent-ofis-n8n-boshqaruv, bir-martada-tushunish.

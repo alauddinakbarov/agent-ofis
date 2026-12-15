@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ALAUDDIN AI HOLDING task",
+  "type": "object",
+  "required": ["project_id", "run_id", "title", "status", "inputs", "outputs", "acceptance_criteria", "approvals", "history"],
+  "properties": {
+    "project_id": {"enum": ["temur", "automation-lab", "sxf-house", "ai-architecture", "bu-nimadan-yasalgan", "nega-shunday", "1618-frames", "hasan-va-aka-ukalar"]},
+    "run_id": {"type": "string", "pattern": "^[a-z0-9-]+-\\d{8}-\\d{4}-[a-z0-9-]+$"},
+    "title": {"type": "string", "minLength": 3},
+    "status": {"enum": ["new", "planned", "in_progress", "blocked", "awaiting_approval", "review", "done", "failed", "cancelled"]},
+    "inputs": {"type": "object"},
+    "outputs": {"type": "array", "items": {"type": "object", "required": ["path"], "properties": {"path": {"type": "string"}, "qc": {"type": "string"}}}},
+    "acceptance_criteria": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["text", "met"], "properties": {"text": {"type": "string"}, "met": {"type": "boolean"}, "evidence": {"type": "string"}}}},
+    "approvals": {"type": "array", "items": {"type": "object", "required": ["what", "status"], "properties": {"what": {"type": "string"}, "cost": {"type": "string"}, "status": {"enum": ["needed", "granted", "denied"]}}}},
+    "history": {"type": "array"}
+  }
+}

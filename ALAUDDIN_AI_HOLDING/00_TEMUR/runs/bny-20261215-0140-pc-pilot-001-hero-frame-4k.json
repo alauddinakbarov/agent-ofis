@@ -1,0 +1,41 @@
+{
+  "project_id": "bu-nimadan-yasalgan",
+  "run_id": "bny-20261215-0140-pc-pilot-001-hero-frame-4k",
+  "title": "PC pilot 001 hero frame 4K",
+  "status": "new",
+  "inputs": {
+    "format": "3840x2160",
+    "engine": "Blender 5.3 Cycles",
+    "brand": "VELTRON"
+  },
+  "outputs": [],
+  "acceptance_criteria": [
+    {
+      "text": "3840x2160 PNG render mavjud va ochiladi",
+      "met": false,
+      "evidence": ""
+    },
+    {
+      "text": "qc_check hero-4k PASS",
+      "met": false,
+      "evidence": ""
+    },
+    {
+      "text": "Vizual korik: fotoreal materiallar, kontakt soyalar, 100% cropda shovqin/firefly yoq",
+      "met": false,
+      "evidence": ""
+    },
+    {
+      "text": "9:16 markaziy crop ham ishlaydi",
+      "met": false,
+      "evidence": ""
+    }
+  ],
+  "approvals": [],
+  "history": [
+    {
+      "t": "2026-12-15T01:40",
+      "event": "created"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "owner": "Alauddin",
+  "updated": "2026-12-15",
+  "projects": [
+    {"id": "temur", "dir": "00_TEMUR", "name": "TEMUR — AI Holding", "skill": "temur-holding-ceo",
+     "mission": "Holdingning boshqaruv markazi: topshiriqlarni qabul qiladi, loyihaga yo'naltiradi, run_id beradi, sifat darvozasini nazorat qiladi va hisobot yuritadi.",
+     "channels": [], "n8n": ["0KuWuNEMdH802MVz"], "existing_skills": ["temur-buyruq", "agent-ofis", "agent-ofis-n8n-boshqaruv", "bir-martada-tushunish"]},
+    {"id": "automation-lab", "dir": "01_AUTOMATION_LAB", "name": "Automation Lab", "skill": "automation-lab-engineer",
+     "mission": "n8n workflowlar, MCP integratsiyalar, Mac navbati, skriptlar va testlar: holdingning texnik infratuzilmasi.",
+     "channels": [], "n8n": ["CaEMkNf3uzoI3pUY", "08EL7IgI24PGAqjr", "TaFA2merRpIg7A1J"], "existing_skills": ["agent-ofis-n8n-boshqaruv", "mcp-ornatuvchi"]},
+    {"id": "sxf-house", "dir": "02_SXF_HOUSE", "name": "SXF HOUSE", "skill": "sxf-house-studio",
+     "mission": "Toshkentdagi qurilish kompaniyasi (xususiy uylar) uchun vizualizatsiya, sayt, marketing materiallari va smeta.",
+     "channels": [], "n8n": ["YAjlFJPcBuz4RF3s", "U2fMnJzQ7QddpCRX", "6rOuPDDXDemChAxA"], "existing_skills": ["chizmadan-renderga", "sayt-dizayn-didi", "scroll-tur-sayt"]},
+    {"id": "ai-architecture", "dir": "03_AI_ARCHITECTURE", "name": "AI Architecture Studio", "skill": "ai-architecture-studio",
+     "mission": "Chizmadan aniq 3D model, OSM muhit, Cycles render va geometriyani saqlovchi fotoreal bosqich.",
+     "channels": [], "n8n": ["U2fMnJzQ7QddpCRX", "YAjlFJPcBuz4RF3s"], "existing_skills": ["chizmadan-renderga"]},
+    {"id": "bu-nimadan-yasalgan", "dir": "04_BU_NIMADAN_YASALGAN", "name": "Bu nimadan yasalgan?", "skill": "bu-nimadan-yasalgan-production",
+     "mission": "O'zbekcha (va EN 'What Is It Made Of?') qurilma ichini ochib ko'rsatuvchi premium 3D explainer va PC yig'ish videolari.",
+     "channels": ["YouTube: Bu nimadan yasalgan?", "YouTube: What Is It Made Of?", "Instagram: nimadanyasalgan", "Instagram: whatsinside"],
+     "n8n": ["CY4n4skYO6i3tkjL", "nV8MwVDRJd5zMWVC", "LCHFCwuuzIPyjWpA"], "existing_skills": ["bu-nimadan-yasalgan-video", "pc-video-fon-tizimi", "sochniy-video-darajasi"]},
+    {"id": "nega-shunday", "dir": "05_NEGA_SHUNDAY", "name": "Nega shunday?", "skill": "nega-shunday-physics",
+     "mission": "Instagram @nega_shunday_fizika: qog'ozda chizilgan uslubdagi 1:1 fizika Reels, manbali faktlar.",
+     "channels": ["Instagram: @nega_shunday_fizika"], "n8n": ["FwCmbDK9TkjipLjB", "whRjL2H6M6fAXr87"], "existing_skills": ["nega-shunday-reels-qoidalari", "sochniy-video-darajasi"]},
+    {"id": "1618-frames", "dir": "06_1618_FRAMES", "name": "1618 Frames", "skill": "frames-1618-art",
+     "mission": "Instagram @1618.frames_: oltin nisbat (phi) mavzusidagi AI-art Reels va Story, inglizcha.",
+     "channels": ["Instagram: @1618.frames_"], "n8n": ["FwCmbDK9TkjipLjB"], "existing_skills": []},
+    {"id": "hasan-va-aka-ukalar", "dir": "07_HASAN_VA_AKA_UKALAR", "name": "Hasan va aka-ukalar", "skill": "hasan-aka-ukalar-studio",
+     "mission": "Bolalar YouTube kanali @hasanvaakaukalar, rukn 'Bu nimadan tayyorlanadi?': qo'shiq-video epizodlar, 4K.",
+     "channels": ["YouTube: @hasanvaakaukalar"], "n8n": ["RfyTKgdBQfZx0Wvs"], "existing_skills": ["hasan-aka-ukalar-video-qoidalari"]}
+  ]
+}

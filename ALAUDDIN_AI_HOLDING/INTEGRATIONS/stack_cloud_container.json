@@ -1,0 +1,107 @@
+[
+  {
+    "tool": "blender",
+    "found": false,
+    "path": "",
+    "version": "",
+    "purpose": "3D model, Cycles render (BNY, Nega shunday, Arxitektura)"
+  },
+  {
+    "tool": "bpy (python module)",
+    "found": true,
+    "path": "python import",
+    "version": "",
+    "purpose": "Blender headless render without GUI (bulut)"
+  },
+  {
+    "tool": "freecad",
+    "found": false,
+    "path": "",
+    "version": "",
+    "purpose": "Parametrik CAD (Arxitektura, SXF)"
+  },
+  {
+    "tool": "ffmpeg",
+    "found": true,
+    "path": "/usr/bin/ffmpeg",
+    "version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+    "purpose": "Video yig'ish, kodlash, QC"
+  },
+  {
+    "tool": "ffprobe",
+    "found": true,
+    "path": "/usr/bin/ffprobe",
+    "version": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+    "purpose": "Video metama'lumot, QC"
+  },
+  {
+    "tool": "python3",
+    "found": true,
+    "path": "/usr/local/bin/python3",
+    "version": "Python 3.13.18",
+    "purpose": "Skriptlar"
+  },
+  {
+    "tool": "node",
+    "found": true,
+    "path": "/opt/node22/bin/node",
+    "version": "v22.23.5",
+    "purpose": "Remotion, Three.js, HyperFrames"
+  },
+  {
+    "tool": "npx",
+    "found": true,
+    "path": "/opt/node22/bin/npx",
+    "version": "10.9.9",
+    "purpose": "Remotion/HyperFrames CLI"
+  },
+  {
+    "tool": "git",
+    "found": true,
+    "path": "/usr/bin/git",
+    "version": "git version 2.43.0",
+    "purpose": "Versiya nazorati"
+  },
+  {
+    "tool": "gh",
+    "found": true,
+    "path": "/usr/local/bin/gh",
+    "version": "gh version 2.89.0 (2026-03-26)",
+    "purpose": "GitHub API"
+  },
+  {
+    "tool": "imagemagick",
+    "found": true,
+    "path": "/usr/bin/convert",
+    "version": "Version: ImageMagick 6.9.12-98 Q16 x86_64 18038 https://legacy.imagemagick.org",
+    "purpose": "Rasm konvert, kontakt varaq"
+  },
+  {
+    "tool": "chromium",
+    "found": true,
+    "path": "/opt/pw-browsers/chromium",
+    "version": "Google Chrome for Testing 158.0.8127.88",
+    "purpose": "Three.js/WebGL headless render, skrinshot"
+  },
+  {
+    "tool": "davinci resolve",
+    "found": false,
+    "path": "",
+    "version": "",
+    "purpose": "Rang va montaj (qo'lda)"
+  },
+  {
+    "tool": "after effects",
+    "found": false,
+    "path": "",
+    "version": "",
+    "purpose": "Nega shunday/Hasan yakuniy montaj"
+  },
+  {
+    "tool": "twinmotion",
+    "found": false,
+    "path": "",
+    "version": "",
+    "purpose": "Arxitektura real-time vizualizatsiya"
+  }
+]
