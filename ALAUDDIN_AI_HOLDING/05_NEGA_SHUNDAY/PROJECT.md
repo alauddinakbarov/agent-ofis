@@ -1,7 +1,7 @@
 # Nega shunday? — ilmiy media studiya
 
 **Missiya:** murakkab "nega?" savollariga oddiy, qiziqarli va ilmiy ishonchli qisqa videolar orqali o'zbek tilida javob berish.
-**Sohalar (2026-12-15 dan):** inson organizmi, tabiat, hayvonlar, fizika, kimyo, koinot, texnologiyalar, psixologiya, kundalik hayot hodisalari. (Handle va brend kartasidagi "fizika" nomi bo'yicha egasining qarori kutilmoqda — `DECISIONS.md`.)
+**Sohalar (2026-12-15 dan):** inson organizmi, tabiat, hayvonlar, fizika, kimyo, koinot, texnologiyalar, psixologiya, kundalik hayot hodisalari. Handle @nega_shunday_fizika qoladi (egasi qarori, 2026-12-15).
 
 ## Kanallar
 Hozir faqat Instagram @nega_shunday_fizika ulangan. YouTube/TikTok/Facebook/Telegram — topilmadi (`PROFILE_REGISTRY.json`).

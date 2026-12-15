@@ -59,14 +59,6 @@ PASS existing file preserved
 PASS mac_job good script -> JSON
 PASS mac_job rejects no AGENT_OUT
 PASS mac_job rejects secret
-Traceback (most recent call last):
-  File "/home/user/agent-ofis/ALAUDDIN_AI_HOLDING/01_AUTOMATION_LAB/scripts/check_stack.py", line 63, in <module>
-    main()
-    ~~~~^^
-  File "/home/user/agent-ofis/ALAUDDIN_AI_HOLDING/01_AUTOMATION_LAB/scripts/check_stack.py", line 57, in main
-    print(txt)
-    ~~~~~^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
 PASS check_stack runs
 == 02_SXF_HOUSE/.claude/skills/sxf-house-studio/tests/run_tests.sh
 PASS compare_sheet layout and content
