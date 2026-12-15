@@ -1,7 +1,7 @@
 {
  "summary": {
-  "passed": 35,
-  "total": 35,
+  "passed": 38,
+  "total": 38,
   "assumptions": [
    "Butun bino namunaviy: o'lchamlar chizmadan emas, sinov uchun tanlangan.",
    "Devor qalinligi 0.30 m, yopma 0.25 m deb olingan.",
@@ -230,6 +230,24 @@
    "ok": true,
    "detail": "Parapet balandligi 1.05 m deb olingan.",
    "kind": "assumption"
+  },
+  {
+   "name": "GLB fayl qayta o'lchandi: X",
+   "ok": true,
+   "detail": "GLB 12.00 m / chizma 12.00 m",
+   "kind": "check"
+  },
+  {
+   "name": "GLB fayl qayta o'lchandi: Y",
+   "ok": true,
+   "detail": "GLB 10.00 m / chizma 10.00 m",
+   "kind": "check"
+  },
+  {
+   "name": "GLB fayl qayta o'lchandi: Z",
+   "ok": true,
+   "detail": "GLB 7.60 m / chizma 7.60 m",
+   "kind": "check"
   },
   {
    "name": "Fasad derazalari: Path.closed = true",

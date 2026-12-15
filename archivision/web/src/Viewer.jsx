@@ -36,7 +36,6 @@ export default function Viewer({ src, levels }) {
     Object.assign(sun.shadow.camera, { left: -25, right: 25, top: 25, bottom: -25 })
     scene.add(sun)
     const root = new THREE.Group()
-    root.rotation.x = -Math.PI / 2
     scene.add(root)
 
     let frame = 0
@@ -69,7 +68,7 @@ export default function Viewer({ src, levels }) {
       setExplode: (v) => {
         Object.entries(groups).forEach(([k, ms]) => {
           const i = k === 'roof' ? (levels + 1) : k.startsWith('L') ? +k.slice(1) + 1 : 0
-          ms.forEach((m) => { m.position.z = k === 'ground' ? 0 : i * v })
+          ms.forEach((m) => { m.position.y = k === 'ground' ? 0 : i * v })
         }); request()
       },
       setHidden: (h) => { Object.entries(groups).forEach(([k, ms]) => ms.forEach((m) => { m.visible = !h[k] })); request() },

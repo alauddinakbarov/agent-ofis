@@ -152,5 +152,7 @@ def to_scene(groups, explode=0.0):
             mm.visual = trimesh.visual.TextureVisuals(material=mat)
             if explode:
                 mm.apply_translation([0, 0, gi * explode])
+            # glTF is Y-up: (x, y, z) -> (x, z, -y)
+            mm.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))
             sc.add_geometry(mm, node_name=f"{g}:{cat}", geom_name=f"{g}:{cat}")
     return sc

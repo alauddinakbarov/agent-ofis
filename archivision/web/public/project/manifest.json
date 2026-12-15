@@ -85,7 +85,7 @@
    "n": 5,
    "title": "Asl chizma bilan solishtirish",
    "status": "done",
-   "note": "Geometry Lock 35/35"
+   "note": "Geometry Lock 38/38"
   },
   {
    "n": 6,
@@ -125,8 +125,8 @@
   }
  ],
  "lock": {
-  "passed": 35,
-  "total": 35,
+  "passed": 38,
+  "total": 38,
   "assumptions": [
    "Butun bino namunaviy: o'lchamlar chizmadan emas, sinov uchun tanlangan.",
    "Devor qalinligi 0.30 m, yopma 0.25 m deb olingan.",

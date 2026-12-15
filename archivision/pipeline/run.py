@@ -78,6 +78,17 @@ def main(src, out):
 
     # Geometry Lock
     res = check(b, groups)
+    # re-read the exported GLB and measure it (glTF Y-up -> back to Z-up)
+    gl = trimesh.load(os.path.join(out, "model.glb"))
+    gb = [g for n, g in gl.geometry.items() if not n.startswith("ground")]
+    lo = np.min([g.bounds[0] for g in gb], axis=0)
+    hi = np.max([g.bounds[1] for g in gb], axis=0)
+    ref = {r["name"]: r for r in res}
+    for nm, axis, k in (("Model gabariti X (en)", 0, "X"), ("Model gabariti Y (chuqurlik)", 2, "Y"), ("Model balandligi (parapet bilan)", 1, "Z")):
+        exp = float(ref[nm]["detail"].split("chizma ")[1].split(" m")[0])
+        got = float(hi[axis] - lo[axis]) if k != "Z" else float(hi[axis])
+        res.append({"name": f"GLB fayl qayta o'lchandi: {k}", "ok": abs(got - exp) < 0.02,
+                    "detail": f"GLB {got:.2f} m / chizma {exp:.2f} m", "kind": "check"})
     elev, paths = D.elevation_svg(b)
     closed = D.validate_closed_paths(paths)
     res.append({"name": "Fasad derazalari: Path.closed = true", "ok": all(c["closed"] for c in closed),
