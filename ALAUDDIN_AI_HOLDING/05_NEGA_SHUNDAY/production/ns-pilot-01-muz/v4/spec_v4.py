@@ -64,7 +64,7 @@ LABELS = [
     ("S3", "cube", "01", "muz — qattiq jism", (300, 560), 6, INK),
     ("S4", "cube", "02", "muz — suzadi", (780, 560), 6, RED),
     ("S6", "wl", "01", "suv sathi", (860, 600), 8, RED),
-    ("S9", "O", "O", "kislorod", (300, 1150), 8, RED),
+    ("S9", "O", "O", "kislorod", (260, 1380), 8, RED),
     ("S9", "H1", "H", "vodorod", (850, 600), 16, INK),
     ("S9", "H2", "H", "vodorod", (230, 600), 22, INK),
     ("S11", "c", "01", "zich: oraliq kichik", (760, 560), 10, RED),
@@ -104,8 +104,8 @@ text("S18b", 40, "F = siqib chiqarilgan suv og'irligi", "S", 44, INK, [540, 1180
 text("S19b", 20, "muz suzadi", "B", 72, RED, [540, 1160], box=RED)
 text("S20b", 6, "?", "B", 260, RED, [540, 760])
 text("S20b", 12, "Agar muz og'ir bo'lsa...", "S", 46, INK, [540, 1170])
-text("S21", 12, "NEGA SHUNDAY?", "B", 120, INK, [540, 1240])
-text("S21", 18, "Javobingizni izohda yozing", "S", 48, RED, [540, 1310])
+text("S21", 12, "NEGA SHUNDAY?", "B", 120, INK, [540, 1520])
+text("S21", 18, "Javobingizni izohda yozing", "S", 48, RED, [540, 1590])
 SOURCES = {"S5": "Manba: USGS", "S6": "Manba: USGS (~90% suv ostida)", "S7": "Manba: USGS",
            "S13a": "Manba: HyperPhysics — ochiq olti burchakli panjara", "S13b": "Muz Ih modeli", "S14": "Manba: HyperPhysics",
            "S15a": "Sxema. Hisob: 0,9998 ÷ 0,9168 ≈ 1,09", "S15b": "Sxema. Hisob: 0,9998 ÷ 0,9168 ≈ 1,09",

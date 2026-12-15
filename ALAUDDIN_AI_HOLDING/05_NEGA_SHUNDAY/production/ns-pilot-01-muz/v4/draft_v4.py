@@ -58,7 +58,7 @@ for f in (ONLY or range(S["TOTAL"])):
     for c in S["counters"]:
         if not (c["f0"] <= f < c["f1"]): continue
         v = c["v0"] + (c["v1"] - c["v0"]) * ease((f - c["c0"]) / max(1, c["c1"] - c["c0"]))
-        draw_text(d, ("%." + str(c["dec"]) + "f") % v + c["suffix"], F("M", c["size"]), c["col"], c["pos"])
+        draw_text(d, (("%." + str(c["dec"]) + "f") % v).replace(".", ",") + c["suffix"], F("M", c["size"]), c["col"], c["pos"])
     for t in S["texts"]:
         if not (t["f0"] <= f < t["f1"]): continue
         s = t["text"]

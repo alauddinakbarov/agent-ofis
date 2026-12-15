@@ -282,6 +282,9 @@ def camera(target, dist, elev, az0, az1, lens=50, ortho=None, dof=None, dist1=No
         for f, d in dof[1]:
             cd.dof.focus_distance = d; cd.dof.keyframe_insert("focus_distance", frame=f)
     PIV = piv
+    pp = bpy.data.objects.get("paper")
+    if pp is not None:  # qog'oz siklorama kamera bilan birga buriladi: devor doim obyekt ortida (aylanma stol effekti)
+        key(pp, "rotation_euler", 1, (0, 0, math.radians(az0))); key(pp, "rotation_euler", FR, (0, 0, math.radians(az1)))
     return cam
 
 ANCH = {}
@@ -709,7 +712,7 @@ def S4():  # stakanda suzayotgan kub (yuqoridan-yon), kaustika
     paper_set(); studio(key_az=-50)
     cube, hw, _, g, w = cube_in_glass(settle_from=-A_CUBE * 0.80, seed=2)
     ANCH["cube"] = ("icecube", Vector((0, 0, 0.5)))
-    camera(Vector((0, 0, 2.0)), 11.5, 34, 140, 158, lens=50)
+    camera(Vector((0, 0, 2.0)), 11.5, 32, -24, -8, lens=50)
 
 def outdoor(strength=1.05):
     bg.inputs[1].default_value = strength
