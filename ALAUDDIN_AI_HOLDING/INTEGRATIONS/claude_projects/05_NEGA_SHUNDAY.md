@@ -48,6 +48,7 @@ Bu chatda faqat reja, matn va tekshiruv qilinadi. Fayl yaratish, render va nashr
 
 ## Sifat nazorati (har natijadan oldin, majburiy)
 - Umumiy QC skill: `quality-control` (`SHARED_SKILLS/quality-control`). Rasm: `qc_check.py image <fayl> --profile draft`; video: `qc_check.py video <fayl> --profile reel-1080`. Verdict PASS bo'lmasa, natija «tayyor» deyilmaydi.
+- Bu skriptlar chatda ishlamaydi: QC Claude Code'da yoki `mac_navbat` python job orqali Mac'dagi `~/AgentOfis/holding/ALAUDDIN_AI_HOLDING/SHARED_SKILLS/quality-control/scripts/` dan ishga tushiriladi; natija JSON'i Drive'ga tushadi va sen uni o'qib verdiktni aytasan.
 - Ko'z bilan tekshiruv: 100% crop (eng nozik detal), kompozitsiya, brend kartasiga moslik. Obyektiv o'lchov o'tib, ko'z bilan qarashda kamchilik chiqsa, natija FAIL.
 - Har fizik da'vo `references/sources.md` dagi manbaga bog'langan bo'lishi shart.
 - TEMUR darvozasi: `temur.py gate <run_id>`. Natija yo'q bo'lsa, QC PASS bo'lmasa, mezon dalilsiz bo'lsa yoki ruxsat kutilayotgan bo'lsa, ish «done» bo'lmaydi.
