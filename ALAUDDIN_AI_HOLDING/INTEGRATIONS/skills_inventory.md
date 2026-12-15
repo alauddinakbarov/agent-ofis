@@ -39,3 +39,18 @@ Plagin to'plamlari: social-media-skills (~100), zizi-skills, superpowers, small-
 - Tekshiruv: fayllar to'liq o'qildi; frontmatter va havolalar PASS; xavfli ko'rsatma topilmadi. Tashqi xizmatlar (hexa3d.io, meshy.ai, Gemini) faqat narx tasdig'i bilan.
 - Bog'langan: `ai-architecture-studio`, `sxf-house-studio`. Holding 12-bo'lim standartiga yozilmagan — tashqi skill sifatida `SHARED_SKILLS/external_skills.txt` da.
 - Mac'ga o'rnatish: `cp -Rn` (README bo'yicha). Eslatma: u tilga olgan `arch-diagram-animation` skill'i va Bruce Block kitobi PDF'i paketga kirmagan.
+
+## Tashqi video/motion skill'lar (Mac `~/.claude/skills`, 2026-12-15)
+Manba: egasi yuborgan Instagram ro'yxati. Jarayon: karantin klon (`~/AgentOfis/skills_inbox`, job #152) → kod tekshiruvi (zararli naqsh yo'q) → nusxalash (#155). 33/33 SKILL.md joyida, CLASH 0.
+| Repo (commit) | Skill'lar |
+|---|---|
+| kajisho5/ffmpeg-skill (041d3f3) | ffmpeg-skill — 47 skript, `probe.py --help` ✅ (holding_venv Python 3.12) |
+| kurbaitaev/ghost-editor (3f0fd7d) | ghost-editor (zernio-publish nashr skill'i yuklanmaydi) |
+| agricidaniel/claude-shorts (a369fad) | claude-shorts |
+| mattypark/Motion-graphics-skill (5db5896) | motion-video-director |
+| cloudai-x/threejs-skills (0e18186) | threejs-* (13 ta) |
+| iart-ai/motion-skills (eaa7341) | animated-infographic, animation-principles, chart-animation, explainer-video, javascript-animation, lower-thirds, motion-art-direction, remotion-video, repo-launch-video, talking-head-b-roll |
+| Barty-Bart/motion-graphics (3d83d98) | explainer-default, explainer-engaging, explainer-high-energy, motion-broll, object-separation, sound-effects |
+Vosita: yt-dlp 2026.12.12 (`~/.local/bin/yt-dlp`, uv tool; worker PATH'ida yo'q — to'liq yo'l bilan).
+O'rnatilmagan: MotionClone (tadqiqot modeli, skill emas), awesome-claude-video-skills (faqat katalog), ychol-kr/claude-ffmpeg-skill va impertio-studio/threejs-claude-skill-package (klon rc 128 — nom xato yoki yopiq).
+Kalit talab qiladigan qadamlar (Gemini, ElevenLabs, Pexels, Freesound, Firecrawl): kalit yo'q; pullik qism faqat egasi ruxsati bilan.
