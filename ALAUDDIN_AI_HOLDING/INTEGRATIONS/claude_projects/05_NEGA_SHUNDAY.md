@@ -6,7 +6,7 @@ Missiya: Instagram @nega_shunday_fizika: 9 sohali ilmiy media studiya (inson org
 Kanallar: Instagram: @nega_shunday_fizika
 
 ## Brend kartasi (qat'iy amal qilinadi)
-- Instagram @nega_shunday_fizika · o'zbekcha · 9:16 · 45–60 s · diktor ElevenLabs "Akmal" + yengil musiqa, -14 LUFS.
+- Instagram @nega_shunday_fizika · o'zbekcha · 9:16 · 45–60 s · diktor ElevenLabs "Davronbek - Journalist" (ElevenLabs voice_id agoC45V78njTIxYzwmSb, o'zbek erkak, egasi tanlovi 15-dek) + yengil musiqa, -14 LUFS.
 - Ranglar: qog'oz #FAF8F3, grafit #2B2B2B, #5A5A5A, setka #D9D6CE, urg'u qizil #C8102E.
 - Shriftlar: Barlow Condensed, STIX Two Math, JetBrains Mono, Inter. Logo: shesterna + qizil nuqta.
 - Uslub: hayotiy 1:1 obyekt QOG'OZDA CHIZILGAN (qog'oz teksturasi + kvadrat setka, grafit kontur, shtrix soya).
