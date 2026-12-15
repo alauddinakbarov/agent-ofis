@@ -8,6 +8,8 @@ PASS bu-nimadan-yasalgan-production
 PASS nega-shunday-physics
 PASS frames-1618-art
 PASS hasan-aka-ukalar-studio
+== external skills (frontmatter + references only)
+PASS external 03_AI_ARCHITECTURE/.claude/skills/archivision-studio/
 == SHARED_SKILLS/quality-control/tests/run_tests.sh
 PASS good image
 PASS bad image rejected
@@ -47,15 +49,18 @@ PASS existing file preserved
 PASS mac_job good script -> JSON
 PASS mac_job rejects no AGENT_OUT
 PASS mac_job rejects secret
+Traceback (most recent call last):
+  File "/home/user/agent-ofis/ALAUDDIN_AI_HOLDING/01_AUTOMATION_LAB/scripts/check_stack.py", line 63, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/agent-ofis/ALAUDDIN_AI_HOLDING/01_AUTOMATION_LAB/scripts/check_stack.py", line 57, in main
+    print(txt)
+    ~~~~~^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
 PASS check_stack runs
 == 02_SXF_HOUSE/.claude/skills/sxf-house-studio/tests/run_tests.sh
 PASS compare_sheet layout and content
 == 03_AI_ARCHITECTURE/.claude/skills/ai-architecture-studio/tests/run_tests.sh
-Traceback (most recent call last):
-  File "/home/user/agent-ofis/ALAUDDIN_AI_HOLDING/03_AI_ARCHITECTURE/.claude/skills/ai-architecture-studio/scripts/plan_check.py", line 27, in <module>
-    print("PASS" if not E else "FAIL\n  " + "\n  ".join(E)); sys.exit(1 if E else 0)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
 PASS good plan passes, area 80 m2
 PASS bad plan: >=5 problems found (5)
 == 04_BU_NIMADAN_YASALGAN/.claude/skills/bu-nimadan-yasalgan-production/tests/run_tests.sh

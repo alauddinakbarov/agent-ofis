@@ -27,3 +27,10 @@ ai-video-director, anatomy, anima, animate, auto-editor, auto-editor-export, aut
 Plagin to'plamlari: social-media-skills (~100), zizi-skills, superpowers, small-business, marketing, engineering, productivity, code-modernization, unity, unreal-engine, frontend-design.
 
 ⚠️ "Keyframes Full Visual" nomli paket sinxron ro'yxatda topilmadi. U Mac'da bo'lsa — Mac ulanganda audit qilinadi.
+
+## Qo'shilgan tashqi skill: archivision-studio (2026-12-15, egasi yukladi)
+- Joyi: `03_AI_ARCHITECTURE/.claude/skills/archivision-studio/` (asl nusxa o'zgartirilmagan, `cp -n`). Bulut sessiyasida `~/.claude/skills/` ga ham nusxa (vaqtinchalik).
+- Tarkibi: SKILL.md, README.md, references/workflows.md (14 rejim), references/visual-direction.md. Skript yo'q, API kalit yo'q.
+- Tekshiruv: fayllar to'liq o'qildi; frontmatter va havolalar PASS; xavfli ko'rsatma topilmadi. Tashqi xizmatlar (hexa3d.io, meshy.ai, Gemini) faqat narx tasdig'i bilan.
+- Bog'langan: `ai-architecture-studio`, `sxf-house-studio`. Holding 12-bo'lim standartiga yozilmagan — tashqi skill sifatida `SHARED_SKILLS/external_skills.txt` da.
+- Mac'ga o'rnatish: `cp -Rn` (README bo'yicha). Eslatma: u tilga olgan `arch-diagram-animation` skill'i va Bruce Block kitobi PDF'i paketga kirmagan.

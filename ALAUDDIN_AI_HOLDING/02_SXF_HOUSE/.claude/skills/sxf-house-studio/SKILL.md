@@ -18,6 +18,7 @@ Mustaqil: vizualizatsiya pipeline (`ai-architecture-studio` bilan), solishtirish
 - `../../../brand/brand-card.md` (⚠️ yetishmaydigan joylar bor).
 - Mavjud skill'lar: `chizmadan-renderga`, `sayt-dizayn-didi`, `scroll-tur-sayt`.
 - `references/honesty-labels.md`.
+- Tashqi skill `archivision-studio` (`../../../../03_AI_ARCHITECTURE/.claude/skills/archivision-studio/`) — SXF arxitektura vizualizatsiyasi rejimlari uchun.
 
 ## Input talablari
 Loyiha chizmalari, real fotolar, maqsad (sayt / reklama / mijoz), run_id. Smeta uchun: xonalar, materiallar (Notion "Narxlar" bazasi).

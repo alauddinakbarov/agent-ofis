@@ -18,6 +18,7 @@ Mustaqil: raqamlashtirish, `plan_check.py` tekshiruvi, Blender/FreeCAD model, OS
 - Mavjud skill `chizmadan-renderga` (to'liq yukla: inventar, fasad saboqlari, OSM, kameralar, fotoreal prompt).
 - `references/plan-json.md` — raqamli reja formati.
 - `../../../brand/brand-card.md`.
+- Tashqi skill `archivision-studio` (shu papkada, 2026-12-15 o'rnatilgan): 14 rejim — massing animatsiya, kuzgi editorial render, konkurs chizmasi, Illustrator vektor, image-to-3D, ortogonal fasad, landshaft bosh reja, hujjatli foto, material doskasi, A1 planshet, Archivision web ilova. So'ralgan rejim uchun `../archivision-studio/references/workflows.md` va `visual-direction.md` faylini o'qi.
 
 ## Input talablari
 Reja PDF/rasmlar (200–300 dpi), bor bo'lsa fasad/kesim, real fotolar (har tomondan), manzil, run_id. Yo'q narsa "sxematik" deb belgilanadi.
