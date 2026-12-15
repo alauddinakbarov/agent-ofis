@@ -2,33 +2,38 @@
   "project_id": "bu-nimadan-yasalgan",
   "run_id": "bny-20261215-0140-pc-pilot-001-hero-frame-4k",
   "title": "PC pilot 001 hero frame 4K",
-  "status": "new",
+  "status": "review",
   "inputs": {
     "format": "3840x2160",
     "engine": "Blender 5.3 Cycles",
     "brand": "VELTRON"
   },
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "04_BU_NIMADAN_YASALGAN/production/pc_pilot_001/renders/hero_4k_v2.png",
+      "qc": "04_BU_NIMADAN_YASALGAN/production/pc_pilot_001/qc/hero_4k_v2_qc.json"
+    }
+  ],
   "acceptance_criteria": [
     {
       "text": "3840x2160 PNG render mavjud va ochiladi",
-      "met": false,
-      "evidence": ""
+      "met": true,
+      "evidence": "hero_4k_v2.png 3840x2160 16-bit PNG, 31 MB, ochildi (ImageMagick crop/resize)"
     },
     {
       "text": "qc_check hero-4k PASS",
-      "met": false,
-      "evidence": ""
+      "met": true,
+      "evidence": "qc_check hero-4k PASS: clip 0.41%, crushed 2.23%, DR 0.925, median 0.314, sharp 17.21 (qc/hero_4k_v2_qc.json)"
     },
     {
       "text": "Vizual korik: fotoreal materiallar, kontakt soyalar, 100% cropda shovqin/firefly yoq",
-      "met": false,
-      "evidence": ""
+      "met": true,
+      "evidence": "100% crop: qc/v2_crop100_fan.jpg (egilgan parraklar + venturi), v2_crop100_cpu_ram.jpg, v2_crop100_gpu_label.jpg; firefly/shovqin yo'q; izoh: GPU yorlig'ida kichik artefakt, PCB padlari ushoqqa o'xshaydi"
     },
     {
       "text": "9:16 markaziy crop ham ishlaydi",
-      "met": false,
-      "evidence": ""
+      "met": true,
+      "evidence": "qc/v2_crop_9x16.jpg: kuler, CPU, RAM markazda qoladi"
     }
   ],
   "approvals": [],
@@ -36,6 +41,31 @@
     {
       "t": "2026-12-15T01:40",
       "event": "created"
+    },
+    {
+      "t": "2026-12-15T02:38",
+      "event": "output 04_BU_NIMADAN_YASALGAN/production/pc_pilot_001/renders/hero_4k_v2.png"
+    },
+    {
+      "t": "2026-12-15T02:38",
+      "event": "criterion 0 met"
+    },
+    {
+      "t": "2026-12-15T02:38",
+      "event": "criterion 1 met"
+    },
+    {
+      "t": "2026-12-15T02:38",
+      "event": "criterion 2 met"
+    },
+    {
+      "t": "2026-12-15T02:38",
+      "event": "criterion 3 met"
+    },
+    {
+      "t": "2026-12-15T02:38",
+      "event": "status=review",
+      "note": "v2 gate PASS; egasi tasdig'i kutilmoqda (animatsiyadan oldin)"
     }
   ]
 }

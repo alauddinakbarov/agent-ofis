@@ -10,7 +10,7 @@ Sana: 2026-12-15 · Tayyorladi: Claude (TEMUR rolida) · Repo: `alauddinakbarov/
 | Automation Lab | ✅ ishlaydi | skill + 3 skript, 7/7 test |
 | 8 loyiha skill'i + Quality Control | ✅ 9/9 validator PASS | `01_AUTOMATION_LAB/tests/run_all.sh` → ALL PASS (45+ test) |
 | Integratsiyalar | ✅ 6 tasi real so'rov bilan tekshirildi | `INTEGRATIONS/integrations_status.md` |
-| Pilot hero frame 4K | HERO_STATUS | HERO_EVIDENCE |
+| Pilot hero frame 4K | ✅ v2 gate PASS, egasi tasdig'i kutilmoqda | `REPORTS/2026-12-15_bu-nimadan-yasalgan_hero_4k_v2_QC.md` (v1 ko'rikda FAIL → fan qayta modellandi) |
 | Pilot 10–15 s video | ⏸ boshlanmagan (ataylab) | Hero tasdig'ini kutadi |
 | Yagona integratsiya (Claude Projects → n8n → Mac) | ✅ bo'g'inlar bepul test bilan tekshirildi | `INTEGRATIONS/claude_projects_bridge.md` |
 | Mac ijro: Blender / FreeCAD / Remotion | ✅ real ishga tushirildi | mac_navbat probe v3 (15-dek) |

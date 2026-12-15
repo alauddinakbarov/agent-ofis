@@ -1,0 +1,56 @@
+{
+  "file": "renders/hero_4k_v2.png",
+  "size": "3840x2160",
+  "mode": "RGBA",
+  "mean_rgb": [
+    0.354,
+    0.362,
+    0.367
+  ],
+  "colour_spread": 0.013,
+  "gates": [
+    {
+      "gate": "resolution",
+      "pass": true,
+      "value": "3840x2160",
+      "need": "3840x2160"
+    },
+    {
+      "gate": "highlight_clip_pct",
+      "pass": true,
+      "value": 0.41,
+      "need": "< 1.0"
+    },
+    {
+      "gate": "crushed_black_pct",
+      "pass": true,
+      "value": 2.226,
+      "need": "< 5.0"
+    },
+    {
+      "gate": "dynamic_range_p99_p1",
+      "pass": true,
+      "value": 0.925,
+      "need": "> 0.55"
+    },
+    {
+      "gate": "median_luma",
+      "pass": true,
+      "value": 0.314,
+      "need": "0.06..0.75"
+    },
+    {
+      "gate": "centre_sharpness",
+      "pass": true,
+      "value": 17.21,
+      "need": "> 2.0 (Laplacian var x1e4)"
+    },
+    {
+      "gate": "flat_area_noise",
+      "pass": true,
+      "value": 0.0,
+      "need": "< 1.5 (8-bit levels)"
+    }
+  ],
+  "verdict": "PASS"
+}
