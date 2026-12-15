@@ -1,5 +1,5 @@
 // Test ma'lumoti (soxta): sxf_draft uchun SQL va kutilgan qarzdorlik natijasi.
-// node sxf-house/seed_test.js 2026-12-15 > seed.sql   (expected.json ham yoziladi)
+// node sxf-house/seed_gen.js 2026-12-15 > seed.sql   (expected.json ham yoziladi)
 const fs = require('fs'), path = require('path');
 const S = require('./calc.js');
 const TODAY = process.argv[2];
