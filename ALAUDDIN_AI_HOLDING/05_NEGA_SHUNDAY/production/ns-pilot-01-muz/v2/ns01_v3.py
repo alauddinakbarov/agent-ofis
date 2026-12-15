@@ -39,6 +39,9 @@ sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.render.film_transparent = True
 sc.render.fps = 30
 sc.frame_start, sc.frame_end = 1, FR
+NFR = int(os.environ.get("NS_FR", FR))  # diktor uzunligiga moslash: animatsiya vaqt bo'yicha cho'ziladi (time remap)
+if NFR != FR:
+    sc.render.frame_map_old, sc.render.frame_map_new = FR, NFR; sc.frame_end = NFR
 sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"
 sc.view_settings.view_transform = "Standard"
 sc.render.use_freestyle = True; sc.render.line_thickness_mode = "ABSOLUTE"
@@ -506,7 +509,7 @@ for i, n in enumerate(layers):
 
 def anchors():
     res = {}
-    for f in range(1, FR + 1):
+    for f in range(1, sc.frame_end + 1):
         sc.frame_set(f)
         for k, v in ANCH.items():
             p = (bpy.data.objects[v[0]].matrix_world @ v[1]) if isinstance(v, tuple) else v
@@ -517,7 +520,7 @@ def anchors():
 
 anchors()
 if MODE != "anchors":
-    frames = [1, FR // 2, FR] if MODE == "preview" else None
+    frames = [1, sc.frame_end // 2, sc.frame_end] if MODE == "preview" else None
     for n in layers:
         for o in sc.view_layers: o.use = (o.name == n)
         if frames:

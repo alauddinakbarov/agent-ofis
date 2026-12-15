@@ -28,11 +28,9 @@ SHOTS = [  # (kadr, qatlamlar, suv shaffofligi)
     ("K8", ["fill", "shade", "line"], 0),
     ("K9", ["fill", "shade", "water", "line"], 62),
     ("K10", ["fill", "shade", "line"], 0)]
-START = {}; f = 0
-for k, _, _ in SHOTS:
-    START[k] = f; f += 30 if k == "K10" else 54
-TOTAL = f
-def span(k): return START[k], START[k] + (30 if k == "K10" else 54)
+TM = json.load(open(os.environ.get("NS_TIMING", os.path.join(os.path.dirname(os.path.abspath(__file__)), "timing.json"))))
+START = {k: v[0] for k, v in TM["shots"].items()}; TOTAL = TM["total"]
+def span(k): return tuple(TM["shots"][k])
 
 SUBS = [("K1", "Muz qattiq va og'ir ko'rinadi.", {3}),
         ("K2", "Lekin aysbergning 90% suv ostida.", {2}),
@@ -101,7 +99,7 @@ var FM=(fontsOK["JetBrainsMono-Bold"]>0)?"JetBrainsMono-Bold":"Menlo-Bold";
 var FI=(fontsOK["Inter-Medium"]>0)?"Inter-Medium":"Helvetica";
 var comp=app.project.items.addComp("NS01_v2",1080,1920,1,%f,FPS); comp.bgColor=C("%s");
 comp.layers.add(importOne(BASE+"/assets/paper.png")).name="paper";
-comp.layers.add(importOne(BASE+"/assets/sfx_v2.wav")).name="sfx";
+comp.layers.add(importOne(BASE+"/assets/mix_v3.wav")).name="diktor+sfx";
 var HATCH=importOne(BASE+"/assets/hatch.png");
 var WHITE=null;
 """ % (BASE, TOTAL / FPS, PAPER))
@@ -113,7 +111,7 @@ for k, layers, wop in SHOTS:
             J.append(f"""
 var sp=app.project.items.addComp("shade_{k}",1080,1920,1,{(f1 - f0) / FPS},FPS);
 sp.layers.addSolid([1,1,1],"white",1080,1920,1);
-sp.layers.add(importSeq(BASE+"/renders3/{k}/shade/f_0001.png"));
+sp.layers.add(importSeq(BASE+"/renders4/{k}/shade/f_0001.png"));
 var mt=comp.layers.add(sp); mt.startTime=T({f0}); mt.inPoint=T({f0}); mt.outPoint=T({f1});
 var ht=comp.layers.add(HATCH); ht.inPoint=T({f0}); ht.outPoint=T({f1}); ht.blendingMode=BlendingMode.MULTIPLY; P(ht,"ADBE Opacity").setValue(45);
 ht.moveBefore(mt);
@@ -121,7 +119,7 @@ try{{ht.setTrackMatte(mt,TrackMatteType.LUMA_INVERTED);}}catch(e){{try{{ht.track
 """)
             continue
         J.append(f"""
-var L=comp.layers.add(importSeq(BASE+"/renders3/{k}/{ly}/f_0001.png")); L.name="{k}_{ly}";
+var L=comp.layers.add(importSeq(BASE+"/renders4/{k}/{ly}/f_0001.png")); L.name="{k}_{ly}";
 L.startTime=T({f0}); L.inPoint=T({f0}); L.outPoint=T({f1});
 """)
         if ly == "fill":
@@ -214,8 +212,16 @@ fadeIn(lt,{f0 + d0 + 8},5);
 """)
 
 # --- subtitrlar ---
-for k, text, key in SUBS:
-    t0, t1 = span(k); words = text.split(); n = len(words); dur = (t1 - t0) * 0.8
+for si, (k, text, key) in enumerate(SUBS):
+    t0, t1 = span(k); words = text.split(); n = len(words)
+    sw = TM["sentences"][si]  # diktor so'z vaqtlari (sekund)
+    wf = [round(w["s"] * FPS) for w in sw]
+    idx, j = [], 0  # subtitr so'zi -> aytilgan so'z ("—" oldingisi bilan, "90%" = "to'qson foizi")
+    for w in words:
+        if w == "—": idx.append(max(j - 1, 0)); continue
+        idx.append(j); j += 2 if w.endswith("%") else 1
+    assert j == len(sw), (k, j, len(sw))
+    def ton_of(i): return max(t0, wf[idx[i]])
     lines, line, wl = [], [], 0
     for i, w in enumerate(words):
         ww = F_SUB.getlength(w + " ")
@@ -225,7 +231,7 @@ for k, text, key in SUBS:
     for ln in lines:
         tot = sum(x[2] for x in ln); x = (W - tot) / 2
         for i, w, ww in ln:
-            ton = t0 + int(i / n * dur); toff = t0 + int((i + 1) / n * dur)
+            ton = ton_of(i); toff = ton_of(i + 1) if i + 1 < n else t1
             J.append(f"""
 var wl_=mkText(comp,{js(w)},FB,76,"{MUTE}",[{x:.1f},{y + ASC}],ParagraphJustification.LEFT_JUSTIFY,{t0},{t1});
 var st=wl_.property("ADBE Text Properties").property("ADBE Text Document");
