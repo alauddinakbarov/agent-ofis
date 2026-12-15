@@ -1,0 +1,429 @@
+{
+ "version": 1,
+ "project_id": "bu-nimadan-yasalgan",
+ "dir": "04_BU_NIMADAN_YASALGAN",
+ "updated": "2026-12-15",
+ "run_id": "bny-20261215-0705-route-test",
+ "legend": {
+  "working": "shu auditda dalil bor",
+  "risk": "ishlaydi, lekin xavf/kamchilik bor",
+  "off": "o'chiq",
+  "present": "o'rnatilgan, funksional test qilinmagan",
+  "untested": "tekshirilmadi",
+  "missing": "yo'q"
+ },
+ "brand_card": "brand/brand-card.md",
+ "isolation": "UZ va EN profillar aralashtirilmaydi: har biriga alohida til, ovoz, matn, metadata, credential. Boshqa loyiha brendi/kanali ishlatilmaydi.",
+ "approval_required": [
+  "elevenlabs",
+  "fal",
+  "veo",
+  "kling",
+  "higgsfield",
+  "youtube_upload",
+  "instagram_publish",
+  "n8n_production_change",
+  "file_delete",
+  "n8n_temur_llm"
+ ],
+ "profiles": [
+  {
+   "id": "yt-uz",
+   "platform": "youtube",
+   "language": "uz",
+   "title": "Bu nimadan yasalgan?",
+   "handle": "@nimadanyasalgan",
+   "channel_id": "UC64Du_9mPhBCpuzqpWohAcA",
+   "n8n_credential": "Bu nimadan yasalgan? (cK8Tx3nzTI0sEquE)",
+   "guard": "kanal nomi regex + EN id emasligi (n8n 'UZ profil nazorati')",
+   "status": "working",
+   "evidence": "exec 3535, 3540 (video ycZkJCD0H60)",
+   "config": {
+    "format": [
+     "3840x2160 16:9",
+     "1080x1920 9:16 Shorts"
+    ],
+    "fps": 30,
+    "regionCode": "UZ",
+    "categoryId": "28",
+    "voice": "ElevenLabs Farruh 9TwIsobDB8LwfbmaVTlt",
+    "notifySubscribers": false,
+    "title_style": "savol yoki hayratli raqam, o'zbek lotin",
+    "hashtags_base": [
+     "#BuNimadanYasalgan",
+     "#Texnologiya"
+    ]
+   }
+  },
+  {
+   "id": "yt-en",
+   "platform": "youtube",
+   "language": "en",
+   "title": "What Is It Made Of?",
+   "handle": "@whatsinside.explained",
+   "channel_id": "UCb-BaMR2SnRYF4BqIIKzUHA",
+   "n8n_credential": "What Is It Made Of? (tJ7QyGyjtB0VVeWx)",
+   "guard": "channel_id tengligi (n8n 'EN profil nazorati')",
+   "status": "working",
+   "evidence": "exec 3535, 3543 (video uLF0AYBYcgI)",
+   "config": {
+    "format": [
+     "3840x2160 16:9",
+     "1080x1920 9:16 Shorts"
+    ],
+    "fps": 30,
+    "regionCode": "US",
+    "categoryId": "28",
+    "voice": "tanlanmagan (egasi qarori)",
+    "notifySubscribers": false,
+    "hashtags_base": [
+     "#WhatIsItMadeOf",
+     "#HowItWorks"
+    ]
+   }
+  },
+  {
+   "id": "ig-uz",
+   "platform": "instagram",
+   "language": "uz",
+   "handle": "nimadanyasalgan",
+   "n8n_credential": "Meta Graph 'nimdan yasalgan' (n8n_inventory.md)",
+   "status": "working",
+   "evidence": "exec 3542 (media 18028659113717169)",
+   "config": {
+    "format": [
+     "1080x1920 Reels"
+    ],
+    "fps": 30
+   }
+  },
+  {
+   "id": "ig-en",
+   "platform": "instagram",
+   "language": "en",
+   "handle": "whatsinside_explained",
+   "n8n_credential": "Meta Graph 'whatsinside' (n8n_inventory.md)",
+   "status": "working",
+   "evidence": "exec 3545 (media 17915747433596733); handle EN YouTube tavsifidan",
+   "config": {
+    "format": [
+     "1080x1920 Reels"
+    ],
+    "fps": 30
+   }
+  },
+  {
+   "id": "tiktok",
+   "platform": "tiktok",
+   "language": "uz/en",
+   "status": "missing",
+   "note": "n8n credential va hisob topilmadi; egasidan so'raladi"
+  },
+  {
+   "id": "facebook",
+   "platform": "facebook",
+   "language": "uz/en",
+   "status": "untested",
+   "note": "Meta Graph credential bor, FB sahifa nashri sinalmagan"
+  }
+ ],
+ "agents": [
+  {
+   "id": "kreativ",
+   "name": "Kreativ",
+   "does": "original g'oya",
+   "executor": "n8n Bo'lim: Kreativ oW9XG5fcZRKxE1aU / Claude",
+   "programs": [
+    "LLM"
+   ],
+   "skills": [
+    "bu-nimadan-yasalgan-production",
+    "idea-generation-and-ideation"
+   ],
+   "status": "untested"
+  },
+  {
+   "id": "hookchi",
+   "name": "Hookchi",
+   "does": "birinchi 3 soniya",
+   "executor": "Claude",
+   "programs": [],
+   "skills": [
+    "hook-writer",
+    "sochniy-video-darajasi"
+   ],
+   "status": "present"
+  },
+  {
+   "id": "ssenariynavis",
+   "name": "Ssenariynavis",
+   "does": "ssenariy UZ + EN alohida",
+   "executor": "Claude; n8n Bo'lim: Tarjima yWnvltvSUBOmkZnT",
+   "programs": [],
+   "skills": [
+    "short-form-video-script",
+    "scripting-and-storyboarding",
+    "content-research-and-sourcing"
+   ],
+   "status": "present"
+  },
+  {
+   "id": "rejissyor",
+   "name": "Rejissyor",
+   "does": "sahna, kamera, storyboard, visual bible",
+   "executor": "Claude Code",
+   "programs": [
+    "The Visual Story tamoyillari"
+   ],
+   "skills": [
+    "ai-video-director",
+    "bu-nimadan-yasalgan-production"
+   ],
+   "status": "present"
+  },
+  {
+   "id": "rasm-studiyasi",
+   "name": "Rasm studiyasi",
+   "does": "tasdiqlangan vizual aktiv, referens",
+   "executor": "n8n Bo'lim: Rasm studiyasi EuSF0RWoNc3FBTNZ; fal YAjlFJPcBuz4RF3s",
+   "programs": [
+    "Blender",
+    "fal Nano Banana Pro (pullik)"
+   ],
+   "skills": [
+    "image-prompt",
+    "nano-banana"
+   ],
+   "status": "off",
+   "note": "fal workflow nofaol"
+  },
+  {
+   "id": "3d-ijrochi",
+   "name": "3D ijrochi",
+   "does": "model, material, yorug'lik, animatsiya, render",
+   "executor": "Claude Code -> mac_navbat (Blender Metal) yoki bulut bpy 5.3.1",
+   "programs": [
+    "Blender 5.3 Cycles",
+    "Three.js (yordamchi)"
+   ],
+   "skills": [
+    "bu-nimadan-yasalgan-production",
+    "pc-video-fon-tizimi"
+   ],
+   "status": "working",
+   "evidence": "hero_4k_v2 render; mac_navbat #151 Blender --version"
+  },
+  {
+   "id": "ovoz",
+   "name": "Ovoz",
+   "does": "diktor",
+   "executor": "ElevenLabs konnektori / n8n Bo'lim: Video studiya VrZZ92WCGtbJGbiO",
+   "programs": [
+    "ElevenLabs"
+   ],
+   "skills": [
+    "ai-voiceover"
+   ],
+   "status": "working",
+   "evidence": "account usage o'qildi",
+   "note": "pullik — ruxsat bilan"
+  },
+  {
+   "id": "musiqa",
+   "name": "Musiqa",
+   "does": "sound design, SFX",
+   "executor": "Claude Code",
+   "programs": [
+    "ffmpeg",
+    "Python numpy"
+   ],
+   "skills": [
+    "ai-music-and-sound"
+   ],
+   "status": "present"
+  },
+  {
+   "id": "subtitr",
+   "name": "Subtitr",
+   "does": "titrlar",
+   "executor": "Claude Code / Mac",
+   "programs": [
+    "Remotion 4",
+    "ElevenLabs Scribe (pullik)"
+   ],
+   "skills": [
+    "remotion-captions"
+   ],
+   "status": "present"
+  },
+  {
+   "id": "montajchi",
+   "name": "Montajchi",
+   "does": "kompozitsiya, timeline, grading",
+   "executor": "Mac / Claude Code",
+   "programs": [
+    "Keyframes Full Visual",
+    "Remotion",
+    "ffmpeg",
+    "DaVinci Resolve (yo'q)"
+   ],
+   "skills": [
+    "remotion-best-practices",
+    "davinci-resolve-editor",
+    "hyperframes"
+   ],
+   "status": "risk",
+   "note": "DaVinci Resolve Mac'da topilmadi"
+  },
+  {
+   "id": "video-nazoratchi",
+   "name": "Video nazoratchi",
+   "does": "mustaqil QC",
+   "executor": "Claude Code (alohida sessiya)",
+   "programs": [
+    "ffmpeg/ffprobe",
+    "qc_check.py"
+   ],
+   "skills": [
+    "quality-control"
+   ],
+   "status": "working",
+   "evidence": "hero_4k_v2_qc.json"
+  },
+  {
+   "id": "prodakshn",
+   "name": "Prodakshn",
+   "does": "nashrga tayyorlash, joylash",
+   "executor": "n8n Prodakshn — joylash (tasdiqli) CY4n4skYO6i3tkjL",
+   "programs": [
+    "YouTube API",
+    "Meta Graph API"
+   ],
+   "skills": [
+    "youtube-publishing-and-metadata",
+    "instagram-reels-publishing",
+    "thumbnail-design"
+   ],
+   "status": "working",
+   "note": "faqat egasi 'ha'si bilan"
+  },
+  {
+   "id": "analitika",
+   "name": "Analitika",
+   "does": "retention, watch time, engagement",
+   "executor": "n8n Bo'lim: Natijalar tahlili 0V9qAyUORRl07Oqw, Bo'lim: Analitika 7xE6H2eIB7TTchuQ",
+   "programs": [
+    "YouTube Analytics",
+    "Instagram Insights"
+   ],
+   "skills": [
+    "analytics-and-reporting"
+   ],
+   "status": "untested",
+   "note": "PC01 statistikasi hali o'qilmagan"
+  }
+ ],
+ "skills": [
+  {
+   "name": "bu-nimadan-yasalgan-production",
+   "path": "04_BU_NIMADAN_YASALGAN/.claude/skills/bu-nimadan-yasalgan-production",
+   "status": "working",
+   "last_test": "2026-12-15 run_tests.sh 2/2 PASS; Mac'da symlink (#150)"
+  },
+  {
+   "name": "bu-nimadan-yasalgan-video",
+   "path": "claude.ai account skill",
+   "status": "working",
+   "note": "format/subtitr/ovoz qoidalari; WebGL engine qismi premium brif bilan almashtirilgan (DECISIONS)"
+  },
+  {
+   "name": "pc-video-fon-tizimi",
+   "path": "claude.ai account skill",
+   "status": "working",
+   "note": "PC qadamlari fon tizimi"
+  },
+  {
+   "name": "sochniy-video-darajasi",
+   "path": "claude.ai account skill",
+   "status": "working",
+   "note": "detal zichligi ro'yxati"
+  },
+  {
+   "name": "quality-control",
+   "path": "SHARED_SKILLS/quality-control",
+   "status": "working",
+   "last_test": "2026-12-15 isolation PASS"
+  }
+ ],
+ "excluded_skills": [
+  {
+   "name": "hasan-aka-ukalar-video-qoidalari",
+   "reason": "boshqa loyiha"
+  },
+  {
+   "name": "nega-shunday-reels-qoidalari",
+   "reason": "boshqa loyiha"
+  }
+ ],
+ "programs": [
+  {
+   "name": "Blender 5.3 Cycles",
+   "cost": "free",
+   "status": "working",
+   "evidence": "Mac #151; bulut bpy 5.3.1 hero render"
+  },
+  {
+   "name": "Keyframes Full Visual",
+   "cost": "free",
+   "status": "present",
+   "evidence": "~/AgentOfis/keyframes"
+  },
+  {
+   "name": "Remotion 4",
+   "cost": "free",
+   "status": "present",
+   "evidence": "node_modules/remotion"
+  },
+  {
+   "name": "Three.js",
+   "cost": "free",
+   "status": "present"
+  },
+  {
+   "name": "DaVinci Resolve",
+   "cost": "free/paid",
+   "status": "missing",
+   "evidence": "/Applications da yo'q (#151)"
+  },
+  {
+   "name": "FFmpeg",
+   "cost": "free",
+   "status": "working",
+   "evidence": "#151"
+  },
+  {
+   "name": "ElevenLabs",
+   "cost": "paid",
+   "status": "working",
+   "evidence": "Creator, 16139/121431"
+  },
+  {
+   "name": "Claude Code (Mac headless)",
+   "cost": "subscription",
+   "status": "working",
+   "evidence": "holding_run --dry-run rc 0 (#151)"
+  },
+  {
+   "name": "n8n",
+   "cost": "free",
+   "status": "working",
+   "evidence": "holding_topshiriqlar + mac_navbat #151"
+  }
+ ],
+ "routes": {
+  "inbox": "n8n holding_topshiriqlar TW0JyjDFydqLdVcb",
+  "mac": "n8n mac_navbat jsxRYankWBUfVZyL",
+  "temur": "n8n 0KuWuNEMdH802MVz",
+  "publish": "n8n CY4n4skYO6i3tkjL"
+ }
+}
