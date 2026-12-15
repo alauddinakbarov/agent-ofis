@@ -11,6 +11,7 @@ Oxirgi yangilanish: 2026-12-15 11:40 (Toshkent).
 | 2026-12-15 | phi-20261215-route-test | done | Claude Project → holding_topshiriqlar → mac_navbat → Mac marshrut testi PASS |
 | 2026-12-15 | phi-20261215-queue-pause | done | Egasi tasdig'i bilan 74 ta eski AI-art qator `pending` → `paused` (n8n gkzDjMPLDRyLZZQs, exec 3582). Hech narsa o'chirilmadi |
 | 2026-12-15 | phi-20261215-skill-link | done | Egasi ruxsati bilan `install_shared_skills.sh --apply` (mac_navbat #150): 10 ta holding skill `~/.claude/skills` da allaqachon symlink (new=0 kept=10 clash=0). #149 noto'g'ri holat bilan yozilgan, ishga tushmaydi |
+| 2026-12-15 | phi-20261215-ae-probe | done | Egasi qoidasi: 3D → Blender, montaj → After Effects (DaVinci emas). After Effects 27.0.1 `/Applications/Adobe After Effects 2027/` da topildi (job #153, faqat o'qish) |
 | 2026-12-15 | phi-first-task | blocked | Brand bible, paketlar, strategiya, pilot — egasining 8 ta javobini kutmoqda (alohida ish) |
 
 ## Integratsiyalar testi (2026-12-15, faqat o'qish, pul sarflanmadi)
@@ -24,7 +25,8 @@ Oxirgi yangilanish: 2026-12-15 11:40 (Toshkent).
 | Blender (Mac) | ✅ | 5.3.0 (`-b --version` rc 0); Blender MCP sahnani o'qidi (sahna boshqa loyihaniki — o'zgartirilmadi) |
 | FFmpeg (Mac) | ✅ | 6.0 |
 | Remotion, Keyframes | ◻️ | papkalar bor; bu auditda render qilinmadi |
-| DaVinci Resolve | ✅ topildi | `~/Desktop/DaVinci Resolve.app`, versiya 21.2.1 (job #148). `/Applications` da emas. Ishga tushirish va skript API tekshirilmagan |
+| After Effects | ✅ topildi | 27.0.1, `/Applications/Adobe After Effects 2027/` (job #153). Ishga tushirish va litsenziya tekshirilmagan. 1618 montaji shu yerda (egasi qoidasi) |
+| DaVinci Resolve | ➖ ishlatilmaydi | Egasi qoidasi bo'yicha 1618 montaji AE'da. Mac'da `~/Desktop` 21.2.1 bor (job #148) |
 | Adobe Illustrator | ❌ | Mac'da yo'q |
 | ElevenLabs | ✅ | Creator, 16 139 / 121 431 belgi ishlatilgan |
 | Higgsfield | ✅ | Ultra, 5 980.51 kredit |

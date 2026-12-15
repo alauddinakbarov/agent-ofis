@@ -46,10 +46,10 @@ Holat belgilari: ✅ shu auditda test o'tdi · ◻️ bor, lekin chaqirilmadi ·
 | **Kopirayter** | ssenariy, diktor matni, caption, taklif matni | Kreativ bo'limi ◻️ / Claude; tarjima — `Bo'lim: Tarjima` (yWnvltvSUBOmkZnT) ◻️ | `social-media-skills:caption-writer`, `social-media-skills:writing-style-and-tone`, `humanizer`, `marketing:content-creation` |
 | **Rejissyor** | storyboard, shot list, kamera, ritm | Claude; n8n `Bo'lim: Video studiya` (VrZZ92WCGtbJGbiO) ◻️ | `ai-video-director`, `social-media-skills:scripting-and-storyboarding` |
 | **Rasm studiyasi** | moodboard, konsept-kadr, referens | Higgsfield ✅ (pullik), n8n `Bo'lim: Rasm studiyasi` (EuSF0RWoNc3FBTNZ) ◻️ pullik, Figma ✅ (View seat), Canva ✅ (brand kit yo'q) | `social-media-skills:image-prompt`, `social-media-skills:nano-banana`, `social-media-skills:flux`, `social-media-skills:ai-image-editing`, `brand`, `design-system` |
-| **3D ijrochi** | model, material, yorug'lik, kamera, hero frame, pilot render | Blender 5.3 Cycles (Mac) ✅ — `mac_navbat` (CaEMkNf3uzoI3pUY) yoki `claude_code` (holding_run.py); Blender MCP ✅; Three.js (Node) ◻️; Archivision usuli ◻️ | `frames-1618-art` (φ setka: `phi_grid.py`), `machine`, `teardown`, `archivision-studio` (ko'chmas mulk), `chizmadan-renderga` (chizmadan model) |
+| **3D ijrochi** | **barcha 3D obyektlar faqat Blender'da** (egasi qoidasi 2026-12-15): model, material, yorug'lik, kamera, hero frame, pilot render | Blender 5.3 Cycles (Mac) ✅ — `mac_navbat` (CaEMkNf3uzoI3pUY) yoki `claude_code` (holding_run.py); Blender MCP ✅; Three.js (Node) ◻️; Archivision usuli ◻️ | `frames-1618-art` (φ setka: `phi_grid.py`), `machine`, `teardown`, `archivision-studio` (ko'chmas mulk), `chizmadan-renderga` (chizmadan model) |
 | **Ovoz** | diktor ovozi | ElevenLabs ✅ (Creator, pullik belgilar) | `social-media-skills:ai-voiceover` |
 | **Musiqa** | musiqa, SFX | ElevenLabs ◻️ / Suno ◻️ (n8n bo'limi yo'q) | `social-media-skills:ai-music-and-sound`, `social-media-skills:suno` |
-| **Montajchi** | montaj, color grading, eksport | DaVinci Resolve (Mac) — pastga qarang; FFmpeg ✅; Remotion 4 ✅; Keyframes Full Visual ◻️; HyperFrames ◻️ | `davinci-resolve-editor`, `video-use`, `auto-editor`, `remotion-best-practices`, `remotion-render`, `hyperframes`, `media-use` |
+| **Montajchi** | montaj, compositing, motion, color, eksport | **Adobe After Effects** (egasi qoidasi 2026-12-15) — holati pastda; FFmpeg ✅ (faqat texnik eksport/konvert) | `video-use` (reja), `quality-control`; After Effects uchun alohida skill hali yo'q |
 | **Video nazoratchi** | mustaqil QC, brend moslik | `qc_check.py` ✅ (bulut testi PASS), TEMUR `temur.py gate` | `quality-control`, `superpowers:verification-before-completion` |
 | **Moliya** | narx, tannarx, marja, smeta | n8n `Bo'lim: Moliya` (rUtYII2X7ZcWv9Fg) ◻️ — to'lov qilmaydi | `xlsx`, `small-business:proposal-builder` (smeta qismi) |
 | **Huquq** | shartnoma, litsenziya (musiqa, shrift, AI) | n8n `Bo'lim: Huquq` (6yvkyGNqKorKne8z) ◻️ — yuridik maslahat emas | `small-business:contract-review` |
@@ -64,9 +64,10 @@ Holat belgilari: ✅ shu auditda test o'tdi · ◻️ bor, lekin chaqirilmadi ·
 |---|---|---|
 | Blender Cycles | CGI va 3D | ✅ Mac 5.3.0; Blender MCP ulangan (sahna o'qildi, o'zgartirilmadi) |
 | Keyframes Full Visual | vizual ishlab chiqarish | ◻️ `~/AgentOfis/keyframes` bor; ElevenLabs kaliti ulanmagan |
-| Remotion | motion graphics | ✅ Mac (oldingi probe) |
+| Remotion | motion graphics | ✅ Mac, lekin 1618 montaji After Effects'da |
 | Three.js | protsedural grafika | ◻️ Node bor, `pc_video/three` loyihasida ishlatilgan; 1618 uchun test qilinmagan |
-| DaVinci Resolve | montaj va color | ✅ topildi: `~/Desktop/DaVinci Resolve.app` 21.2.1; ishga tushirib tekshirilmagan. Tavsiya: `/Applications` ga ko'chirish (egasi) |
+| Adobe After Effects | montaj, compositing, motion, color | ✅ topildi: `/Applications/Adobe After Effects 2027/` 27.0.1 (+ Render Engine, aerender uchun), job #153. Ishga tushirish va litsenziya holati tekshirilmagan |
+| DaVinci Resolve | — | ❌ 1618'da ishlatilmaydi (egasi qoidasi 2026-12-15). Mac'da bor: `~/Desktop` 21.2.1 |
 | Adobe Illustrator | vektor, brend grafika | ❌ Mac'da topilmadi. Muqobil: Figma (lekin seat = View, tahrir cheklangan) |
 | FFmpeg | eksport | ✅ |
 | Archivision | arxitektura reklamasi | ◻️ skill `archivision-studio` (tashqi skill, 03_AI_ARCHITECTURE'da); tashqi xizmatlari pullik |

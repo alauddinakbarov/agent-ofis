@@ -19,7 +19,7 @@ Yangilangan: 2026-12-15. Har bosqich egasi tasdig'i bilan yopiladi.
 ## 2. Ishlab chiqarish tizimi
 - [ ] `frames-1618-art` v2: CGI commercial pipeline (model → material → yorug'lik → kamera → hero → pilot), φ setka saqlanadi
 - [ ] QC profili: `hero-4k` + `commercial-1080/4k` (rang, shovqin, flicker, ovoz LUFS)
-- [ ] Montaj: DaVinci Resolve ishga tushirib tekshirish (yoki ffmpeg/Remotion bilan davom)
+- [ ] Montaj: After Effects'ni Mac'da ishga tushirib tekshirish (3D → Blender render → AE)
 - [ ] Vektor grafika: Illustrator yo'q → Figma tahrir seat'i yoki Inkscape (egasi tanlaydi)
 - [ ] Musiqa manbai va litsenziya qoidasi (Huquq)
 

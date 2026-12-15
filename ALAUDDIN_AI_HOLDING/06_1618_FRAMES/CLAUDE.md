@@ -16,7 +16,7 @@ Turi: **premium kreativ agentlik** (CGI commercial, 3D product animation, motion
 - Har topshiriq: `project_id=1618-frames`, `run_id=phi-YYYYMMDD-HHMM-<slug>`, `status`, `inputs`, `outputs`, `acceptance_criteria` (`../00_TEMUR/schemas/task.schema.json`).
 - **Alauddinning aniq "ha"sisiz qilinmaydi:** pul sarflash, pullik generatsiya (Higgsfield, fal, Veo, Kling, ElevenLabs), mijozga yuborish, ijtimoiy tarmoqqa nashr, Autoposter yoki boshqa production workflowni yoqish/o'zgartirish, fayl o'chirish/ko'chirish.
 - Ruxsat so'rovi bitta paragrafda: nima, qaysi vosita, nechta, taxminiy narx (kredit/USD), qayerga.
-- Arzon ko'rinadigan AI video premium reklama sifatida qabul qilinmaydi. Asosiy ishlab chiqarish — Blender Cycles CGI; AI generatsiya faqat moodboard/konsept yoki tasdiqlangan yordamchi qatlam sifatida.
+- Arzon ko'rinadigan AI video premium reklama sifatida qabul qilinmaydi. Asosiy ishlab chiqarish — Blender Cycles CGI (barcha 3D obyektlar Blender'da), montaj va compositing — Adobe After Effects (DaVinci emas); AI generatsiya faqat moodboard/konsept yoki tasdiqlangan yordamchi qatlam sifatida.
 - Mijozlarning shaxsiy profillari faqat alohida yozma ruxsat bilan boshqariladi (`PROFILE_REGISTRY.json` → `client_profiles_policy`).
 - Fakt va raqam o'ylab topilmaydi: manbasiz bo'lsa "tekshirilmagan".
 - Maxfiy kalit chatga, faylga, gitga yozilmaydi (faqat n8n Credentials).
