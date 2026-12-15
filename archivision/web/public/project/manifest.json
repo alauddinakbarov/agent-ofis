@@ -1,0 +1,136 @@
+{
+ "project": "NAMUNA uy (sample)",
+ "source": "SAMPLE — real chizma emas. Quvurni sinash uchun parametrik namuna.",
+ "results": [
+  {
+   "id": "birdseye",
+   "title": "Qush parvozi",
+   "kind": "Bird's-eye view",
+   "file": "birdseye.svg",
+   "render": null
+  },
+  {
+   "id": "program",
+   "title": "Funksional diagramma",
+   "kind": "Program diagram",
+   "file": "program.svg"
+  },
+  {
+   "id": "exploded",
+   "title": "Ajratilgan aksonometriya",
+   "kind": "Exploded axonometric",
+   "file": "exploded.svg"
+  },
+  {
+   "id": "context",
+   "title": "Shahar konteksti",
+   "kind": "Urban context",
+   "file": "context.svg"
+  },
+  {
+   "id": "section",
+   "title": "Kesim A-A",
+   "kind": "Architectural section",
+   "file": "section.svg"
+  },
+  {
+   "id": "floor",
+   "title": "Qavatlar tahlili",
+   "kind": "Floor analysis",
+   "file": "plan_L0.svg",
+   "extra": [
+    "plan_L0.svg",
+    "plan_L1.svg"
+   ]
+  },
+  {
+   "id": "massing",
+   "title": "Massa evolyutsiyasi 3×3",
+   "kind": "3×3 massing evolution",
+   "file": "massing_3x3.svg"
+  },
+  {
+   "id": "elevation",
+   "title": "Old fasad (vektor)",
+   "kind": "Orthographic front elevation",
+   "file": "elevation_front.svg"
+  }
+ ],
+ "pipeline": [
+  {
+   "n": 1,
+   "title": "Manba qabul qilindi",
+   "status": "done",
+   "note": "SAMPLE — real chizma emas. Quvurni sinash uchun parametrik namuna."
+  },
+  {
+   "n": 2,
+   "title": "Geometriya, masshtab, o'lchamlar",
+   "status": "done",
+   "note": "2 qavat, birlik: m"
+  },
+  {
+   "n": 3,
+   "title": "Strukturali JSON",
+   "status": "done",
+   "note": "building.json"
+  },
+  {
+   "n": 4,
+   "title": "3D model",
+   "status": "done",
+   "note": "model.glb"
+  },
+  {
+   "n": 5,
+   "title": "Asl chizma bilan solishtirish",
+   "status": "done",
+   "note": "Geometry Lock 35/35"
+  },
+  {
+   "n": 6,
+   "title": "Materiallar va yoritish",
+   "status": "todo",
+   "note": "Blender (Mac)"
+  },
+  {
+   "n": 7,
+   "title": "Professional render",
+   "status": "todo",
+   "note": "Blender Cycles, Mac'da"
+  },
+  {
+   "n": 8,
+   "title": "Diagrammalar",
+   "status": "done",
+   "note": "7 tur + fasad"
+  },
+  {
+   "n": 9,
+   "title": "Eksport",
+   "status": "done",
+   "note": "GLB, SVG, JSON"
+  },
+  {
+   "n": 10,
+   "title": "Interaktiv sayt",
+   "status": "done",
+   "note": "shu sahifa"
+  },
+  {
+   "n": 11,
+   "title": "Yakuniy sifat nazorati",
+   "status": "warn",
+   "note": "Playwright 390/1440 px"
+  }
+ ],
+ "lock": {
+  "passed": 35,
+  "total": 35,
+  "assumptions": [
+   "Butun bino namunaviy: o'lchamlar chizmadan emas, sinov uchun tanlangan.",
+   "Devor qalinligi 0.30 m, yopma 0.25 m deb olingan.",
+   "Parapet balandligi 1.05 m deb olingan."
+  ]
+ }
+}

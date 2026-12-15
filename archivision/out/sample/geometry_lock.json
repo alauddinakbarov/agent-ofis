@@ -1,0 +1,268 @@
+{
+ "summary": {
+  "passed": 35,
+  "total": 35,
+  "assumptions": [
+   "Butun bino namunaviy: o'lchamlar chizmadan emas, sinov uchun tanlangan.",
+   "Devor qalinligi 0.30 m, yopma 0.25 m deb olingan.",
+   "Parapet balandligi 1.05 m deb olingan."
+  ]
+ },
+ "checks": [
+  {
+   "name": "2-qavat: qavat balandligi zanjiri",
+   "ok": true,
+   "detail": "elevation 3.45 m, kutilgan 3.45 m",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat devor 0: teshiklar devorga sig'adi",
+   "ok": true,
+   "detail": "window 0.80+4.00, door 5.60+1.20, window 8.20+2.40 / devor 12.00 m",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat devor 0: teshiklar ustma-ust emas",
+   "ok": true,
+   "detail": "3 ta teshik",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat devor 0: teshik yopma ostida",
+   "ok": true,
+   "detail": "ok",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat devor 1: teshiklar devorga sig'adi",
+   "ok": true,
+   "detail": "window 1.50+1.60, window 6.50+1.20 / devor 10.00 m",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat devor 1: teshiklar ustma-ust emas",
+   "ok": true,
+   "detail": "2 ta teshik",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat devor 1: teshik yopma ostida",
+   "ok": true,
+   "detail": "ok",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat devor 2: teshiklar devorga sig'adi",
+   "ok": true,
+   "detail": "door 2.00+1.00, window 5.00+0.80, window 9.00+1.60 / devor 12.00 m",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat devor 2: teshiklar ustma-ust emas",
+   "ok": true,
+   "detail": "3 ta teshik",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat devor 2: teshik yopma ostida",
+   "ok": true,
+   "detail": "ok",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat devor 3: teshiklar devorga sig'adi",
+   "ok": true,
+   "detail": "window 2.20+1.60, window 6.80+1.60 / devor 10.00 m",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat devor 3: teshiklar ustma-ust emas",
+   "ok": true,
+   "detail": "2 ta teshik",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat devor 3: teshik yopma ostida",
+   "ok": true,
+   "detail": "ok",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat: xonalar konturni to'ldiradi",
+   "ok": true,
+   "detail": "kontur 120.00 m², xonalar 120.00 m², ustma-ust 0.00 m²",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat: xonalar kontur ichida",
+   "ok": true,
+   "detail": "ok",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat devor 0: teshiklar devorga sig'adi",
+   "ok": true,
+   "detail": "door 1.00+3.60, window 7.20+3.60 / devor 12.00 m",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat devor 0: teshiklar ustma-ust emas",
+   "ok": true,
+   "detail": "2 ta teshik",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat devor 0: teshik yopma ostida",
+   "ok": true,
+   "detail": "ok",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat devor 1: teshiklar devorga sig'adi",
+   "ok": true,
+   "detail": "window 4.50+1.20 / devor 8.00 m",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat devor 1: teshiklar ustma-ust emas",
+   "ok": true,
+   "detail": "1 ta teshik",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat devor 1: teshik yopma ostida",
+   "ok": true,
+   "detail": "ok",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat devor 2: teshiklar devorga sig'adi",
+   "ok": true,
+   "detail": "window 1.50+1.60, window 6.20+0.80, window 9.00+1.60 / devor 12.00 m",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat devor 2: teshiklar ustma-ust emas",
+   "ok": true,
+   "detail": "3 ta teshik",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat devor 2: teshik yopma ostida",
+   "ok": true,
+   "detail": "ok",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat devor 3: teshiklar devorga sig'adi",
+   "ok": true,
+   "detail": "window 1.70+1.60, window 5.50+1.60 / devor 8.00 m",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat devor 3: teshiklar ustma-ust emas",
+   "ok": true,
+   "detail": "2 ta teshik",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat devor 3: teshik yopma ostida",
+   "ok": true,
+   "detail": "ok",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat: xonalar konturni to'ldiradi",
+   "ok": true,
+   "detail": "kontur 96.00 m², xonalar 96.00 m², ustma-ust 0.00 m²",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat: xonalar kontur ichida",
+   "ok": true,
+   "detail": "ok",
+   "kind": "check"
+  },
+  {
+   "name": "Model gabariti X (en)",
+   "ok": true,
+   "detail": "model 12.00 m / chizma 12.00 m",
+   "kind": "check"
+  },
+  {
+   "name": "Model gabariti Y (chuqurlik)",
+   "ok": true,
+   "detail": "model 10.00 m / chizma 10.00 m",
+   "kind": "check"
+  },
+  {
+   "name": "Model balandligi (parapet bilan)",
+   "ok": true,
+   "detail": "model 7.60 m / chizma 7.60 m",
+   "kind": "check"
+  },
+  {
+   "name": "1-qavat: teshiklar soni",
+   "ok": true,
+   "detail": "model 10 / chizma 10",
+   "kind": "check"
+  },
+  {
+   "name": "2-qavat: teshiklar soni",
+   "ok": true,
+   "detail": "model 8 / chizma 8",
+   "kind": "check"
+  },
+  {
+   "name": "Taxmin",
+   "ok": true,
+   "detail": "Butun bino namunaviy: o'lchamlar chizmadan emas, sinov uchun tanlangan.",
+   "kind": "assumption"
+  },
+  {
+   "name": "Taxmin",
+   "ok": true,
+   "detail": "Devor qalinligi 0.30 m, yopma 0.25 m deb olingan.",
+   "kind": "assumption"
+  },
+  {
+   "name": "Taxmin",
+   "ok": true,
+   "detail": "Parapet balandligi 1.05 m deb olingan.",
+   "kind": "assumption"
+  },
+  {
+   "name": "Fasad derazalari: Path.closed = true",
+   "ok": true,
+   "detail": "5/5 kontur yopiq, ortiqcha anchor yo'q",
+   "kind": "check"
+  }
+ ],
+ "paths": [
+  {
+   "id": "win-L0-0",
+   "closed": true,
+   "anchors": 4
+  },
+  {
+   "id": "win-L0-1",
+   "closed": true,
+   "anchors": 4
+  },
+  {
+   "id": "win-L0-2",
+   "closed": true,
+   "anchors": 4
+  },
+  {
+   "id": "win-L1-0",
+   "closed": true,
+   "anchors": 4
+  },
+  {
+   "id": "win-L1-1",
+   "closed": true,
+   "anchors": 4
+  }
+ ]
+}

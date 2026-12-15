@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "name": "NAMUNA uy (sample)",
+    "source": "SAMPLE — real chizma emas. Quvurni sinash uchun parametrik namuna.",
+    "units": "m",
+    "north_deg": 0,
+    "assumptions": [
+      "Butun bino namunaviy: o'lchamlar chizmadan emas, sinov uchun tanlangan.",
+      "Devor qalinligi 0.30 m, yopma 0.25 m deb olingan.",
+      "Parapet balandligi 1.05 m deb olingan."
+    ]
+  },
+  "site": { "polygon": [[-6, -8], [20, -8], [20, 16], [-6, 16]] },
+  "wall_thickness": 0.3,
+  "slab_thickness": 0.25,
+  "levels": [
+    {
+      "name": "1-qavat",
+      "elevation": 0.0,
+      "height": 3.2,
+      "outline": [[0, 0], [12, 0], [12, 10], [0, 10]],
+      "rooms": [
+        { "name": "Mehmonxona", "program": "living", "polygon": [[0, 0], [7, 0], [7, 6], [0, 6]] },
+        { "name": "Oshxona", "program": "kitchen", "polygon": [[7, 0], [12, 0], [12, 5], [7, 5]] },
+        { "name": "Zina / koridor", "program": "circulation", "polygon": [[7, 5], [12, 5], [12, 10], [7, 10]] },
+        { "name": "Mehmon xonasi", "program": "bedroom", "polygon": [[0, 6], [4, 6], [4, 10], [0, 10]] },
+        { "name": "Hammom", "program": "service", "polygon": [[4, 6], [7, 6], [7, 10], [4, 10]] }
+      ],
+      "openings": [
+        { "edge": 0, "type": "window", "offset": 0.8, "width": 4.0, "sill": 0.3, "height": 2.4 },
+        { "edge": 0, "type": "door", "offset": 5.6, "width": 1.2, "sill": 0.0, "height": 2.4 },
+        { "edge": 0, "type": "window", "offset": 8.2, "width": 2.4, "sill": 0.9, "height": 1.5 },
+        { "edge": 1, "type": "window", "offset": 1.5, "width": 1.6, "sill": 0.9, "height": 1.5 },
+        { "edge": 1, "type": "window", "offset": 6.5, "width": 1.2, "sill": 0.9, "height": 1.5 },
+        { "edge": 2, "type": "door", "offset": 2.0, "width": 1.0, "sill": 0.0, "height": 2.2 },
+        { "edge": 2, "type": "window", "offset": 5.0, "width": 0.8, "sill": 1.5, "height": 0.8 },
+        { "edge": 2, "type": "window", "offset": 9.0, "width": 1.6, "sill": 0.9, "height": 1.5 },
+        { "edge": 3, "type": "window", "offset": 2.2, "width": 1.6, "sill": 0.9, "height": 1.5 },
+        { "edge": 3, "type": "window", "offset": 6.8, "width": 1.6, "sill": 0.9, "height": 1.5 }
+      ]
+    },
+    {
+      "name": "2-qavat",
+      "elevation": 3.45,
+      "height": 3.0,
+      "outline": [[0, 2], [12, 2], [12, 10], [0, 10]],
+      "terrace": { "polygon": [[0, 0], [12, 0], [12, 2], [0, 2]], "parapet": 1.05 },
+      "rooms": [
+        { "name": "Asosiy yotoqxona", "program": "bedroom", "polygon": [[0, 2], [6, 2], [6, 7], [0, 7]] },
+        { "name": "Bolalar xonasi", "program": "bedroom", "polygon": [[0, 7], [5, 7], [5, 10], [0, 10]] },
+        { "name": "Hammom", "program": "service", "polygon": [[5, 7], [7, 7], [7, 10], [5, 10]] },
+        { "name": "Zina / koridor", "program": "circulation", "polygon": [[7, 5], [12, 5], [12, 10], [7, 10]] },
+        { "name": "Kabinet", "program": "work", "polygon": [[6, 2], [12, 2], [12, 5], [7, 5], [7, 7], [6, 7]] }
+      ],
+      "openings": [
+        { "edge": 0, "type": "door", "offset": 1.0, "width": 3.6, "sill": 0.0, "height": 2.4 },
+        { "edge": 0, "type": "window", "offset": 7.2, "width": 3.6, "sill": 0.6, "height": 1.8 },
+        { "edge": 1, "type": "window", "offset": 4.5, "width": 1.2, "sill": 0.9, "height": 1.5 },
+        { "edge": 2, "type": "window", "offset": 1.5, "width": 1.6, "sill": 0.9, "height": 1.5 },
+        { "edge": 2, "type": "window", "offset": 6.2, "width": 0.8, "sill": 1.5, "height": 0.8 },
+        { "edge": 2, "type": "window", "offset": 9.0, "width": 1.6, "sill": 0.9, "height": 1.5 },
+        { "edge": 3, "type": "window", "offset": 1.7, "width": 1.6, "sill": 0.9, "height": 1.5 },
+        { "edge": 3, "type": "window", "offset": 5.5, "width": 1.6, "sill": 0.9, "height": 1.5 }
+      ]
+    }
+  ],
+  "roof": { "type": "flat", "parapet": 0.9, "overhang": 0.0 }
+}

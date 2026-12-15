@@ -1,0 +1,68 @@
+[
+ {
+  "level": "1-qavat",
+  "gross": 120.0,
+  "net_inside_walls": 107.16,
+  "terrace": 0,
+  "rooms": [
+   {
+    "name": "Mehmonxona",
+    "program": "living",
+    "area": 42.0
+   },
+   {
+    "name": "Oshxona",
+    "program": "kitchen",
+    "area": 25.0
+   },
+   {
+    "name": "Zina / koridor",
+    "program": "circulation",
+    "area": 25.0
+   },
+   {
+    "name": "Mehmon xonasi",
+    "program": "bedroom",
+    "area": 16.0
+   },
+   {
+    "name": "Hammom",
+    "program": "service",
+    "area": 12.0
+   }
+  ]
+ },
+ {
+  "level": "2-qavat",
+  "gross": 96.0,
+  "net_inside_walls": 84.36,
+  "terrace": 24.0,
+  "rooms": [
+   {
+    "name": "Asosiy yotoqxona",
+    "program": "bedroom",
+    "area": 30.0
+   },
+   {
+    "name": "Bolalar xonasi",
+    "program": "bedroom",
+    "area": 15.0
+   },
+   {
+    "name": "Hammom",
+    "program": "service",
+    "area": 6.0
+   },
+   {
+    "name": "Zina / koridor",
+    "program": "circulation",
+    "area": 25.0
+   },
+   {
+    "name": "Kabinet",
+    "program": "work",
+    "area": 20.0
+   }
+  ]
+ }
+]

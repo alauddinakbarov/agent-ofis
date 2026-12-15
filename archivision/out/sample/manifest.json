@@ -1,0 +1,59 @@
+{
+ "project": "NAMUNA uy (sample)",
+ "source": "SAMPLE — real chizma emas. Quvurni sinash uchun parametrik namuna.",
+ "results": [
+  {
+   "id": "birdseye",
+   "title": "Qush parvozi",
+   "kind": "Bird's-eye view",
+   "file": "birdseye.svg",
+   "render": null
+  },
+  {
+   "id": "program",
+   "title": "Funksional diagramma",
+   "kind": "Program diagram",
+   "file": "program.svg"
+  },
+  {
+   "id": "exploded",
+   "title": "Ajratilgan aksonometriya",
+   "kind": "Exploded axonometric",
+   "file": "exploded.svg"
+  },
+  {
+   "id": "context",
+   "title": "Shahar konteksti",
+   "kind": "Urban context",
+   "file": "context.svg"
+  },
+  {
+   "id": "section",
+   "title": "Kesim A-A",
+   "kind": "Architectural section",
+   "file": "section.svg"
+  },
+  {
+   "id": "floor",
+   "title": "Qavatlar tahlili",
+   "kind": "Floor analysis",
+   "file": "plan_L0.svg",
+   "extra": [
+    "plan_L0.svg",
+    "plan_L1.svg"
+   ]
+  },
+  {
+   "id": "massing",
+   "title": "Massa evolyutsiyasi 3×3",
+   "kind": "3×3 massing evolution",
+   "file": "massing_3x3.svg"
+  },
+  {
+   "id": "elevation",
+   "title": "Old fasad (vektor)",
+   "kind": "Orthographic front elevation",
+   "file": "elevation_front.svg"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@theme {
+  --color-paper: #F5F5F0;
+  --color-ink: #151513;
+  --color-olive: #5A5A40;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+html, body { background: var(--color-paper); color: var(--color-ink); }
+.masonry { column-gap: 1rem; }
+.masonry > * { break-inside: avoid; margin-bottom: 1rem; }
