@@ -1,6 +1,6 @@
 # Skill inventari — 2026-12-15 (bulut sessiyasiga sinxronlangan)
 
-Manba: claude.ai'dagi sinxron skill'lar. MacBook'dagi Desktop skill papkasi, ~/.claude, ~/.agents va Keyframes Full Visual paketi O'QILMADI (Mac ulanmagan).
+Manba: claude.ai'dagi sinxron skill'lar (67 ta) + Mac probe'lari (2026-12-15, mac_navbat orqali). Desktop papkasini o'qib bo'lmadi (macOS PermissionError).
 
 ## Alauddinning o'z skill'lari (holding skill'lari ularga tayanadi)
 
@@ -26,7 +26,12 @@ ai-video-director, anatomy, anima, animate, auto-editor, auto-editor-export, aut
 
 Plagin to'plamlari: social-media-skills (~100), zizi-skills, superpowers, small-business, marketing, engineering, productivity, code-modernization, unity, unreal-engine, frontend-design.
 
-⚠️ "Keyframes Full Visual" nomli paket sinxron ro'yxatda topilmadi. U Mac'da bo'lsa — Mac ulanganda audit qilinadi.
+✅ Keyframes Full Visual topildi: Mac `~/AgentOfis/keyframes` (v0.2.14, full-visual 0.2.2). Ichida AGENTS.md/CLAUDE.md, SETUP.md, 80 ta `scripts/*.mjs`, `.agents/skills/full-visual`. Doctor (8-dek): hammasi ok, faqat ElevenLabs ovoz kaliti yo'q. Asosiy qoida: har tasvir kodda chizilgan yoki real footage, AI generatsiya emas; bitta tasdiq (Full Visual uchun transkript), keyin butun video bir yo'la.
+
+## Mac'dagi skill papkalari (probe v1/v2)
+- `~/.claude/skills`: faqat `synced` (claude.ai sinxroni). Holding skill'lari `install_shared_skills.sh` bilan ulanadi.
+- `~/.agents/skills` (Cursor agentlari): agent-sdk-create-agent, automate, autopilot, canvas, create-hook, create-rule, create-skill, create-subagent, deploy-with-vercel, goal, loop, migrate-to-skills, new-repo, onboard, origin, rename-chat, review, review-bugbot, review-security, sdk, share, shell, split-to-prs, statusline, update-cli-config, update-cursor-settings, visualize.
+- Claude Desktop MCP: blender, excel, freecad.
 
 ## Qo'shilgan tashqi skill: archivision-studio (2026-12-15, egasi yukladi)
 - Joyi: `03_AI_ARCHITECTURE/.claude/skills/archivision-studio/` (asl nusxa o'zgartirilmagan, `cp -n`). Bulut sessiyasida `~/.claude/skills/` ga ham nusxa (vaqtinchalik).

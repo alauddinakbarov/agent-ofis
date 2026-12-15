@@ -12,9 +12,13 @@ Sana: 2026-12-15 · Tayyorladi: Claude (TEMUR rolida) · Repo: `alauddinakbarov/
 | Integratsiyalar | ✅ 6 tasi real so'rov bilan tekshirildi | `INTEGRATIONS/integrations_status.md` |
 | Pilot hero frame 4K | HERO_STATUS | HERO_EVIDENCE |
 | Pilot 10–15 s video | ⏸ boshlanmagan (ataylab) | Hero tasdig'ini kutadi |
+| Yagona integratsiya (Claude Projects → n8n → Mac) | ✅ bo'g'inlar bepul test bilan tekshirildi | `INTEGRATIONS/claude_projects_bridge.md` |
+| Mac ijro: Blender / FreeCAD / Remotion | ✅ real ishga tushirildi | mac_navbat probe v3 (15-dek) |
+| Umumiy skill'lar Mac Claude Code'da | ✅ 10 ta symlink `~/.claude/skills` | install_v1 job (15-dek) |
+| 8 ta Claude Project Instructions | ✅ tayyor | `INTEGRATIONS/claude_projects/*.md` |
 
 ## 2. Audit natijasi
-- **MacBook ulanmagan.** Sessiya bulut konteynerida; Remote Control papka ro'yxati bo'sh. Shuning uchun Desktop'dagi skill papkasi, yashirin `.claude`/`.agents`, Mac'dagi CLAUDE.md/AGENTS.md/README/SETUP fayllari va **Keyframes Full Visual** paketi O'QILMADI. Workspace git repo ichida yaratildi; Mac'ga `git pull` bilan tushadi.
+- (15-dek yangilanish: Mac mac_navbat orqali audit qilindi — 7-bo'limga qarang.) **MacBook Remote Control orqali ulanmagan.** Sessiya bulut konteynerida; Remote Control papka ro'yxati bo'sh. Shuning uchun Desktop'dagi skill papkasi, yashirin `.claude`/`.agents`, Mac'dagi CLAUDE.md/AGENTS.md/README/SETUP fayllari va **Keyframes Full Visual** paketi O'QILMADI. Workspace git repo ichida yaratildi; Mac'ga `git pull` bilan tushadi.
 - O'qildi: claude.ai'ga sinxronlangan 13 ta shaxsiy skill (temur-buyruq, agent-ofis, n8n boshqaruv, bu-nimadan-yasalgan-video, pc-video-fon-tizimi, sochniy-video-darajasi, nega-shunday, hasan, chizmadan-renderga va b.) + ~60 tashqi skill paketi → `INTEGRATIONS/skills_inventory.md`.
 - n8n: 38 workflow, 27 credential (faqat nomlar), 3 jadval → `INTEGRATIONS/n8n_inventory.md`. Hech narsa o'zgartirilmadi, hech qaysi workflow ishga tushirilmadi.
 - Mac navbati: Blender 5.3.0 Mac'da bor (log); oxirgi job 13-dek. Bugun Mac'ga job yuborilmadi (ishlayotgan jarayonlarni buzmaslik uchun).
@@ -50,3 +54,12 @@ Pastdagi "Keyingi qadam" bo'limiga qarang.
 - Qoida: hero frame tasdiqlanmaguncha animatsiya render qilinmaydi (BNY DECISIONS).
 - Qoida: test tekshiruv nuqtasi deterministik bo'lmagan joyga (setka chizig'i) tushmasin.
 - Qayta ishlatiladigan vosita: `hero_scene.py` — keyingi PC qadamlari uchun shablon.
+
+## 7. Yagona tizim integratsiyasi (2026-12-15, 2-bosqich)
+- **Inventar:** 67 sinxron skill + 10 holding skill; Mac: Blender 5.3.0, FreeCAD 1.1.4, Remotion 4.0.548, Keyframes 0.2.14, Claude Code 2.1.345, CapCut, Shapr3D, Figma, Canva, Cursor. Twinmotion va DaVinci Resolve o'rnatilmagan. Tafsilot: `INTEGRATIONS/skills_inventory.md` va `integrations_status.md`.
+- **Umumiy skill'lar:** `SHARED_SKILLS/install_shared_skills.sh` (faqat symlink, ustidan yozmaydi). Mac'da repo `~/AgentOfis/holding` ga klonlandi va 10 skill `~/.claude/skills` ga ulandi, ya'ni ular Mac'dagi barcha Claude Code loyihalarida ko'rinadi.
+- **Loyiha xotirasi:** har loyihada `MEMORY.md`, CLAUDE.md'da `@MEMORY.md` + `@brand/brand-card.md` importi.
+- **Izolyatsiya:** `quality-control/scripts/isolation_check.py` boshqa loyihaning brend belgilarini (HEX, shrift, nom) topadi. Birinchi ishga tushirishda mening xatoyimni ushladi: MEMORY.md boshqa brendlarni sanab o'tgan edi, tuzatildi.
+- **Skill va vosita tanlash:** `00_TEMUR/registry/capabilities.json` + `temur.py plan|intake`. Pullik vosita va nashr avtomatik "tasdiq kerak" deb belgilanadi, mavjud bo'lmagan vosita (Twinmotion) yashirilmaydi.
+- **Ko'prik:** n8n jadvali `holding_topshiriqlar` (TW0JyjDFydqLdVcb) yaratildi. Bu barcha loyihalardan kelgan topshiriqlarning yagona jurnali.
+- **Testlar:** `run_all.sh` ALL PASS (bulutda). Mac natijasi: MAC_TESTS.
