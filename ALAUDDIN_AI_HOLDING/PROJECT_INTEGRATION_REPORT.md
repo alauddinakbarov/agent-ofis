@@ -182,3 +182,14 @@ Har production o'zgarishidan oldin: `get_workflow_versions` bilan joriy versiya 
 - OmniBridge qayerda o'rnatilgan (ilova nomi / papka)?
 - Keyframes'ning qaysi nusxasi asosiy: `~/AgentOfis/keyframes` yoki `~/Desktop/skill/$`?
 - `Qdrant account` va `Qdrant account 2`, `Telegram account 2` — qaysi biri amaldagi?
+
+
+## Ilova: production tuzatishlar (2026-12-15, ega ruxsati bilan)
+| # | Ish | Natija | Rollback |
+|---|---|---|---|
+| 1 | Errors (08EL7IgI24PGAqjr) | ✅ Telegram tugun sozlandi, nashr 6ba73054; 27 faol workflow errorWorkflow'ga ulandi; sinov: "Lab \| Errors sinovi" exec 3576 xato → Errors exec 3577 muvaffaqiyat (sinov workflow keyin nashrdan olindi, o'chirilmagan) | debb51d2 ni publish; errorWorkflow=DEFAULT |
+| 2 | Temur chati (0KuWuNEMdH802MVz) | ✅ chatTrigger authentication=n8nUserAuth, live 3ea3760b (diff: faqat shu parametr). Qoralama 79141b4a ga ham qo'shildi (fd5c1462), nashr qilinmagan. Tashqi URL sinovi: bu muhitdan host yopiq — tekshirilmadi | ef3402f3 ni publish |
+| 3 | RAG (RF8x02uhcv3GchIg) | 🟡 OpenAI embeddings (credentialsiz) → Gemini gemini-embedding-001; knowledge → brand_v2; metadata loyiha/tur/fayl/sana; nashr 5b380d1f, trigger activated. To'liq sinov: AI Knowledge papkasiga fayl tushganda | e19b801c ni publish |
+| 4 | Mac navbat tokeni | ⏸ bajarilmadi: MCP orqali credential yaratib bo'lmaydi, Mac faqat o'qish uchun ulangan, worker faol ishlayapti (token almashsa uziladi) | — |
+
+Token uchun egasi qadamlari: (a) n8n → Credentials → Header Auth (nom: `Mac navbat token`, header `X-Agent-Token`, yangi qiymat); (b) Mac'da `~/AgentOfis` ga yozish ruxsati — worker.py tokenni Keychain/fayldan o'qiydigan qilib yangilanadi; (c) keyin bir vaqtda workflow webhook'lari credential'ga o'tkaziladi va eski token bekor qilinadi.
