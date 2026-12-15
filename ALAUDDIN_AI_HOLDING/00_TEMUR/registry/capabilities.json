@@ -15,8 +15,9 @@
   },
   "claude_code_mac": {
    "desc": "Mac'dagi Claude Code CLI ~/.local/bin/claude",
-   "status": "present",
-   "evidence": "probe v2: ~/.local/bin/claude 2.1.345; worker PATH'ida yo'q (to'liq yo'l bilan chaqirish kerak)"
+   "status": "verified",
+   "evidence": "probe v4 (2026-12-15): worker'dan `claude -p` rc 0, HOLDING_OK; runner 01_AUTOMATION_LAB/scripts/holding_run.py (mac_navbat python job orqali); holding_run test mac_navbat #142: rc 0, 18.8 s, natija Drive'da (2026-12-15)",
+   "how": "mac_navbat: dastur=python, skript holding_run.py --project <id> --run-id <rid> --task '...'"
   },
   "mac_navbat": {
    "desc": "n8n jadval jsxRYankWBUfVZyL -> Mac worker (python/blender/freecad)",
@@ -112,7 +113,7 @@
    "skills": [],
    "cost": "free",
    "status": "missing",
-   "note": "Mac /Applications'da topilmadi (probe v1). Arxitektura render Blender'da."
+   "note": "Mac'da yo'q (probe v1/v4, Homebrew ham yo'q). O'rnatish: egasi Epic Games Launcher orqali (hisob + admin). Hozircha arch-viz Blender'da."
   },
   {
    "id": "motion_graphics",
@@ -157,7 +158,7 @@
    ],
    "cost": "free",
    "status": "present",
-   "evidence": "probe v3: v0.2.14, full-visual 0.2.2, doctor 8-dek: hammasi ok, faqat ElevenLabs ovoz kaliti yo'q. Funksional render qilinmadi"
+   "evidence": "doctor 2026-12-15 (probe v4): node/ffmpeg/browser/packs/keys ok; voice: ElevenLabs kaliti yo'q (egasi `npx -y @elevenlabs/cli@1.8.0 onboard init --env-path .env.local`)"
   },
   {
    "id": "video_edit_ffmpeg",

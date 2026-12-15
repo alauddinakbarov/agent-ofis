@@ -13,7 +13,7 @@ Har topshiriq oxirida yangilanadi (xato → sabab → yangi qoida/test → saboq
 - To'liq ro'yxat: `DECISIONS.md`.
 
 ## Saboqlar (xato → qoida)
-- (hali yo'q)
+- 2026-12-15: mac_navbat job skripti repodagi faylni `exec(open(...))` bilan chaqirgan, fayl hali pull qilinmagan → FileNotFoundError (#141). Qoida: yangi skript job ichiga to'liq matn bilan beriladi yoki avval pull qilinadi.
 
 ## Izolyatsiya
 Bu loyihada faqat `brand/brand-card.md` ishlatiladi. Boshqa loyihalarning brend belgilari (ro'yxati: `../00_TEMUR/registry/projects.json` → brand_tokens) bu papkada uchramasligi kerak.

@@ -31,3 +31,14 @@ run_id: `lab-20261215-holding-integration` · Bajardi: Claude (Automation Lab + 
 
 ## Mac'da yaratilgan narsalar (hech narsa o'chirilmagan)
 `~/AgentOfis/holding` (repo kloni), `~/AgentOfis/holding_venv`, `~/AgentOfis/remotion/jobs/holding_test`, `~/.claude/skills` ichida 10 ta symlink, `git stash` ichida Mac test logi ("mac test log"). n8n'da: `holding_topshiriqlar` jadvali (1 ta test qatori) va mac_navbat'ga 7 ta qator.
+
+## Bo'shliqlarni yopish (2026-12-15, 2-bosqich)
+| Bo'shliq | Holat | Dalil / keyingi qadam |
+|---|---|---|
+| Claude Project → skill/QC talab qiladigan ish | ✅ yopildi | `holding_run.py` (mac_navbat → `claude -p` loyiha papkasida). Test #142: rc 0, 18.8 s, xulosa fayli Drive'da va mazmuni to'g'ri. Project Instructions yangilandi (`claude_code` ijrochisi). |
+| Mac Claude Code headless | ✅ verified | probe v4: `HOLDING_OK`. #141 xato (fayl pull'dan oldin chaqirilgan) → saboq: job skripti to'liq matn bilan beriladi. |
+| Desktop/Downloads TCC | ⏳ egasi | Full Disk Access: Xcode Python.app (aniq yo'l — `INTEGRATIONS/claude_projects_bridge.md`). |
+| Keyframes ovoz kaliti | ⏳ egasi | `npx -y @elevenlabs/cli@1.8.0 onboard init --env-path .env.local` (brauzerda kirish). |
+| Twinmotion / DaVinci Resolve | ⏳ egasi | Homebrew yo'q; Epic Launcher / Blackmagic .dmg, hisob + admin. Blender o'rnini bosadi. |
+| Avtomatik dispetcher (n8n) | ⏳ ruxsat | Yangi workflow faollashtirish — production o'zgarishi. |
+| Xarajat aniqligi | ⚠️ | holding_run hisobotida `total_cost_usd` 0.23 (ro'yxat ekvivalenti). Obuna yoki API kalit ekanini egasi `/status` bilan tasdiqlashi kerak. |

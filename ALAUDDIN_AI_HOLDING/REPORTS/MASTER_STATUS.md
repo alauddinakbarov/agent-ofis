@@ -15,6 +15,8 @@ Sana: 2026-12-15 · Tayyorladi: Claude (TEMUR rolida) · Repo: `alauddinakbarov/
 | Yagona integratsiya (Claude Projects → n8n → Mac) | ✅ bo'g'inlar bepul test bilan tekshirildi | `INTEGRATIONS/claude_projects_bridge.md` |
 | Mac ijro: Blender / FreeCAD / Remotion | ✅ real ishga tushirildi | mac_navbat probe v3 (15-dek) |
 | Umumiy skill'lar Mac Claude Code'da | ✅ 10 ta symlink `~/.claude/skills` | install_v1 job (15-dek) |
+| Claude Project → Mac Claude Code (skill/QC) | ✅ `holding_run.py`, test #142 rc 0 | `REPORTS/2026-12-15_holding_integration.md` (2-bosqich) |
+| Egasi qo'li kerak: Full Disk Access, ElevenLabs kirish, Twinmotion/DaVinci | ⏳ | `INTEGRATIONS/claude_projects_bridge.md` → Cheklovlar |
 | 8 ta Claude Project Instructions | ✅ tayyor | `INTEGRATIONS/claude_projects/*.md` |
 
 ## 2. Audit natijasi
