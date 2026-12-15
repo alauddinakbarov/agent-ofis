@@ -9,11 +9,16 @@ Har topshiriq oxirida yangilanadi (xato → sabab → yangi qoida/test → saboq
 - n8n workflow/jadval: RfyTKgdBQfZx0Wvs
 - Loyiha skill'i: `hasan-aka-ukalar-studio`; mavjud skill'lar: hasan-aka-ukalar-video-qoidalari
 
+- 1-qism "Non nimadan tayyorlanadi?" 2026-12-11 da joylangan: YouTube id F9YFw-5WLz4 (manba: n8n exec 3361).
+- 2026-12-10: bir xil fayl ikki marta yuklangan, id FPUY190ezwY va oXIC6znBrRM (manba: n8n exec 3225, 3227). Takrorligi YouTube'da tekshirilmagan.
+- Mac'da Adobe After Effects 2027 va aerender bor; Baloo 2 va Nunito shriftlari yo'q (manba: mac_navbat #145, 2026-12-15).
+- Agent/dastur/skill xaritasi: `PROFILE_REGISTRY.json`.
+
 ## Qarorlar
 - To'liq ro'yxat: `DECISIONS.md`.
 
 ## Saboqlar (xato → qoida)
-- (hali yo'q)
+- n8n joylashda `privacy` bo'sh qolsa video `public` chiqadi → har chaqiruvda `privacy` aniq beriladi (2026-12-15 audit).
 
 ## Izolyatsiya
 Bu loyihada faqat `brand/brand-card.md` ishlatiladi. Boshqa loyihalarning brend belgilari (ro'yxati: `../00_TEMUR/registry/projects.json` → brand_tokens) bu papkada uchramasligi kerak.

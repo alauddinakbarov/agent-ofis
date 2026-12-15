@@ -1,6 +1,35 @@
 # Hasan va aka-ukalar — holat
 
+Yangilandi: 2026-12-15 (run_id `hasan-20261215-0645-route-test`).
+
+## Jurnal
 | Sana | run_id | Holat | Izoh |
 |---|---|---|---|
+| 2026-12-10 | — | joylangan | n8n exec 3225 va 3227: bir xil fayl ikki marta YouTube'ga yuklangan (id FPUY190ezwY, oXIC6znBrRM). Takror bo'lishi mumkin — YouTube Studio'da tekshirish kerak |
+| 2026-12-11 | — | joylangan | 1-qism "Non nimadan tayyorlanadi?" — n8n exec 3361, YouTube id F9YFw-5WLz4, privacy `public` |
 | 2026-12-15 | init | done | Workspace yaratildi (bootstrap) |
-| 2026-12-15 | skill-v1 | done | Skill `hasan-aka-ukalar-studio` yaratildi: validator PASS, tests/run_tests.sh PASS |
+| 2026-12-15 | skill-v1 | done | Skill `hasan-aka-ukalar-studio`: validator PASS, tests PASS |
+| 2026-12-15 | hasan-20261215-0645-route-test | done | Doimiy fayllar yangilandi, integratsiyalar sinaldi (pastda) |
+
+## Integratsiyalar (2026-12-15, faqat bepul o'qish/dry-run)
+| Bo'g'in | Natija | Dalil |
+|---|---|---|
+| Loyiha testlari (bulut) | ✅ PASS | `run_tests.sh` 4/4, `run_all.sh` ALL PASS, isolation PASS, validate_skill PASS |
+| TEMUR marshruti | ✅ | `temur.py route` → hasan-va-aka-ukalar / hasan-aka-ukalar-studio |
+| Claude → n8n → Mac | ✅ | holding_topshiriqlar qatori + mac_navbat #145 → 41 s da "tayyor", natija Drive'da |
+| Mac `holding_run.py --dry-run` (hasan) | ✅ rc 0 | mac_navbat #145 |
+| After Effects 2027 + aerender | ✅ ishga tushadi | #145: topildi; #146: `aerender -help` ishladi (36 s, usage chiqdi). Haqiqiy loyiha render qilinmagan |
+| Blender (Mac) | ◻️ o'rnatilgan | #145; `hasan-ovoz/blender/sinov_ali_01.mp4` bor |
+| ElevenLabs | ✅ o'qish | Creator tarif, 16 139 / 121 431 belgi |
+| n8n YouTube joylash RfyTKgdBQfZx0Wvs | ⚠️ ishlaydi, xavfli sozlama | 3 ta muvaffaqiyatli qo'lda ijro; nofaol (publish qilinmagan) — pastga qarang |
+| n8n Temur (0KuWuNEMdH802MVz) | ◻️ chaqirilmadi | LLM tokeni sarflaydi; egasi so'rasa |
+| Brend shriftlari (Baloo 2, Nunito) Mac'da | ❌ topilmadi | #145: /Library/Fonts, ~/Library/Fonts, /System/Library/Fonts da yo'q |
+| ElevenLabs oila voice_id lari | ❌ topilmadi | Brend kartasida yo'q; ElevenLabs'da "Hasan/Husan" nomli o'z ovozi topilmadi |
+| Mac repo nusxasi | ⚠️ orqada | Mac HEAD d451e64, GitHub'da yangiroq commitlar bor |
+
+## Ochiq savollar (egasi hal qiladi)
+1. Jadval: brend kartasi "haftada 2 epizod", skill "dushanba, chorshanba, juma" deydi. Qaysi biri? (Hozircha karta ustun.)
+2. ElevenLabs'dagi Hasan, Husan, Ali ovozlarining voice_id lari qaysi? Kartaga yoziladi.
+3. n8n joylash workflow: `privacy` bo'sh kelsa `public` ga tushadi va `notifySubscribers=true`. `private` default qilib qo'yish (production o'zgarishi, "ha" kerak)?
+4. 10-dekabrdagi ikki yuklash (FPUY190ezwY, oXIC6znBrRM) takrormi — kanalda qoldirilsinmi?
+5. Baloo 2 va Nunito (Google Fonts, bepul) Mac'ga o'rnatilsinmi?
