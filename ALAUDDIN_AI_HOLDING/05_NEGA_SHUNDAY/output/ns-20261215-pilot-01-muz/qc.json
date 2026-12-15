@@ -1,0 +1,53 @@
+{
+  "file": "/tmp/ns/ns-pilot-01-muz.mp4",
+  "codec": "h264",
+  "size": "1080x1920",
+  "fps": 30.0,
+  "duration": 14.5,
+  "audio_streams": 1,
+  "gates": [
+    {
+      "gate": "resolution",
+      "pass": true,
+      "value": "1080x1920",
+      "need": "1080x1920"
+    },
+    {
+      "gate": "fps",
+      "pass": true,
+      "value": 30.0,
+      "need": 30
+    },
+    {
+      "gate": "duration_s",
+      "pass": true,
+      "value": 14.5,
+      "need": "3..90"
+    },
+    {
+      "gate": "pix_fmt",
+      "pass": true,
+      "value": "yuv420p",
+      "need": "yuv420p"
+    },
+    {
+      "gate": "black_segments",
+      "pass": true,
+      "value": 0,
+      "need": 0
+    },
+    {
+      "gate": "frozen_segments_over_1_5s",
+      "pass": true,
+      "value": 0,
+      "need": 0
+    },
+    {
+      "gate": "integrated_lufs",
+      "pass": true,
+      "value": -14.9,
+      "need": "-14 +/- 1.5"
+    }
+  ],
+  "verdict": "PASS"
+}

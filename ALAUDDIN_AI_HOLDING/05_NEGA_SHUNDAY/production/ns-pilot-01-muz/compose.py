@@ -153,7 +153,7 @@ def scene1(img, dr, t):
         if by > wl + 15: dr.ellipse([bx - rr, by - rr, bx + rr, by + rr], outline=INK2, width=2)
     for i in range(7):  # yoriqlar
         x0 = 330 + i * 60; pline(dr, [(x0, wl + 120 + i * 40), (x0 + 30, wl + 150 + i * 40), (x0 + 10, wl + 190 + i * 40)], t, 20 + i, width=2, fill=INK2)
-    label(dr, "01", "~10% suv ustida", (740, wl - 120), (560, wl - 55), t, 18, 30)
+    label(dr, "01", "~10% suv ustida", (780, wl - 170), (575, wl - 50), t, 18, 30)
     label(dr, "02", "~90% suv ostida", (660, SAFE_B - 30), (560, wl + 380), t, 34, 31, color=RED)
     dr.text((W - SAFE_S, SAFE_B + 30), "Manba: USGS", font=F_SM, fill=INK2, anchor="ra")
 
@@ -205,8 +205,13 @@ def scene3(img, dr, t):
     tt = t - 156
     if S3_FRAMES:
         fr = Image.open(os.path.join(S3, S3_FRAMES[min(tt, len(S3_FRAMES) - 1)])).convert("RGBA")
-        fr = fr.resize((int(W * 0.6), int(H * 0.6)), Image.LANCZOS) if fr.width != int(W * 0.6) else fr
-        img.alpha_composite(fr, ((W - fr.width) // 2, 200))
+        # chetlarda kesilgan atomlar keskin ko'rinmasin: yon tomonda yumshoq so'nish
+        a = np.array(fr.split()[3], np.float32)
+        ramp = np.clip(np.minimum(np.arange(fr.width), fr.width - 1 - np.arange(fr.width)) / 70.0, 0, 1)
+        fr.putalpha(Image.fromarray((a * ramp[None, :]).astype(np.uint8)))
+        sc_ = 0.8
+        fr = fr.resize((int(fr.width * sc_), int(fr.height * sc_)), Image.LANCZOS)
+        img.alpha_composite(fr, ((W - fr.width) // 2, 351))
     # legenda (xavfsiz zonada)
     y0 = SAFE_B - 110
     dr.ellipse([SAFE_S + 10, y0, SAFE_S + 50, y0 + 40], fill=(233, 229, 220), outline=INK, width=3)
