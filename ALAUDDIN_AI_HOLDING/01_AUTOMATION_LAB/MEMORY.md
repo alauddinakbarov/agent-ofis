@@ -1,0 +1,20 @@
+# Automation Lab — loyiha xotirasi
+
+Faqat shu loyihaga tegishli, TEKSHIRILGAN faktlar. Har yozuv: sana + manba. Taxmin yozilmaydi.
+Har topshiriq oxirida yangilanadi (xato → sabab → yangi qoida/test → saboq).
+
+## Doimiy faktlar
+- Missiya: n8n workflowlar, MCP integratsiyalar, Mac navbati, skriptlar va testlar: holdingning texnik infratuzilmasi.
+- Kanallar: —
+- n8n workflow/jadval: CaEMkNf3uzoI3pUY, 08EL7IgI24PGAqjr, TaFA2merRpIg7A1J
+- Loyiha skill'i: `automation-lab-engineer`; mavjud skill'lar: agent-ofis-n8n-boshqaruv, mcp-ornatuvchi
+
+## Qarorlar
+- To'liq ro'yxat: `DECISIONS.md`.
+
+## Saboqlar (xato → qoida)
+- (hali yo'q)
+
+## Izolyatsiya
+Bu loyihada faqat `brand/brand-card.md` ishlatiladi. Boshqa loyihalarning brend belgilari (ro'yxati: `../00_TEMUR/registry/projects.json` → brand_tokens) bu papkada uchramasligi kerak.
+Tekshiruv: `python3 ../SHARED_SKILLS/quality-control/scripts/isolation_check.py`.

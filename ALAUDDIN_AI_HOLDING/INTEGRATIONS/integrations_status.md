@@ -5,7 +5,7 @@
 | Integratsiya | Holat | Dalil / izoh |
 |---|---|---|
 | n8n Cloud MCP (akbaroff.app.n8n.cloud) | ✅ tekshirildi | 38 workflow, 27 credential nomi, 3 jadval o'qildi |
-| Mac worker (mac_navbat) | ⚠️ noma'lum | Oxirgi bajarilgan job 13-dek 10:24; bugun job yuborilmadi, ishchi tirikligi tekshirilmadi |
+| Mac worker (mac_navbat) | ✅ tekshirildi (15-dek) | probe v1/v2/v3 bajarildi: Blender, FreeCAD, Remotion testlari o'tdi. Tafsilot: `claude_projects_bridge.md` |
 | Google Drive | ✅ tekshirildi | Mac natijalar papkasidagi s2ref fayllari topildi |
 | Notion | ✅ tekshirildi | Workspace "Aluddin Akbarov's Notion" |
 | Supabase | ✅ tekshirildi | Loyiha `agent-ofis` ACTIVE_HEALTHY (ap-south-1, Postgres 17) |
@@ -22,3 +22,7 @@
 
 ## Vositalar (bulut konteyner)
 `stack_cloud_container.md`: bpy 5.3.1 (Cycles CPU, OIDN), ffmpeg 6.1, Python 3.13, Node 22, Chromium, ImageMagick 6, gh. Blender GUI, FreeCAD, After Effects, DaVinci, Twinmotion — bulutda YO'Q (Mac'da bor-yo'qligi tekshirilmadi; Blender 5.3.0 Mac'da borligi mac_navbat logidan ma'lum).
+
+## Mac dasturlari (probe 2026-12-15, macOS 26.6.2 arm64)
+Blender 5.3.0 ✅ test · FreeCAD 1.1.4 ✅ test · Remotion 4.0.548 ✅ test · Keyframes 0.2.14 (full-visual 0.2.2) ◻️ o'rnatilgan · Claude Code 2.1.345 ◻️ · Node 26.13.1, uv, ffmpeg ◻️ · CapCut, Shapr3D, Figma, Canva, Cursor, VS Code, Claude Desktop ◻️ ilova bor · Claude Desktop MCP: blender, excel, freecad ◻️ · **Twinmotion, DaVinci Resolve ❌ o'rnatilmagan**.
+`~/.claude/skills` ichida faqat `synced` bor: holding skill'lari Mac'ga hali ulanmagan (`SHARED_SKILLS/install_shared_skills.sh`).

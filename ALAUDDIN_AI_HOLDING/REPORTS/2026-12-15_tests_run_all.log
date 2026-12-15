@@ -29,6 +29,11 @@ PASS done after evidence+approval
 PASS QC FAIL blocks gate
 PASS report written
 PASS TASKS.md appended
+PASS plan: pullik ovoz tasdiq talab qiladi
+PASS plan: nashr tasdiq talab qiladi
+PASS plan: yo'q vosita yashirilmaydi
+PASS plan: loyiha skill'i
+PASS intake: jadval ustunlari
 == 00_TEMUR/.claude/skills/temur-holding-ceo/tests/run_tests.sh
 PASS route PC video
 PASS route Hasan
@@ -42,6 +47,11 @@ PASS done after evidence+approval
 PASS QC FAIL blocks gate
 PASS report written
 PASS TASKS.md appended
+PASS plan: pullik ovoz tasdiq talab qiladi
+PASS plan: nashr tasdiq talab qiladi
+PASS plan: yo'q vosita yashirilmaydi
+PASS plan: loyiha skill'i
+PASS intake: jadval ustunlari
 == 01_AUTOMATION_LAB/.claude/skills/automation-lab-engineer/tests/run_tests.sh
 PASS bootstrap creates structure
 PASS bootstrap idempotent
@@ -49,14 +59,6 @@ PASS existing file preserved
 PASS mac_job good script -> JSON
 PASS mac_job rejects no AGENT_OUT
 PASS mac_job rejects secret
-Traceback (most recent call last):
-  File "/home/user/agent-ofis/ALAUDDIN_AI_HOLDING/01_AUTOMATION_LAB/scripts/check_stack.py", line 63, in <module>
-    main()
-    ~~~~^^
-  File "/home/user/agent-ofis/ALAUDDIN_AI_HOLDING/01_AUTOMATION_LAB/scripts/check_stack.py", line 57, in main
-    print(txt)
-    ~~~~~^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
 PASS check_stack runs
 == 02_SXF_HOUSE/.claude/skills/sxf-house-studio/tests/run_tests.sh
 PASS compare_sheet layout and content
@@ -79,4 +81,20 @@ PASS brand palette frame passes
 PASS off-brand magenta fails
 PASS storyboard timing (>=2s, covers song)
 PASS shot <2s rejected
+== isolation (brendlar aralashmasligi)
+ISOLATION PASS (0 ta)
+== project memory + CLAUDE.md imports
+PASS memory/imports
+== install_shared_skills (temp HOME, 2 marta: idempotent)
+PASS install idempotent
+PASS shared skill resolves
+== Claude Project instructions (bo'limlar, izolyatsiya, maxfiy kalit yo'q)
+PASS 00_TEMUR.md [] [] 0
+PASS 01_AUTOMATION_LAB.md [] [] 0
+PASS 02_SXF_HOUSE.md [] [] 0
+PASS 03_AI_ARCHITECTURE.md [] [] 0
+PASS 04_BU_NIMADAN_YASALGAN.md [] [] 0
+PASS 05_NEGA_SHUNDAY.md [] [] 0
+PASS 06_1618_FRAMES.md [] [] 0
+PASS 07_HASAN_VA_AKA_UKALAR.md [] [] 0
 == RESULT: ALL PASS

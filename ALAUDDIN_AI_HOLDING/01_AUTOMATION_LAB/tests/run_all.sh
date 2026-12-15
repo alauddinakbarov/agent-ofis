@@ -11,5 +11,28 @@ for n in $(cat SHARED_SKILLS/external_skills.txt); do for d in */.claude/skills/
 for t in SHARED_SKILLS/quality-control/tests/run_tests.sh 00_TEMUR/tests/run_tests.sh */.claude/skills/*/tests/run_tests.sh; do
   echo "== $t"; bash "$t" || fail=1
 done
+echo "== isolation (brendlar aralashmasligi)"
+python3 SHARED_SKILLS/quality-control/scripts/isolation_check.py || fail=1
+echo "== project memory + CLAUDE.md imports"
+for d in 0*_*/; do for f in MEMORY.md brand/brand-card.md; do [ -s "$d$f" ] || { echo "FAIL yo'q: $d$f"; fail=1; }; done
+  grep -q "@MEMORY.md" "${d}CLAUDE.md" || { echo "FAIL import yo'q: ${d}CLAUDE.md"; fail=1; }; done; echo "PASS memory/imports"
+echo "== install_shared_skills (temp HOME, 2 marta: idempotent)"
+TH=$(mktemp -d); CLAUDE_SKILLS_DIR=$TH/s bash SHARED_SKILLS/install_shared_skills.sh --apply >/dev/null
+CLAUDE_SKILLS_DIR=$TH/s bash SHARED_SKILLS/install_shared_skills.sh --apply | grep -q "new=0 kept=[1-9]" && echo "PASS install idempotent" || { echo "FAIL install"; fail=1; }
+[ -f "$TH/s/quality-control/SKILL.md" ] && echo "PASS shared skill resolves" || { echo "FAIL shared skill"; fail=1; }; rm -rf "$TH"
+echo "== Claude Project instructions (bo'limlar, izolyatsiya, maxfiy kalit yo'q)"
+python3 01_AUTOMATION_LAB/scripts/build_project_instructions.py >/dev/null && python3 - <<'PY' || fail=1
+import json,re,pathlib,sys
+reg=json.load(open("00_TEMUR/registry/projects.json"))["projects"]; bad=0
+need=["## Brend kartasi","## Agentlar","## Skills","## Dasturlar","## Ish ketma-ketligi","## Topshiriqni ijroga","## Sifat nazorati","## Ruxsatlar"]
+for p in reg:
+    f=pathlib.Path("INTEGRATIONS/claude_projects")/(p["dir"]+".md"); t=f.read_text()
+    miss=[n for n in need if n not in t]
+    leak=[x for o in reg if o["dir"]!=p["dir"] for x in o.get("brand_tokens",[]) if x.lower() in t.lower()]
+    sec=re.findall(r"(sk-[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{30,}|AKIA[0-9A-Z]{16})",t)
+    ok=not(miss or leak or sec) and len(t)<12000
+    bad+=not ok; print(("PASS" if ok else "FAIL"),f.name,miss,leak,len(sec))
+sys.exit(1 if bad else 0)
+PY
 echo "== RESULT: $([ $fail -eq 0 ] && echo ALL PASS || echo FAILURES)"
 } 2>&1 | tee "$LOG"; grep -q "ALL PASS" "$LOG"

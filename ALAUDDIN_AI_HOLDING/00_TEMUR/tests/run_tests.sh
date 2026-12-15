@@ -21,4 +21,10 @@ python3 $T output $R2 "$W/out.txt" --qc "$W/q.json" >/dev/null; python3 $T meet 
 python3 $T gate $R2 >/dev/null; ok $? 1 "QC FAIL blocks gate"
 python3 $T report $R >/dev/null; ls "$W/REPORTS/"*"$R"*.md >/dev/null 2>&1; ok $? 0 "report written"
 grep -q "$R" "$W/04_BU_NIMADAN_YASALGAN/TASKS.md"; ok $? 0 "TASKS.md appended"
+J='import json,sys;d=json.load(sys.stdin);print('
+ok "$(python3 $T plan 'Hasan qoshigi uchun ElevenLabs ovoz' | python3 -c "$J"'"voice" in d["approval_required"])')" True "plan: pullik ovoz tasdiq talab qiladi"
+ok "$(python3 $T plan 'Instagramga joylash' --project nega-shunday | python3 -c "$J"'"publish" in d["approval_required"])')" True "plan: nashr tasdiq talab qiladi"
+ok "$(python3 $T plan 'Twinmotion render' --project sxf-house | python3 -c "$J"'[u["id"] for u in d["unavailable"]])')" "['twinmotion']" "plan: yo'q vosita yashirilmaydi"
+ok "$(python3 $T plan 'Blender render' --project bu-nimadan-yasalgan | python3 -c "$J"'d["project_skill"])')" bu-nimadan-yasalgan-production "plan: loyiha skill'i"
+ok "$(python3 $T intake 'FreeCAD chizma' --project ai-architecture | python3 -c "$J"'sorted(d)==sorted(["project_id","run_id","manba","topshiriq","ijrochi","skill","holat","tasdiq","acceptance_criteria","natija","izoh"]))')" True "intake: jadval ustunlari"
 rm -rf "$W"; exit $fail

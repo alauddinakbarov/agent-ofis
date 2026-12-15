@@ -2,6 +2,8 @@
 """TEMUR — holding task control (run_id, routing, status, gates, reports).
 
   temur.py route  "<topshiriq matni>"                      -> qaysi loyiha (kalit so'zlar bo'yicha)
+  temur.py plan   "<topshiriq matni>" [--project ID]       -> loyiha + skill + vosita + ijrochi + kerakli ruxsat
+  temur.py intake "<topshiriq matni>" [--project ID] [--source claude_project] -> holding_topshiriqlar qatori (JSON)
   temur.py new    --project P --title T [--input k=v]... --criteria "..." [--criteria ...]
                   [--approval "nima|narx"]...               -> runs/<run_id>.json, loyiha TASKS.md
   temur.py status <run_id> <status> [--note ...]
@@ -98,6 +100,35 @@ def route(text):
     return best[1] if best[0] else "temur"
 
 
+CAPS = json.loads((ROOT / "00_TEMUR/registry/capabilities.json").read_text())
+
+
+def plan(text, project=None):
+    """Topshiriq -> loyiha, loyiha skill'i, mos vositalar, ijrochi va ruxsat talabi.
+    'missing' vosita tanlanmaydi, 'paid' yoki nashr — har doim tasdiq talab qiladi."""
+    pid = project or route(text)
+    if pid not in PROJ:
+        raise SystemExit(f"noma'lum loyiha: {pid}")
+    low = text.lower()
+    caps, missing = [], []
+    for c in CAPS["capabilities"]:
+        if any(k in low for k in c["keywords"]):
+            (missing if c["status"] == "missing" else caps).append(c)
+    needs = [c["id"] for c in caps if c["cost"] == "paid" or c.get("approval")]
+    where = []
+    for c in caps:
+        for w in c["where"]:
+            if w not in where:
+                where.append(w)
+    return {"project_id": pid, "dir": PROJ[pid]["dir"], "project_skill": PROJ[pid]["skill"],
+            "qc_skill": "quality-control",
+            "existing_skills": PROJ[pid].get("existing_skills", []),
+            "capabilities": [{"id": c["id"], "tool": c["tool"], "skills": c["skills"], "status": c["status"], "cost": c["cost"]} for c in caps],
+            "executors": where or ["claude_code_cloud"],
+            "approval_required": needs,
+            "unavailable": [{"id": c["id"], "note": c.get("note", "")} for c in missing]}
+
+
 def gate(t):
     problems = []
     for o in t["outputs"]:
@@ -134,12 +165,27 @@ def main():
     g = sp.add_parser("gate"); g.add_argument("run_id")
     rp = sp.add_parser("report"); rp.add_argument("run_id")
     v = sp.add_parser("validate"); v.add_argument("run_id")
+    pl = sp.add_parser("plan"); pl.add_argument("text"); pl.add_argument("--project")
+    it = sp.add_parser("intake"); it.add_argument("text"); it.add_argument("--project"); it.add_argument("--source", default="claude_project")
+    it.add_argument("--criteria", action="append", default=[])
     sp.add_parser("list")
     x = ap.parse_args()
 
     if x.cmd == "route":
         pid = route(x.text)
         print(json.dumps({"project_id": pid, "dir": PROJ[pid]["dir"], "skill": PROJ[pid]["skill"]}, ensure_ascii=False))
+    elif x.cmd == "plan":
+        print(json.dumps(plan(x.text, x.project), ensure_ascii=False, indent=1))
+    elif x.cmd == "intake":
+        pl = plan(x.text, x.project)
+        rid = f"{SHORT[pl['project_id']]}-{dt.datetime.now():%Y%m%d-%H%M}-{slug(x.text[:40])}"
+        ex = pl["executors"][0]
+        row = {"project_id": pl["project_id"], "run_id": rid, "manba": x.source, "topshiriq": x.text,
+               "ijrochi": ex, "skill": pl["project_skill"], "holat": "yangi",
+               "tasdiq": "kerak: " + ", ".join(pl["approval_required"]) if pl["approval_required"] else "kerak_emas",
+               "acceptance_criteria": " / ".join(x.criteria) or "QC PASS + egasi ko'rib chiqadi",
+               "natija": "", "izoh": "mavjud emas: " + ", ".join(u["id"] for u in pl["unavailable"]) if pl["unavailable"] else ""}
+        print(json.dumps(row, ensure_ascii=False))
     elif x.cmd == "new":
         if x.project not in PROJ:
             sys.exit(f"noma'lum loyiha: {x.project}. Bor: {', '.join(PROJ)}")

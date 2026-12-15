@@ -1,0 +1,335 @@
+{
+ "version": 1,
+ "updated": "2026-12-15",
+ "status_legend": {
+  "verified": "shu sessiyada bepul amaliy test o'tdi",
+  "present": "o'rnatilgani tasdiqlandi, funksional test qilinmadi",
+  "unverified": "tekshirilmadi",
+  "missing": "yo'q / o'rnatilmagan",
+  "paid": "ishlatish pul sarflaydi — egasi tasdig'i shart"
+ },
+ "executors": {
+  "claude_code_cloud": {
+   "desc": "Bulut Claude Code sessiyasi (shu repo)",
+   "status": "verified"
+  },
+  "claude_code_mac": {
+   "desc": "Mac'dagi Claude Code CLI ~/.local/bin/claude",
+   "status": "present",
+   "evidence": "probe v2: ~/.local/bin/claude 2.1.345; worker PATH'ida yo'q (to'liq yo'l bilan chaqirish kerak)"
+  },
+  "mac_navbat": {
+   "desc": "n8n jadval jsxRYankWBUfVZyL -> Mac worker (python/blender/freecad)",
+   "status": "verified",
+   "evidence": "probe v1/v2/v3: 12-60 s ichida olindi, natija Drive'ga yuklandi (2026-12-15)"
+  },
+  "n8n_temur": {
+   "desc": "Temur workflow 0KuWuNEMdH802MVz (chat trigger, availableInMCP)",
+   "status": "present",
+   "evidence": "13 ta muvaffaqiyatli ijro; bugun chaqirilmadi (LLM tokeni sarflaydi)"
+  },
+  "holding_inbox": {
+   "desc": "n8n jadval holding_topshiriqlar TW0JyjDFydqLdVcb",
+   "status": "verified",
+   "evidence": "test qatori yozildi/o'qildi"
+  }
+ },
+ "capabilities": [
+  {
+   "id": "3d_render",
+   "keywords": [
+    "render",
+    "blender",
+    "3d",
+    "hero",
+    "cycles",
+    "animatsiya"
+   ],
+   "tool": "Blender 5.3",
+   "where": [
+    "claude_code_cloud",
+    "mac_navbat"
+   ],
+   "skills": [
+    "pc-video-fon-tizimi",
+    "sochniy-video-darajasi"
+   ],
+   "cost": "free",
+   "status": "verified",
+   "evidence": "bulut bpy 5.3.1 hero render + probe v3 Mac Blender 5.3.0 Cycles (1.7 s)"
+  },
+  {
+   "id": "cad",
+   "keywords": [
+    "freecad",
+    "cad",
+    "step",
+    "chizma",
+    "dxf",
+    "o'lcham"
+   ],
+   "tool": "FreeCAD 1.1.4",
+   "where": [
+    "mac_navbat"
+   ],
+   "skills": [
+    "chizmadan-renderga"
+   ],
+   "cost": "free",
+   "status": "verified",
+   "evidence": "probe v3: freecadcmd STEP eksport, hajm 180000000 mm3 to'g'ri"
+  },
+  {
+   "id": "arch_viz",
+   "keywords": [
+    "arxitektura",
+    "fasad",
+    "interyer",
+    "uy",
+    "bino",
+    "reja",
+    "archviz"
+   ],
+   "tool": "Blender + archivision-studio",
+   "where": [
+    "claude_code_cloud",
+    "mac_navbat"
+   ],
+   "skills": [
+    "archivision-studio",
+    "chizmadan-renderga"
+   ],
+   "cost": "free",
+   "status": "verified"
+  },
+  {
+   "id": "twinmotion",
+   "keywords": [
+    "twinmotion"
+   ],
+   "tool": "Twinmotion",
+   "where": [],
+   "skills": [],
+   "cost": "free",
+   "status": "missing",
+   "note": "Mac /Applications'da topilmadi (probe v1). Arxitektura render Blender'da."
+  },
+  {
+   "id": "motion_graphics",
+   "keywords": [
+    "remotion",
+    "titr",
+    "motion",
+    "caption",
+    "subtitr",
+    "grafika"
+   ],
+   "tool": "Remotion 4",
+   "where": [
+    "mac_navbat",
+    "claude_code_cloud"
+   ],
+   "skills": [
+    "remotion-best-practices",
+    "remotion-render",
+    "remotion-captions",
+    "hyperframes"
+   ],
+   "cost": "free",
+   "status": "verified",
+   "evidence": "probe v3: Mac'da remotion still 320x180 render (5 s)"
+  },
+  {
+   "id": "keyframes_edit",
+   "keywords": [
+    "keyframes",
+    "montaj",
+    "reel",
+    "full visual",
+    "edit"
+   ],
+   "tool": "Keyframes Full Visual (~/AgentOfis/keyframes)",
+   "where": [
+    "claude_code_mac"
+   ],
+   "skills": [
+    "keyframes (paket ichidagi CLAUDE.md)"
+   ],
+   "cost": "free",
+   "status": "present",
+   "evidence": "probe v3: v0.2.14, full-visual 0.2.2, doctor 8-dek: hammasi ok, faqat ElevenLabs ovoz kaliti yo'q. Funksional render qilinmadi"
+  },
+  {
+   "id": "video_edit_ffmpeg",
+   "keywords": [
+    "ffmpeg",
+    "kesish",
+    "ovoz",
+    "loudness",
+    "kodlash"
+   ],
+   "tool": "ffmpeg",
+   "where": [
+    "claude_code_cloud",
+    "mac_navbat"
+   ],
+   "skills": [
+    "video-use",
+    "auto-editor"
+   ],
+   "cost": "free",
+   "status": "verified"
+  },
+  {
+   "id": "ai_image",
+   "keywords": [
+    "rasm generatsiya",
+    "nano banana",
+    "fal",
+    "ai rasm"
+   ],
+   "tool": "fal Nano Banana Pro (n8n YAjlFJPcBuz4RF3s)",
+   "where": [
+    "n8n"
+   ],
+   "skills": [
+    "agent-ofis-n8n-boshqaruv",
+    "social-media-skills:nano-banana"
+   ],
+   "cost": "paid",
+   "status": "present"
+  },
+  {
+   "id": "ai_video",
+   "keywords": [
+    "veo",
+    "kling",
+    "ai video",
+    "higgsfield"
+   ],
+   "tool": "Veo 3.1 / Kling / Higgsfield",
+   "where": [
+    "n8n",
+    "mcp"
+   ],
+   "skills": [
+    "social-media-skills:veo-3",
+    "social-media-skills:kling"
+   ],
+   "cost": "paid",
+   "status": "present"
+  },
+  {
+   "id": "voice",
+   "keywords": [
+    "ovoz",
+    "diktor",
+    "elevenlabs",
+    "qo'shiq"
+   ],
+   "tool": "ElevenLabs",
+   "where": [
+    "mcp",
+    "n8n"
+   ],
+   "skills": [
+    "social-media-skills:ai-voiceover"
+   ],
+   "cost": "paid",
+   "status": "present"
+  },
+  {
+   "id": "publish",
+   "keywords": [
+    "joylash",
+    "nashr",
+    "instagram",
+    "youtube",
+    "post"
+   ],
+   "tool": "n8n Prodakshn joylash / autoposter",
+   "where": [
+    "n8n"
+   ],
+   "skills": [
+    "agent-ofis-n8n-boshqaruv"
+   ],
+   "cost": "free",
+   "status": "present",
+   "approval": "har doim egasi tasdig'i"
+  },
+  {
+   "id": "design",
+   "keywords": [
+    "figma",
+    "canva",
+    "banner",
+    "thumbnail",
+    "dizayn"
+   ],
+   "tool": "Figma / Canva (MCP)",
+   "where": [
+    "mcp"
+   ],
+   "skills": [
+    "banner-design",
+    "social-media-skills:thumbnail-design"
+   ],
+   "cost": "free",
+   "status": "unverified"
+  },
+  {
+   "id": "memory_rag",
+   "keywords": [
+    "xotira",
+    "rag",
+    "qdrant",
+    "brend xotirasi"
+   ],
+   "tool": "Qdrant brand_v2 (n8n)",
+   "where": [
+    "n8n"
+   ],
+   "skills": [
+    "agent-ofis-n8n-boshqaruv"
+   ],
+   "cost": "free",
+   "status": "present"
+  },
+  {
+   "id": "docs_notes",
+   "keywords": [
+    "notion",
+    "hujjat",
+    "reja",
+    "kalendar"
+   ],
+   "tool": "Notion / Google Drive (MCP)",
+   "where": [
+    "mcp"
+   ],
+   "skills": [],
+   "cost": "free",
+   "status": "verified"
+  },
+  {
+   "id": "physics_diagram",
+   "keywords": [
+    "fizika",
+    "formula",
+    "diagramma",
+    "manim"
+   ],
+   "tool": "Python + paper_grid / manim",
+   "where": [
+    "claude_code_cloud"
+   ],
+   "skills": [
+    "nega-shunday-reels-qoidalari",
+    "manim-video"
+   ],
+   "cost": "free",
+   "status": "verified"
+  }
+ ]
+}

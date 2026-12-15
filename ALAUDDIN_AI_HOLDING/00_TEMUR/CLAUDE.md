@@ -15,3 +15,10 @@ Loyiha: `temur` · Egasi: Alauddin · Til: o'zbek (lotin), kod va dastur nomlari
 - Maxfiy kalit chatga, faylga, gitga yozilmaydi. Mavjud fayllar ruxsatsiz o'chirilmaydi/ko'chirilmaydi.
 - Render qilinmagan video, ishlatilmagan kod, tekshirilmagan integratsiya "tayyor" deyilmaydi.
 - Mavjud skill'lar: temur-buyruq, agent-ofis, agent-ofis-n8n-boshqaruv, bir-martada-tushunish.
+
+## Xotira va izolyatsiya
+- Loyiha xotirasi va brend kartasi har sessiyada yuklanadi:
+  @MEMORY.md
+  @brand/brand-card.md
+- Faqat shu papkadagi fayllar, brend va natijalar ishlatiladi. Boshqa loyiha papkasidan aktiv/brend olish — taqiqlangan (TEMUR va Automation Lab bundan mustasno).
+- Vosita/skill tanlash: `python3 ../00_TEMUR/scripts/temur.py plan "<topshiriq>" --project temur`.
