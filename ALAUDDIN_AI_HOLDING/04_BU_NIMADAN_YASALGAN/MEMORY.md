@@ -14,8 +14,8 @@ Har topshiriq oxirida yangilanadi (xato → sabab → yangi qoida/test → saboq
 
 ## Saboqlar (xato → qoida)
 - 2026-12-15: hero 4K v1 obyektiv QC'dan o'tdi, lekin ko'z bilan tekshiruvda FAIL bo'ldi: fan parraklari tekis va sun'iy edi. Qoida: parraklar egilgan va burilgan bo'lishi, aylana qobiq (venturi) bilan qilinishi shart; 100% crop ko'rigi majburiy (`premium-standard.md`).
+- 2026-12-15 (pilot 002): ajratilgan qismlar "park" joyi kameralarga yaqin bo'lib, kadrda qora dog' va motion blur arvoh izi chiqdi. Qoida: park joyi barcha kameralardan uzoqda, sakrash faqat kesim kadrida, `motion_blur_position = START`; har shot uchun past sifatli to'liq harakat sinovi va kontakt-varaq ko'rigi 4K renderdan oldin majburiy.
 
 ## Izolyatsiya
 Bu loyihada faqat `brand/brand-card.md` ishlatiladi. Boshqa loyihalarning brend belgilari (ro'yxati: `../00_TEMUR/registry/projects.json` → brand_tokens) bu papkada uchramasligi kerak.
 Tekshiruv: `python3 ../SHARED_SKILLS/quality-control/scripts/isolation_check.py`.
-- 2026-12-15 (pilot 002): ajratilgan qismlar "park" joyi kameralarga yaqin bo'lib, kadrda qora dog' va motion blur arvoh izi chiqdi. Qoida: park joyi barcha kameralardan uzoqda, sakrash faqat kesim kadrida, `motion_blur_position = START`; har shot uchun past sifatli to'liq harakat sinovi va kontakt-varaq ko'rigi 4K renderdan oldin majburiy.
