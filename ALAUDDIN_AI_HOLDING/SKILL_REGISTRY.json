@@ -1,0 +1,1242 @@
+{
+ "version": 1,
+ "generated": "2026-12-15",
+ "run_id": "lab-20261215-integration-audit",
+ "note": "Loyiha (draft). Kalit qiymatlari yo'q. Status: working | present | present_untested | not_installed | unverified | broken.",
+ "sources": [
+  "repo branch claude/intelligent-rubin-g37zbg",
+  "Mac ~/Desktop/skill (read-only, 2026-12-15)",
+  "Mac ~/AgentOfis (read-only)",
+  "claude.ai synced skills list",
+  "INTEGRATIONS/skills_inventory.md"
+ ],
+ "not_checked": [
+  "~/.claude/skills (Claude ma'lumot papkasi, bu ulanishda himoyalangan)",
+  "~/.agents/skills (Cursor) — oldingi probe ro'yxati INTEGRATIONS/skills_inventory.md da",
+  "n8n skills (create_skill) — tekshirilmadi",
+  "OmniBridge — topilmadi"
+ ],
+ "skills": [
+  {
+   "name": "temur-holding-ceo",
+   "version": "unversioned",
+   "path": "ALAUDDIN_AI_HOLDING/00_TEMUR/.claude/skills/temur-holding-ceo",
+   "environment": [
+    "claude_code_cloud",
+    "claude_code_mac (symlink ~/.claude/skills)"
+   ],
+   "dependencies": [
+    "python3",
+    "registry/projects.json",
+    "registry/capabilities.json",
+    "quality-control"
+   ],
+   "status": "working",
+   "last_test": "2026-12-15 run_all.sh ALL PASS (bulut)",
+   "error": null,
+   "projects": [
+    "temur"
+   ],
+   "agents": [
+    "TEMUR"
+   ],
+   "apps": [
+    "n8n"
+   ],
+   "kind": "holding"
+  },
+  {
+   "name": "automation-lab-engineer",
+   "version": "unversioned",
+   "path": "ALAUDDIN_AI_HOLDING/01_AUTOMATION_LAB/.claude/skills/automation-lab-engineer",
+   "environment": [
+    "claude_code_cloud",
+    "claude_code_mac (symlink ~/.claude/skills)"
+   ],
+   "dependencies": [
+    "python3",
+    "n8n MCP",
+    "mac_navbat"
+   ],
+   "status": "working",
+   "last_test": "2026-12-15 run_all.sh ALL PASS (bulut)",
+   "error": null,
+   "projects": [
+    "automation-lab"
+   ],
+   "agents": [
+    "Menejment va texnik"
+   ],
+   "apps": [
+    "n8n",
+    "Mac worker"
+   ],
+   "kind": "holding"
+  },
+  {
+   "name": "sxf-house-studio",
+   "version": "unversioned",
+   "path": "ALAUDDIN_AI_HOLDING/02_SXF_HOUSE/.claude/skills/sxf-house-studio",
+   "environment": [
+    "claude_code_cloud",
+    "claude_code_mac (symlink ~/.claude/skills)"
+   ],
+   "dependencies": [
+    "python3",
+    "Pillow",
+    "chizmadan-renderga"
+   ],
+   "status": "working",
+   "last_test": "2026-12-15 run_all.sh ALL PASS (bulut)",
+   "error": "~/Downloads/SXF_House worker uchun TCC bilan yopiq",
+   "projects": [
+    "sxf-house"
+   ],
+   "agents": [
+    "Arxitektura",
+    "Smeta",
+    "Sayt studiyasi"
+   ],
+   "apps": [
+    "Blender",
+    "FreeCAD"
+   ],
+   "kind": "holding"
+  },
+  {
+   "name": "ai-architecture-studio",
+   "version": "unversioned",
+   "path": "ALAUDDIN_AI_HOLDING/03_AI_ARCHITECTURE/.claude/skills/ai-architecture-studio",
+   "environment": [
+    "claude_code_cloud",
+    "claude_code_mac (symlink ~/.claude/skills)"
+   ],
+   "dependencies": [
+    "python3",
+    "Blender 5.3",
+    "FreeCAD 1.1.4"
+   ],
+   "status": "working",
+   "last_test": "2026-12-15 run_all.sh ALL PASS (bulut)",
+   "error": null,
+   "projects": [
+    "ai-architecture",
+    "sxf-house"
+   ],
+   "agents": [
+    "Arxitektura"
+   ],
+   "apps": [
+    "Blender",
+    "FreeCAD",
+    "Twinmotion (yo'q)"
+   ],
+   "kind": "holding"
+  },
+  {
+   "name": "archivision-studio",
+   "version": "unversioned (tashqi paket, o'zgartirilmagan)",
+   "path": "ALAUDDIN_AI_HOLDING/03_AI_ARCHITECTURE/.claude/skills/archivision-studio",
+   "environment": [
+    "claude_code_cloud",
+    "claude_code_mac (symlink ~/.claude/skills)"
+   ],
+   "dependencies": [
+    "hexa3d.io (pullik)",
+    "meshy.ai (pullik)",
+    "Gemini"
+   ],
+   "status": "present_untested",
+   "last_test": "fayl tuzilmasi tekshirildi (12-15); funksional test yo'q",
+   "error": "arch-diagram-animation skill'i paketda yo'q",
+   "projects": [
+    "ai-architecture",
+    "sxf-house"
+   ],
+   "agents": [
+    "Arxitektura"
+   ],
+   "apps": [
+    "Blender"
+   ],
+   "kind": "external"
+  },
+  {
+   "name": "bu-nimadan-yasalgan-production",
+   "version": "unversioned",
+   "path": "ALAUDDIN_AI_HOLDING/04_BU_NIMADAN_YASALGAN/.claude/skills/bu-nimadan-yasalgan-production",
+   "environment": [
+    "claude_code_cloud",
+    "claude_code_mac (symlink ~/.claude/skills)"
+   ],
+   "dependencies": [
+    "Blender",
+    "ffmpeg",
+    "Remotion",
+    "pc-video-fon-tizimi",
+    "sochniy-video-darajasi"
+   ],
+   "status": "working",
+   "last_test": "2026-12-15 run_all.sh ALL PASS (bulut); hero 4K v2 QC PASS",
+   "error": null,
+   "projects": [
+    "bu-nimadan-yasalgan"
+   ],
+   "agents": [
+    "Video studiya",
+    "Prodakshn"
+   ],
+   "apps": [
+    "Blender",
+    "Remotion",
+    "DaVinci Resolve"
+   ],
+   "kind": "holding"
+  },
+  {
+   "name": "nega-shunday-physics",
+   "version": "unversioned",
+   "path": "ALAUDDIN_AI_HOLDING/05_NEGA_SHUNDAY/.claude/skills/nega-shunday-physics",
+   "environment": [
+    "claude_code_cloud",
+    "claude_code_mac (symlink ~/.claude/skills)"
+   ],
+   "dependencies": [
+    "python3",
+    "nega-shunday-reels-qoidalari"
+   ],
+   "status": "working",
+   "last_test": "2026-12-15 run_all.sh ALL PASS (bulut)",
+   "error": null,
+   "projects": [
+    "nega-shunday"
+   ],
+   "agents": [
+    "Kreativ",
+    "Prodakshn"
+   ],
+   "apps": [
+    "Blender",
+    "ffmpeg"
+   ],
+   "kind": "holding"
+  },
+  {
+   "name": "frames-1618-art",
+   "version": "unversioned",
+   "path": "ALAUDDIN_AI_HOLDING/06_1618_FRAMES/.claude/skills/frames-1618-art",
+   "environment": [
+    "claude_code_cloud",
+    "claude_code_mac (symlink ~/.claude/skills)"
+   ],
+   "dependencies": [
+    "python3",
+    "1618 frames — queue jadvali"
+   ],
+   "status": "working",
+   "last_test": "2026-12-15 run_all.sh ALL PASS (bulut)",
+   "error": "Autoposter navbati pauzada",
+   "projects": [
+    "1618-frames"
+   ],
+   "agents": [
+    "Rasm studiyasi"
+   ],
+   "apps": [
+    "n8n Autoposter"
+   ],
+   "kind": "holding"
+  },
+  {
+   "name": "hasan-aka-ukalar-studio",
+   "version": "unversioned",
+   "path": "ALAUDDIN_AI_HOLDING/07_HASAN_VA_AKA_UKALAR/.claude/skills/hasan-aka-ukalar-studio",
+   "environment": [
+    "claude_code_cloud",
+    "claude_code_mac (symlink ~/.claude/skills)"
+   ],
+   "dependencies": [
+    "python3",
+    "hasan-aka-ukalar-video-qoidalari"
+   ],
+   "status": "working",
+   "last_test": "2026-12-15 run_all.sh ALL PASS (bulut)",
+   "error": "YouTube joylash workflow nofaol",
+   "projects": [
+    "hasan-va-aka-ukalar"
+   ],
+   "agents": [
+    "Video studiya"
+   ],
+   "apps": [
+    "YouTube"
+   ],
+   "kind": "holding"
+  },
+  {
+   "name": "quality-control",
+   "version": "unversioned",
+   "path": "ALAUDDIN_AI_HOLDING/SHARED_SKILLS/quality-control",
+   "environment": [
+    "claude_code_cloud",
+    "claude_code_mac (symlink ~/.claude/skills)"
+   ],
+   "dependencies": [
+    "python3",
+    "Pillow",
+    "numpy",
+    "ffprobe"
+   ],
+   "status": "working",
+   "last_test": "2026-12-15 run_all.sh ALL PASS (bulut)",
+   "error": "n8n'da avtomatik QC yo'q",
+   "projects": [
+    "*"
+   ],
+   "agents": [
+    "*"
+   ],
+   "apps": [],
+   "kind": "holding-shared"
+  },
+  {
+   "name": "temur-buyruq",
+   "version": "claude.ai sync",
+   "path": "claude.ai account skill (Mac: ~/.claude/skills/synced)",
+   "environment": [
+    "claude.ai chat",
+    "claude_code_cloud",
+    "claude_code_mac"
+   ],
+   "dependencies": [],
+   "status": "present",
+   "last_test": "sinxron ro'yxatda bor; alohida funksional test yo'q",
+   "error": null,
+   "projects": [
+    "temur"
+   ],
+   "agents": [],
+   "apps": [],
+   "kind": "owner-account"
+  },
+  {
+   "name": "agent-ofis",
+   "version": "claude.ai sync",
+   "path": "claude.ai account skill (Mac: ~/.claude/skills/synced)",
+   "environment": [
+    "claude.ai chat",
+    "claude_code_cloud",
+    "claude_code_mac"
+   ],
+   "dependencies": [],
+   "status": "present",
+   "last_test": "sinxron ro'yxatda bor; alohida funksional test yo'q",
+   "error": null,
+   "projects": [
+    "temur"
+   ],
+   "agents": [],
+   "apps": [],
+   "kind": "owner-account"
+  },
+  {
+   "name": "agent-ofis-n8n-boshqaruv",
+   "version": "claude.ai sync",
+   "path": "claude.ai account skill (Mac: ~/.claude/skills/synced)",
+   "environment": [
+    "claude.ai chat",
+    "claude_code_cloud",
+    "claude_code_mac"
+   ],
+   "dependencies": [],
+   "status": "present",
+   "last_test": "sinxron ro'yxatda bor; alohida funksional test yo'q",
+   "error": null,
+   "projects": [
+    "temur",
+    "automation-lab"
+   ],
+   "agents": [],
+   "apps": [],
+   "kind": "owner-account"
+  },
+  {
+   "name": "bir-martada-tushunish",
+   "version": "claude.ai sync",
+   "path": "claude.ai account skill (Mac: ~/.claude/skills/synced)",
+   "environment": [
+    "claude.ai chat",
+    "claude_code_cloud",
+    "claude_code_mac"
+   ],
+   "dependencies": [],
+   "status": "present",
+   "last_test": "sinxron ro'yxatda bor; alohida funksional test yo'q",
+   "error": null,
+   "projects": [
+    "temur"
+   ],
+   "agents": [],
+   "apps": [],
+   "kind": "owner-account"
+  },
+  {
+   "name": "mcp-ornatuvchi",
+   "version": "claude.ai sync",
+   "path": "claude.ai account skill (Mac: ~/.claude/skills/synced)",
+   "environment": [
+    "claude.ai chat",
+    "claude_code_cloud",
+    "claude_code_mac"
+   ],
+   "dependencies": [],
+   "status": "present",
+   "last_test": "sinxron ro'yxatda bor; alohida funksional test yo'q",
+   "error": null,
+   "projects": [
+    "automation-lab"
+   ],
+   "agents": [],
+   "apps": [],
+   "kind": "owner-account"
+  },
+  {
+   "name": "bu-nimadan-yasalgan-video",
+   "version": "claude.ai sync",
+   "path": "claude.ai account skill (Mac: ~/.claude/skills/synced)",
+   "environment": [
+    "claude.ai chat",
+    "claude_code_cloud",
+    "claude_code_mac"
+   ],
+   "dependencies": [],
+   "status": "present",
+   "last_test": "sinxron ro'yxatda bor; alohida funksional test yo'q",
+   "error": null,
+   "projects": [
+    "bu-nimadan-yasalgan"
+   ],
+   "agents": [],
+   "apps": [],
+   "kind": "owner-account"
+  },
+  {
+   "name": "pc-video-fon-tizimi",
+   "version": "claude.ai sync",
+   "path": "claude.ai account skill (Mac: ~/.claude/skills/synced)",
+   "environment": [
+    "claude.ai chat",
+    "claude_code_cloud",
+    "claude_code_mac"
+   ],
+   "dependencies": [],
+   "status": "present",
+   "last_test": "sinxron ro'yxatda bor; alohida funksional test yo'q",
+   "error": null,
+   "projects": [
+    "bu-nimadan-yasalgan"
+   ],
+   "agents": [],
+   "apps": [],
+   "kind": "owner-account"
+  },
+  {
+   "name": "sochniy-video-darajasi",
+   "version": "claude.ai sync",
+   "path": "claude.ai account skill (Mac: ~/.claude/skills/synced)",
+   "environment": [
+    "claude.ai chat",
+    "claude_code_cloud",
+    "claude_code_mac"
+   ],
+   "dependencies": [],
+   "status": "present",
+   "last_test": "sinxron ro'yxatda bor; alohida funksional test yo'q",
+   "error": null,
+   "projects": [
+    "bu-nimadan-yasalgan",
+    "nega-shunday"
+   ],
+   "agents": [],
+   "apps": [],
+   "kind": "owner-account"
+  },
+  {
+   "name": "nega-shunday-reels-qoidalari",
+   "version": "claude.ai sync",
+   "path": "claude.ai account skill (Mac: ~/.claude/skills/synced)",
+   "environment": [
+    "claude.ai chat",
+    "claude_code_cloud",
+    "claude_code_mac"
+   ],
+   "dependencies": [],
+   "status": "present",
+   "last_test": "sinxron ro'yxatda bor; alohida funksional test yo'q",
+   "error": null,
+   "projects": [
+    "nega-shunday"
+   ],
+   "agents": [],
+   "apps": [],
+   "kind": "owner-account"
+  },
+  {
+   "name": "hasan-aka-ukalar-video-qoidalari",
+   "version": "claude.ai sync",
+   "path": "claude.ai account skill (Mac: ~/.claude/skills/synced)",
+   "environment": [
+    "claude.ai chat",
+    "claude_code_cloud",
+    "claude_code_mac"
+   ],
+   "dependencies": [],
+   "status": "present",
+   "last_test": "sinxron ro'yxatda bor; alohida funksional test yo'q",
+   "error": null,
+   "projects": [
+    "hasan-va-aka-ukalar"
+   ],
+   "agents": [],
+   "apps": [],
+   "kind": "owner-account"
+  },
+  {
+   "name": "chizmadan-renderga",
+   "version": "claude.ai sync",
+   "path": "claude.ai account skill (Mac: ~/.claude/skills/synced)",
+   "environment": [
+    "claude.ai chat",
+    "claude_code_cloud",
+    "claude_code_mac"
+   ],
+   "dependencies": [],
+   "status": "present",
+   "last_test": "sinxron ro'yxatda bor; alohida funksional test yo'q",
+   "error": null,
+   "projects": [
+    "ai-architecture",
+    "sxf-house"
+   ],
+   "agents": [],
+   "apps": [],
+   "kind": "owner-account"
+  },
+  {
+   "name": "sayt-dizayn-didi",
+   "version": "claude.ai sync",
+   "path": "claude.ai account skill (Mac: ~/.claude/skills/synced)",
+   "environment": [
+    "claude.ai chat",
+    "claude_code_cloud",
+    "claude_code_mac"
+   ],
+   "dependencies": [],
+   "status": "present",
+   "last_test": "sinxron ro'yxatda bor; alohida funksional test yo'q",
+   "error": null,
+   "projects": [
+    "sxf-house"
+   ],
+   "agents": [],
+   "apps": [],
+   "kind": "owner-account"
+  },
+  {
+   "name": "scroll-tur-sayt",
+   "version": "claude.ai sync",
+   "path": "claude.ai account skill (Mac: ~/.claude/skills/synced)",
+   "environment": [
+    "claude.ai chat",
+    "claude_code_cloud",
+    "claude_code_mac"
+   ],
+   "dependencies": [],
+   "status": "present",
+   "last_test": "sinxron ro'yxatda bor; alohida funksional test yo'q",
+   "error": null,
+   "projects": [
+    "sxf-house"
+   ],
+   "agents": [],
+   "apps": [],
+   "kind": "owner-account"
+  },
+  {
+   "name": "keyframes (full-visual pack)",
+   "version": "keyframes 0.2.14 / full-visual 0.2.2 (built 2026-11-08)",
+   "path": "Mac ~/AgentOfis/keyframes; nusxa: ~/Desktop/skill/$",
+   "environment": [
+    "claude_code_mac"
+   ],
+   "dependencies": [
+    "Node >=22.12",
+    "ElevenLabs kaliti (yo'q)"
+   ],
+   "status": "present_untested",
+   "last_test": "probe v4 doctor ok (12-15); video render qilinmagan",
+   "error": "ElevenLabs ovoz kaliti yo'q; ikki nusxa — asosiysi aniqlanmagan",
+   "projects": [
+    "bu-nimadan-yasalgan",
+    "nega-shunday"
+   ],
+   "agents": [
+    "Video studiya"
+   ],
+   "apps": [
+    "Node",
+    "ffmpeg"
+   ],
+   "kind": "external-package"
+  },
+  {
+   "name": "Silicon12 (BNY uslub sinovi)",
+   "version": "—",
+   "path": "Mac ~/Desktop/skill/Silicon12",
+   "environment": [
+    "mac_local"
+   ],
+   "dependencies": [
+    "Metal",
+    "Swift",
+    "Sharp",
+    "ffmpeg"
+   ],
+   "status": "unverified",
+   "last_test": "—",
+   "error": "skill emas, ishlab chiqarish loyihasi",
+   "projects": [
+    "bu-nimadan-yasalgan"
+   ],
+   "agents": [],
+   "apps": [
+    "Swift/Metal"
+   ],
+   "kind": "project-assets"
+  },
+  {
+   "name": "ask-matt",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/ask-matt",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "code-review",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/code-review",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "codebase-design",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/codebase-design",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "diagnosing-bugs",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/diagnosing-bugs",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "domain-modeling",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/domain-modeling",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "grill-with-docs",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/grill-with-docs",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "implement",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/implement",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "implement-spec",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/implement-spec",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "improve-codebase-architecture",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/improve-codebase-architecture",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "pr",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/pr",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "prototype",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/prototype",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "research",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/research",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "retro",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/retro",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "setup-matt-pocock-skills",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/setup-matt-pocock-skills",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "tdd",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/tdd",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "to-spec",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/to-spec",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "to-tickets",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/to-tickets",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "triage",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/triage",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "wayfinder",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/wayfinder",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "wizard",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/engineering/wizard",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "chief-of-staff",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/in-progress/chief-of-staff",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "claude-handoff",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/in-progress/claude-handoff",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "loop-me",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/in-progress/loop-me",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "setup-ts-deep-modules",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/in-progress/setup-ts-deep-modules",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "software-factory",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/in-progress/software-factory",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "writing-beats",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/in-progress/writing-beats",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "writing-fragments",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/in-progress/writing-fragments",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "writing-shape",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/in-progress/writing-shape",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "git-guardrails-claude-code",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/misc/git-guardrails-claude-code",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "migrate-to-shoehorn",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/misc/migrate-to-shoehorn",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "scaffold-exercises",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/misc/scaffold-exercises",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "setup-pre-commit",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/misc/setup-pre-commit",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "grill-me",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/productivity/grill-me",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "grilling",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/productivity/grilling",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "handoff",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/productivity/handoff",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "teach",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/productivity/teach",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "to-questionnaire",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/productivity/to-questionnaire",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "wait-what",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/productivity/wait-what",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  },
+  {
+   "name": "writing-for-agents",
+   "version": "unknown",
+   "path": "Mac ~/Desktop/skill/skills/productivity/writing-for-agents",
+   "environment": [
+    "none (o'rnatilmagan papka)"
+   ],
+   "dependencies": [],
+   "status": "not_installed",
+   "last_test": "—",
+   "error": "Desktop'dagi papka; ~/.claude/skills'ga ulanmagan; 'skills 2' nusxasi farq qiladi",
+   "projects": [],
+   "agents": [],
+   "apps": [],
+   "kind": "desktop-collection"
+  }
+ ]
+}
