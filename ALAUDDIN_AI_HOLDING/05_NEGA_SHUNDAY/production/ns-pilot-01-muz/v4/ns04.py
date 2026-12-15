@@ -20,11 +20,12 @@ SHOT = argv[0] if len(argv) > 0 else "S1"
 OUT = argv[1] if len(argv) > 1 else "/tmp/ns4"
 MODE = argv[2] if len(argv) > 2 else "full"
 os.makedirs(OUT, exist_ok=True)
-HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
+HERE = os.environ.get("NS_HERE") or (os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd())
 SH = {s["shot"]: s for s in json.load(open(os.path.join(HERE, "shots_v4.json")))["shots"]}
 FR = SH[SHOT]["frames"]
 FPS = 30
 W, H = (540, 960) if MODE in ("preview", "still", "draft") else (1080, 1920)
+if MODE == "stillfull": MODE = "still"; W, H = 1080, 1920
 U = 30.0  # 1 metr = 30 birlik
 G = 9.81
 RHO_W, RHO_I = 999.8, 916.8  # kg/m3, 0 C (Lumen/OpenStax)
