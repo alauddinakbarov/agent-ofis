@@ -1,6 +1,6 @@
--- SXF House — Supabase sxemasi (QORALAMA, hali qo'llanmagan).
+-- SXF House — Supabase sxemasi (sinov bosqichi, 2026-12-15 da qo'llandi).
 -- Alohida `sxf_draft` sxemasida: mavjud public jadvallarga tegmaydi.
--- Qo'llash faqat egasining tasdig'idan keyin. Shaxsiy ma'lumot minimal:
+-- API orqali ochilmagan (anon/authenticated huquqi yo'q). Shaxsiy ma'lumot minimal:
 -- pasport/ID raqamlari bazaga yozilmaydi, faqat Drive'dagi shartnoma havolasi.
 
 create schema if not exists sxf_draft;
@@ -131,11 +131,35 @@ create table ledger (
 );
 
 -- Qarzdorlik ko'rinishi (shartnoma bo'yicha)
-create view contract_balance as
+create view contract_balance with (security_invoker = true) as
 select c.id as contract_id, c.number, c.total,
        coalesce((select sum(p.amount) from payments p where p.contract_id = c.id), 0) as paid,
        coalesce((select sum(i.amount) from installments i where i.contract_id = c.id and i.due_date < current_date), 0) as due_to_date
 from contracts c;
+
+-- To'lov jadvali FIFO taqsimot bilan va kechikish (aging) holati
+create view installment_status with (security_invoker = true) as
+with paid as (
+  select contract_id, sum(amount) as total_paid from payments group by contract_id
+), cum as (
+  select i.*, sum(i.amount) over (partition by i.contract_id order by i.due_date, i.no) as cum_amount
+  from installments i
+)
+select c.contract_id, c.no, c.due_date, c.amount,
+       greatest(0, least(c.amount, coalesce(p.total_paid,0) - (c.cum_amount - c.amount))) as paid,
+       c.amount - greatest(0, least(c.amount, coalesce(p.total_paid,0) - (c.cum_amount - c.amount))) as remaining,
+       greatest(0, current_date - c.due_date) as days_late
+from cum c left join paid p using (contract_id);
+
+create view debt_aging with (security_invoker = true) as
+select contract_id,
+       sum(remaining) filter (where days_late > 0) as overdue,
+       sum(remaining) filter (where days_late between 1 and 30) as d1_30,
+       sum(remaining) filter (where days_late between 31 and 60) as d31_60,
+       sum(remaining) filter (where days_late between 61 and 90) as d61_90,
+       sum(remaining) filter (where days_late > 90) as d90_plus,
+       max(days_late) filter (where remaining > 0) as max_days_late
+from installment_status group by contract_id;
 
 -- Ochiq sayt uchun xavfsiz ko'rinish: shaxsiy va to'lov ma'lumotisiz
 create view public_units with (security_invoker = true) as
@@ -148,3 +172,7 @@ do $$ declare t text; begin
     execute format('alter table sxf_draft.%I enable row level security', t);
   end loop;
 end $$;
+
+revoke all on schema sxf_draft from anon, authenticated;
+revoke all on all tables in schema sxf_draft from anon, authenticated;
+alter default privileges in schema sxf_draft revoke all on tables from anon, authenticated;
