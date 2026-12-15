@@ -404,12 +404,43 @@ for cx, cy in [(-1, -1), (-1, 1), (1, -1), (1, 1)]:
     cyl("fan_pad", 0.006, 0.002, (FX + 0.0135, SY + cy * 0.052, fz + cx * 0.052), M["rubber"], rot=(0, math.pi / 2, 0), verts=24)
 cyl("fan_hub", 0.019, 0.02, (FX, SY, fz), M["black_plastic"], rot=(0, math.pi / 2, 0), verts=64, bev=0.002)
 text("VELTRON", (FX + 0.0102, SY, fz), 0.0055, M["silk"], rot=(math.pi / 2, 0, math.pi / 2), extrude=0.00002)
-for i in range(9):
-    a = i * 2 * math.pi / 9
-    r_ = 0.037
-    bl = box(f"blade{i}", (0.0012, 0.034, 0.021), (FX, SY + r_ * math.cos(a), fz + r_ * math.sin(a)), M["fan_blade"], 0.001)
-    bl.rotation_mode = "YXZ"
-    bl.rotation_euler = (a, 0.6, 0)
+def fan_rotor(name, cx, cy, cz, n_bl, r_hub, r_tip, depth, m, axis="x", span=0.62, sweep=0.5, pitch=0.9, camber=0.0025):
+    """Curved, swept, twisted fan blades as one mesh (+Solidify)."""
+    v, f, NU, NV = [], [], 14, 10
+    for b in range(n_bl):
+        base = b * 2 * math.pi / n_bl
+        o = len(v)
+        for i in range(NU):
+            u = i / (NU - 1)
+            r = r_hub + u * (r_tip - r_hub)
+            sp = span * (0.75 + 0.45 * u) * 2 * math.pi / n_bl
+            sw = sweep * u * u
+            tw = pitch * (1.15 - 0.45 * u)          # twist: steeper at the hub
+            for j in range(NV):
+                w = j / (NV - 1)
+                th = base + sw + (w - 0.5) * sp
+                ax = (w - 0.5) * depth * math.sin(tw) * 0.9 + camber * math.sin(math.pi * w)
+                p_ = (r * math.cos(th), r * math.sin(th))
+                v.append((cx + ax, cy + p_[0], cz + p_[1]) if axis == "x" else (cx + p_[0], cy + p_[1], cz + ax))
+        for i in range(NU - 1):
+            for j in range(NV - 1):
+                a_ = o + i * NV + j
+                f.append((a_, a_ + 1, a_ + NV + 1, a_ + NV))
+    me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.update()
+    ob = link(bpy.data.objects.new(name, me)); ob.data.materials.append(m)
+    for pl in ob.data.polygons:
+        pl.use_smooth = True
+    so = ob.modifiers.new("sol", "SOLIDIFY"); so.thickness = 0.0011; so.offset = 0
+    ob.modifiers.new("sub", "SUBSURF").levels = 1
+    return ob
+
+
+fan_rotor("fan_rotor", FX, SY, fz, 9, 0.0185, 0.0555, 0.02, M["fan_blade"])
+bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=0.0585, depth=0.025, location=(FX, SY, fz), rotation=(0, math.pi / 2, 0), end_fill_type="NOTHING")
+ven = bpy.context.active_object; ven.name = "fan_venturi"; ven.data.materials.append(M["black_plastic"])
+for pl in ven.data.polygons:
+    pl.use_smooth = True
+sv = ven.modifiers.new("sol", "SOLIDIFY"); sv.thickness = 0.0025
 for k in range(4):  # struts at back side
     a = math.pi / 4 + k * math.pi / 2
     box("strut", (0.002, 0.004, 0.08), (FX - 0.011, SY + 0.036 * math.cos(a), fz + 0.036 * math.sin(a)), M["black_plastic"], 0.0005, rot=(a + math.pi / 2, 0, 0))
@@ -426,13 +457,10 @@ box("gpu_bracket", (0.0012, 0.12, 0.05), (GX - 0.163, GY, 0.025), M["steel"], 0.
 for i, fx in enumerate((-0.1, 0.0, 0.1)):
     cyl(f"gpu_fan_ring{i}", 0.044, 0.004, (GX + fx, GY, 0.0475), M["gunmetal"], verts=64, bev=0.0008)
     cyl(f"gpu_fan_hub{i}", 0.014, 0.004, (GX + fx, GY, 0.049), M["black_plastic"], verts=48, bev=0.0008)
-    for j in range(9):
-        a = j * 2 * math.pi / 9
-        box(f"gpu_blade{i}{j}", (0.026, 0.011, 0.0012), (GX + fx + 0.026 * math.cos(a), GY + 0.026 * math.sin(a), 0.048),
-            M["fan_blade"], 0.0004, rot=(0.45, 0, a))
+    fan_rotor(f"gpu_rotor{i}", GX + fx, GY, 0.048, 11, 0.014, 0.042, 0.006, M["fan_blade"], axis="z", pitch=0.7)
 text("VELTRON", (GX + 0.13, GY - 0.05, 0.0475), 0.008, M["silk"], extrude=0.00003)
 # loose screws on the desk (assembly context)
-for k, (x, y) in enumerate([(0.2, -0.11), (0.215, -0.085), (0.19, -0.14), (-0.2, -0.16)]):
+for k, (x, y) in enumerate([(0.2, -0.11), (0.215, -0.085), (0.19, -0.14)]):
     cyl(f"loose_screw{k}", 0.0028, 0.0014, (x, y, 0.0007), M["steel"], verts=32)
     cyl(f"loose_thread{k}", 0.0016, 0.006, (x + 0.003, y, 0.0016), M["steel"], rot=(0, math.pi / 2, 0.4 * k), verts=16)
 

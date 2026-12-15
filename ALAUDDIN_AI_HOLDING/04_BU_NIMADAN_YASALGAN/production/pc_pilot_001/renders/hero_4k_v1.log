@@ -11,3 +11,5 @@
 00:03.432  cycles           | WARNING CUEW initialization failed: Error opening the library
 Info: Saved as "hero_v1.blend"
 RENDER 3840x2160 samples=256 -> /home/user/agent-ofis/ALAUDDIN_AI_HOLDING/04_BU_NIMADAN_YASALGAN/production/pc_pilot_001/renders/hero_4k_v1.png
+26:34.158  render           | Saved: '/home/user/agent-ofis/ALAUDDIN_AI_HOLDING/04_BU_NIMADAN_YASALGAN/production/pc_pilot_001/renders/hero_4k_v1.png'
+DONE /home/user/agent-ofis/ALAUDDIN_AI_HOLDING/04_BU_NIMADAN_YASALGAN/production/pc_pilot_001/renders/hero_4k_v1.png

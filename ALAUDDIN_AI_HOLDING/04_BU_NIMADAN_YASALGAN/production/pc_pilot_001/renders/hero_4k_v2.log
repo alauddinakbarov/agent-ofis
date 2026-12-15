@@ -1,0 +1,13 @@
+/home/user/agent-ofis/ALAUDDIN_AI_HOLDING/04_BU_NIMADAN_YASALGAN/production/pc_pilot_001/scene/hero_scene.py:37: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/home/user/agent-ofis/ALAUDDIN_AI_HOLDING/04_BU_NIMADAN_YASALGAN/production/pc_pilot_001/scene/hero_scene.py:219: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  pcb.use_nodes = True
+/home/user/agent-ofis/ALAUDDIN_AI_HOLDING/04_BU_NIMADAN_YASALGAN/production/pc_pilot_001/scene/hero_scene.py:469: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  desk_m.use_nodes = True
+/home/user/agent-ofis/ALAUDDIN_AI_HOLDING/04_BU_NIMADAN_YASALGAN/production/pc_pilot_001/scene/hero_scene.py:484: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  bg.use_nodes = True
+/home/user/agent-ofis/ALAUDDIN_AI_HOLDING/04_BU_NIMADAN_YASALGAN/production/pc_pilot_001/scene/hero_scene.py:513: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:03.177  cycles           | WARNING CUEW initialization failed: Error opening the library
+Info: Saved as "hero_v2.blend"
+RENDER 3840x2160 samples=256 -> /home/user/agent-ofis/ALAUDDIN_AI_HOLDING/04_BU_NIMADAN_YASALGAN/production/pc_pilot_001/renders/hero_4k_v2.png
