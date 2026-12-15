@@ -22,5 +22,5 @@ Umumiy darvozalar: `../SHARED_SKILLS/quality-control/SKILL.md`. Bitta darvoza FA
 - [ ] Egasi tasdiqlagan: mavzu, ssenariy va qo'shiq matni, qo'shiq, sinov kadri, yakuniy video.
 - [ ] Har pullik qadam uchun alohida "ha" va narx smetasi; sarf hisoboti `reports/<run_id>.md` da.
 - [ ] Butun videodan kadrlar varag'i ko'rib chiqilgan. Ovoz eshitilmagan bo'lsa — hisobotda ochiq yozilgan.
-- [ ] Joylash faqat egasining "ha"sidan keyin, `privacy` aniq berilgan (default `public` ga tayanilmaydi), "Made for Kids" yoqilgan.
+- [ ] Joylashdan oldin yakuniy video (4K fayl yoki havola) Claude loyiha chatida egasiga ko'rsatilgan va u aniq tasdiqlagan. Shundan keyin `privacy: public`, "Made for Kids" yoqilgan holda joylanadi.
 - [ ] `isolation_check.py` PASS (boshqa loyiha brendi yo'q).

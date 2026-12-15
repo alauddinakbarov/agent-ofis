@@ -10,7 +10,7 @@ Loyiha: `hasan-va-aka-ukalar` · Egasi: Alauddin · Til: o'zbek (lotin), kod va 
 5. Skill'lar: `hasan-aka-ukalar-video-qoidalari` (egasining claude.ai skill'i, ish tartibi 1–8) va `.claude/skills/hasan-aka-ukalar-studio/SKILL.md` (holding skill'i, skriptlar). Ikkalasi zid kelsa: brend kartasi > video-qoidalari > studio.
 
 ## Ish tartibi (har bosqichda to'xtab, egasiga ko'rsatiladi)
-Mavzu (3–4 variant) → ssenariy + qo'shiq matni (bepul) → qo'shiq (pullik, "ha") → raskadrovka (`storyboard.py`) → rasmli qoralama (arzon, "ha") → 1 ta sinov video kadri ("ha") → qolgan kadrlar ("ha") → After Effects montaj (Mac) → 4K QC → joylash ("ha").
+Mavzu (3–4 variant) → ssenariy + qo'shiq matni (bepul) → qo'shiq (pullik, "ha") → raskadrovka (`storyboard.py`) → rasmli qoralama (arzon, "ha") → 1 ta sinov video kadri ("ha") → qolgan kadrlar ("ha") → After Effects montaj (Mac) → 4K QC → yakuniy videoni loyiha chatida egasiga ko'rsatish → tasdiqdan keyin YouTube'ga `public` joylash.
 
 ## Qoidalar
 - Ijro protokoli: Understand → Audit → Plan → Build → Test → Review → Fix → Deliver → Document.

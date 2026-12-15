@@ -75,7 +75,7 @@
    "uses_skills": [],
    "uses_programs": ["n8n", "YouTube (credential 'xasan va aka ukalar')"],
    "status": "risk",
-   "note": "Nofaol, faqat qo'lda/MCP. Exec 3225, 3227, 3361 muvaffaqiyatli. privacy bo'sh bo'lsa 'public', notifySubscribers=true; 3361 da Sorov node'iga pinData bo'lgan. Thumbnail biriktirmaydi"
+   "note": "Nofaol, faqat qo'lda/MCP. Exec 3225, 3227, 3361 muvaffaqiyatli. privacy 'public' (egasi qarori); faqat video loyiha chatida ko'rsatilib, tasdiqlangandan keyin chaqiriladi; notifySubscribers=true; 3361 da Sorov node'iga pinData bo'lgan. Thumbnail biriktirmaydi"
   }
  ],
  "skills": [

@@ -19,7 +19,7 @@ Har topshiriq oxirida yangilanadi (xato → sabab → yangi qoida/test → saboq
 - To'liq ro'yxat: `DECISIONS.md`.
 
 ## Saboqlar (xato → qoida)
-- n8n joylashda `privacy` bo'sh qolsa video `public` chiqadi → har chaqiruvda `privacy` aniq beriladi (2026-12-15 audit).
+- Joylash qoidasi (egasi, 2026-12-15): privacy `public`; lekin yakuniy video avval loyiha chatida ko'rsatiladi va egasi tasdiqlagandan keyingina n8n joylash chaqiriladi.
 
 ## Izolyatsiya
 Bu loyihada faqat `brand/brand-card.md` ishlatiladi. Boshqa loyihalarning brend belgilari (ro'yxati: `../00_TEMUR/registry/projects.json` → brand_tokens) bu papkada uchramasligi kerak.

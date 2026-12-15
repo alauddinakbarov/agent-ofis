@@ -30,6 +30,6 @@ Yangilandi: 2026-12-15 (run_id `hasan-20261215-0645-route-test`).
 ## Ochiq savollar (egasi hal qiladi)
 1. ~~Jadval~~ — hal qilindi 2026-12-15: haftada 1 ta sifatli video (`DECISIONS.md`).
 2. Hasan, Husan, Ali ovozlari — egasi keyinroq tanlaydi (ElevenLabs).
-3. n8n joylash workflow: `privacy` bo'sh kelsa `public` ga tushadi va `notifySubscribers=true`. `private` default qilib qo'yish (production o'zgarishi, "ha" kerak)?
+3. ~~Privacy~~ — hal qilindi 2026-12-15: `public` qoladi; yakuniy video Claude loyiha chatida ko'rsatiladi, egasi tasdiqlagandan keyingina joylanadi.
 4. 10-dekabrdagi ikki yuklash (FPUY190ezwY, oXIC6znBrRM) takrormi — kanalda qoldirilsinmi?
 5. ~~Shriftlar~~ — o'rnatildi 2026-12-15 (mac_navbat #147).
