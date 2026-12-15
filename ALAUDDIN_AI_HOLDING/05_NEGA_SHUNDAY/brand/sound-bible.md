@@ -1,7 +1,7 @@
 # Nega shunday? — Sound bible (v1, 2026-12-15)
 
 ## 1. Ovoz (diktor)
-- Brend kartasi: ElevenLabs "Akmal", o'zbekcha, tabiiy so'zlashuv tilida, ~2,3–2,6 so'z/s, gaplar orasida 0,3–0,5 s pauza.
+- Brend kartasi: ElevenLabs "Davronbek - Journalist" (ElevenLabs voice_id agoC45V78njTIxYzwmSb, o'zbek erkak, egasi tanlovi 15-dek), o'zbekcha, tabiiy so'zlashuv tilida, ~2,3–2,6 so'z/s, gaplar orasida 0,3–0,5 s pauza.
 - Pullik: har generatsiyadan oldin egasidan ruxsat (nechta belgi, taxminiy kredit). Ruxsat bo'lmasa video subtitr + sound design bilan chiqadi.
 - Talaffuz lug'ati: ilmiy atamalar (vodorod, molekula, Arximed) bir xil o'qilishi uchun ElevenLabs pronunciation dictionary (ruxsat bilan).
 

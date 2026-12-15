@@ -4,7 +4,7 @@
 - [x] 30 mavzu, visual/sound bible, strategiya, 30 kunlik kalendar
 - [x] 10–15 s pilot «Nega muz suvda cho'kmaydi?» (ovozsiz preview)
 - [ ] Egasi: pilot sifati + handle qarori + ovoz ruxsati
-- [ ] Pilotni tuzatishlar bilan v2; ruxsat bo'lsa "Akmal" diktori
+- [ ] Pilotni tuzatishlar bilan v2; ruxsat bo'lsa "Davronbek" diktori
 
 ## Keyin (1–2 hafta)
 - [ ] Muz mavzusining to'liq 45–60 s versiyasi (AE finishing, Mac aerender orqali)

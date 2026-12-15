@@ -9,6 +9,6 @@
 | 2026-12-15 | ns-20261215-pilot-01-muz | review | 14,5 s pilot render qilindi (bulut: bpy + compose + ffmpeg), QC hisobot `reports/ns-20261215-pilot-01-muz.md`; egasi tasdig'i kutilmoqda. Ovozsiz (ElevenLabs ruxsat kerak) |
 
 ## Ochiq savollar (egasi)
-- ElevenLabs "Akmal" diktori pilot uchun (pullik, ruxsat).
+- ElevenLabs "Davronbek" (agoC45V78njTIxYzwmSb) diktori pilot uchun (pullik, ruxsat).
 - "The Visual Story" — qaysi dastur/servis? Tizimda topilmadi.
 - Finishing: brend qoidasi After Effects (Mac'da bor), yangi ko'rsatmada DaVinci (o'rnatilmagan) — qaysi biri.

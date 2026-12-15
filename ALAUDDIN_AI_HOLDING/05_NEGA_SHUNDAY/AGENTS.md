@@ -13,7 +13,7 @@ Kirish nuqtasi: TEMUR (`../00_TEMUR`). Topshiriq `run_id` bilan keladi. Natija `
 | Ssenariynavis | o'zbekcha tabiiy matn, kadr ro'yxati | — | `nega-shunday-reels-qoidalari`, `short-form-video-script`, `scripting-and-storyboarding` | bepul |
 | Rejissyor | storyboard, kamera, ritm (≤2,8 s kadr) | Blender, Three.js | `nega-shunday-reels-qoidalari`, `ai-video-director` | bepul |
 | 3D/vizual rassom | ilmiy 3D aktiv, Freestyle qatlamlar | Blender 5.3 (Mac + bulut bpy), Three.js | `nega-shunday-physics`, `manim-video` (formula), `anima` (anatomiya/molekula) | bepul |
-| Ovoz | diktor "Akmal" | ElevenLabs | `ai-voiceover` | **pullik — ruxsat** |
+| Ovoz | diktor "Davronbek" (agoC45V78njTIxYzwmSb) | ElevenLabs | `ai-voiceover` | **pullik — ruxsat** |
 | Musiqa | pad, SFX, miks −14 LUFS | Python sintez, ffmpeg | `ai-music-and-sound` | bepul (pullik musiqa — ruxsat) |
 | Montajchi | kompozit, subtitr, eksport | compose.py / Remotion / After Effects 2027 (Mac, aerender) / FFmpeg | `remotion-best-practices`, `davinci-resolve-editor`, `video-use` | bepul |
 | Video nazoratchi | QC: texnik + ilmiy + vizual | qc_check.py, ffprobe, ebur128 | `quality-control` | bepul |

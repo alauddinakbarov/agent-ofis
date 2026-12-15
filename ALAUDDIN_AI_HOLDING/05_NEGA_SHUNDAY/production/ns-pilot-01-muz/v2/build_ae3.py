@@ -91,7 +91,7 @@ function counter(comp,t0,t1,pos,size,col,v0,v1,dec,suffix,c0,c1){
   l.property("ADBE Text Properties").property("ADBE Text Document").expression="var v=effect(1)(1).value; v.toFixed("+dec+").replace('.',',')+'"+suffix+"'";
   return l;}
 try{
-app.beginSuppressDialogs(); app.newProject();
+app.beginSuppressDialogs(); try{app.project.close(CloseOptions.DO_NOT_SAVE_CHANGES);}catch(e){} app.newProject();
 var fontsOK={}; try{var fl=["BarlowCondensed-Bold","BarlowCondensed-SemiBold","JetBrainsMono-Bold","Inter-Medium"];
   for(var i=0;i<fl.length;i++){fontsOK[fl[i]]=app.fonts.getFontsByPostScriptName(fl[i]).length;}}catch(e){log("fonts api: "+e);}
 log("fonts "+fontsOK.toSource());
@@ -206,7 +206,7 @@ for k, key, num, text, (lx, ly), d0, col in LABELS:
 nullTrack(comp,"{nm}",{f0},{f1},{js(tm)},{js(a[::2])});
 var ll=shapeLayer(comp,"lead_{k}_{key}",{f0 + d0},{f1}); var g=grp(ll);
 pathExpr(g,"var a=thisComp.layer('{nm}').transform.position; createPath([a,[{lx},{ly}]],[],[],false)"); stroke(g,"{col}",3); trimIn(g,{f0 + d0},8);
-var g3=grp(ll); var dot=ell(g3,[0,0],[14,14]); fill(g3,"{col}"); dot.property("ADBE Vector Ellipse Position").expression="thisComp.layer('{nm}').transform.position";
+var g3=grp(ll); var dot=ell(g3,[0,0],[14,14]); dot.property("ADBE Vector Ellipse Position").expression="thisComp.layer('{nm}').transform.position"; fill(g3,"{col}");
 var g4=grp(ll); ell(g4,[{lx},{ly}],[52,52]); stroke(g4,"{col}",3); fill(g4,"{PAPER}");
 mkText(comp,"{num}",FM,26,"{col}",[{lx},{ly + 9}],ParagraphJustification.CENTER_JUSTIFY,{f0 + d0 + 6},{f1});
 var lt=mkText(comp,{js(text)},FS,44,"{col}",[{tx},{ly + 15}],{'ParagraphJustification.LEFT_JUSTIFY' if right else 'ParagraphJustification.RIGHT_JUSTIFY'},{f0 + d0 + 8},{f1});

@@ -32,7 +32,7 @@ Savol ("Nega ...?"), run_id. Ixtiyoriy: egasining misoli. Har fakt uchun manba U
 7. Tasdiqdan keyin: media GitHub Pages + `Nega shunday — queue` (d6bUzM38HxFKlpHS) qatori.
 
 ## Dasturlar va integratsiyalar
-Blender (Freestyle), After Effects (Mac), ffmpeg, `scripts/paper_grid.py`. n8n: Autoposter FwCmbDK9TkjipLjB (aktiv), queue jadvali. ElevenLabs Akmal (ruxsat bilan).
+Blender (Freestyle), After Effects (Mac), ffmpeg, `scripts/paper_grid.py`. n8n: Autoposter FwCmbDK9TkjipLjB (aktiv), queue jadvali. ElevenLabs "Davronbek - Journalist" agoC45V78njTIxYzwmSb (ruxsat bilan).
 
 ## Output formati
 `production/<run_id>/`: script.md (matn + kadrlar + manbalar), layers/, final.mp4 (1080x1920 30 fps H.264 -14 LUFS), caption.txt (oxirida manbalar).

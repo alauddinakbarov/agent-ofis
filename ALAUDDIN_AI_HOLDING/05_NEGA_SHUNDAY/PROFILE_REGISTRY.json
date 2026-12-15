@@ -14,15 +14,70 @@
       "ig_user_id": "17841480343300847",
       "status": "active",
       "evidence": "Autoposter NS: shoxobchasi 2026-12-14 da Reels (media id 18131079689618039) va Story (18234932377327644) joylagan — 'Nega shunday — queue' qator 3, 4 status=posted",
-      "n8n_credential": {"name": "Instagram nega shunday", "id": "xphQEKk1ON3guk7M", "type": "facebookGraphApi"},
-      "queue_table": {"name": "Nega shunday — queue", "id": "d6bUzM38HxFKlpHS", "columns": ["title", "kind", "media_url", "caption", "publish_at", "status", "result"]},
-      "publisher_workflow": {"name": "Autoposter — 1618 frames + Nega shunday", "id": "FwCmbDK9TkjipLjB", "active": true, "schedule": "har soat 10:02–23:02 Toshkent", "branch": "NS: ... tugunlari (8 ta)", "shared_with": "1618 Frames (alohida credential va alohida jadval UNrZyaWtqZloDZ6A)"},
-      "legacy_workflow": {"name": "Nega shunday — autoposter", "id": "whRjL2H6M6fAXr87", "active": false, "note": "eski, nofaol; yoqilmaydi (ikki marta joylash xavfi)"},
+      "n8n_credential": {
+        "name": "Instagram nega shunday",
+        "id": "xphQEKk1ON3guk7M",
+        "type": "facebookGraphApi"
+      },
+      "queue_table": {
+        "name": "Nega shunday — queue",
+        "id": "d6bUzM38HxFKlpHS",
+        "columns": [
+          "title",
+          "kind",
+          "media_url",
+          "caption",
+          "publish_at",
+          "status",
+          "result"
+        ]
+      },
+      "publisher_workflow": {
+        "name": "Autoposter — 1618 frames + Nega shunday",
+        "id": "FwCmbDK9TkjipLjB",
+        "active": true,
+        "schedule": "har soat 10:02–23:02 Toshkent",
+        "branch": "NS: ... tugunlari (8 ta)",
+        "shared_with": "1618 Frames (alohida credential va alohida jadval UNrZyaWtqZloDZ6A)"
+      },
+      "legacy_workflow": {
+        "name": "Nega shunday — autoposter",
+        "id": "whRjL2H6M6fAXr87",
+        "active": false,
+        "note": "eski, nofaol; yoqilmaydi (ikki marta joylash xavfi)"
+      },
       "media_hosting": "GitHub Pages: https://alauddinakbarov.github.io/agent-ofis/media/"
     },
-    {"platform": "youtube", "handle": null, "status": "not_found", "evidence": "n8n'da Nega shunday uchun YouTube credential yo'q (4 ta YouTube credential boshqa loyihalarniki)"},
-    {"platform": "tiktok", "handle": null, "status": "not_found", "evidence": "n8n credential yo'q"},
-    {"platform": "facebook", "handle": null, "status": "unknown", "evidence": "Graph credential Instagram uchun; Facebook sahifasi topilmadi/tekshirilmadi"},
-    {"platform": "telegram", "handle": null, "status": "not_found", "evidence": "n8n'dagi 2 ta Telegram credential tasdiq/xabar oqimlari uchun; kanal yo'q"}
-  ]
+    {
+      "platform": "youtube",
+      "handle": null,
+      "status": "not_found",
+      "evidence": "n8n'da Nega shunday uchun YouTube credential yo'q (4 ta YouTube credential boshqa loyihalarniki)"
+    },
+    {
+      "platform": "tiktok",
+      "handle": null,
+      "status": "not_found",
+      "evidence": "n8n credential yo'q"
+    },
+    {
+      "platform": "facebook",
+      "handle": null,
+      "status": "unknown",
+      "evidence": "Graph credential Instagram uchun; Facebook sahifasi topilmadi/tekshirilmadi"
+    },
+    {
+      "platform": "telegram",
+      "handle": null,
+      "status": "not_found",
+      "evidence": "n8n'dagi 2 ta Telegram credential tasdiq/xabar oqimlari uchun; kanal yo'q"
+    }
+  ],
+  "voice": {
+    "provider": "ElevenLabs",
+    "name": "Davronbek - Journalist",
+    "voice_id": "agoC45V78njTIxYzwmSb",
+    "language": "uz",
+    "decided": "2026-12-15 egasi"
+  }
 }
