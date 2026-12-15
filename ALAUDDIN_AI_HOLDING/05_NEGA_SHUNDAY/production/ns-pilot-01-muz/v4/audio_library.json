@@ -1,0 +1,156 @@
+[
+  {
+    "name": "musiqa",
+    "file": "musiqa_1.mp3",
+    "duration_s": 60.024,
+    "prompt": "Light curious science documentary underscore for a 60 second educational reel about ice and water: soft felt piano, glassy mallets and celesta like ice crystals, delicate pizzicato pulse, airy pads, calm wonder in the first half, gentle build with warm strings toward a satisfying resolution near the end, sparse mix that leaves room for a narrator, instrumental, no vocals",
+    "model_id": "eleven_music_v2_5"
+  },
+  {
+    "name": "musiqa",
+    "file": "musiqa_2.mp3",
+    "duration_s": 60.024,
+    "prompt": "Light curious science documentary underscore for a 60 second educational reel about ice and water: soft felt piano, glassy mallets and celesta like ice crystals, delicate pizzicato pulse, airy pads, calm wonder in the first half, gentle build with warm strings toward a satisfying resolution near the end, sparse mix that leaves room for a narrator, instrumental, no vocals",
+    "model_id": "eleven_music_v2_5"
+  },
+  {
+    "name": "ice_drop_glass",
+    "file": "ice_drop_glass.mp3",
+    "duration_s": 3.03,
+    "prompt": "Close-up: one ice cube dropped into a glass of water, crisp clink against glass, small splash, then fizzing tiny air bubbles, studio quality, dry, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "ice_clink",
+    "file": "ice_clink.mp3",
+    "duration_s": 2.038,
+    "prompt": "Ice cubes gently clinking against each other inside a glass, bright crystalline tinkle, close microphone, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "stone_plunk",
+    "file": "stone_plunk.mp3",
+    "duration_s": 3.03,
+    "prompt": "A small stone thrown into a calm lake: deep plunk, short splash, then muffled sinking gurgle with bubbles, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "bubbles_rise",
+    "file": "bubbles_rise.mp3",
+    "duration_s": 4.049,
+    "prompt": "Stream of small air bubbles rising underwater, soft bubbly gurgles, hydrophone recording, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "underwater_amb",
+    "file": "underwater_amb.mp3",
+    "duration_s": 8.046,
+    "prompt": "Deep calm underwater ambience, low muffled rumble, distant soft bubbles, seamless loop, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "arctic_amb",
+    "file": "arctic_amb.mp3",
+    "duration_s": 8.046,
+    "prompt": "Arctic ocean ambience: cold wind, gentle waves lapping against a floating iceberg, distant seabird, seamless loop, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "iceberg_creak",
+    "file": "iceberg_creak.mp3",
+    "duration_s": 4.049,
+    "prompt": "Huge iceberg slowly creaking and groaning, deep resonant ice stress sound with low cracks, cinematic, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "freeze_shimmer",
+    "file": "freeze_shimmer.mp3",
+    "duration_s": 3.03,
+    "prompt": "Water freezing into ice crystals: delicate high crystalline crackling and shimmering tinkles spreading outward, magical but realistic, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "whoosh_soft",
+    "file": "whoosh_soft.mp3",
+    "duration_s": 1.515,
+    "prompt": "Soft airy whoosh transition, short, clean, for a science explainer cut, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "whoosh_zoom",
+    "file": "whoosh_zoom.mp3",
+    "duration_s": 2.508,
+    "prompt": "Deep zoom-in whoosh with rising shimmer, like a camera diving into microscopic world, cinematic, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "molecule_plinks",
+    "file": "molecule_plinks.mp3",
+    "duration_s": 3.03,
+    "prompt": "Playful soft bubbly plinks and pops of tiny molecules jostling randomly, light and clean, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "lattice_snaps",
+    "file": "lattice_snaps.mp3",
+    "duration_s": 2.508,
+    "prompt": "Series of crisp glassy snaps and clicks as pieces lock into a crystal lattice one by one, rising pitch, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "scale_creak",
+    "file": "scale_creak.mp3",
+    "duration_s": 2.508,
+    "prompt": "Old metal balance scale pans tilting and settling, soft creak and small metallic clink, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "counter_tick",
+    "file": "counter_tick.mp3",
+    "duration_s": 2.038,
+    "prompt": "Fast soft digital counter ticking up then stopping with a gentle tick, subtle UI sound, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "pencil_sketch",
+    "file": "pencil_sketch.mp3",
+    "duration_s": 2.038,
+    "prompt": "Pencil quickly sketching lines on textured paper, close microphone, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "ui_pop",
+    "file": "ui_pop.mp3",
+    "duration_s": 1.045,
+    "prompt": "Soft clean UI pop for a label appearing, short, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "reveal_ding",
+    "file": "reveal_ding.mp3",
+    "duration_s": 2.508,
+    "prompt": "Bright glass bell reveal ding with gentle shimmer tail, for a conclusion moment, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "frozen_lake_amb",
+    "file": "frozen_lake_amb.mp3",
+    "duration_s": 6.034,
+    "prompt": "Frozen lake in winter: quiet cold wind, eerie pinging and booming of lake ice expanding, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "ice_bob_slosh",
+    "file": "ice_bob_slosh.mp3",
+    "duration_s": 3.03,
+    "prompt": "Ice cube bobbing up after being pushed under water: gentle water slosh and small ripples, close, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  },
+  {
+    "name": "ice_crack",
+    "file": "ice_crack.mp3",
+    "duration_s": 1.515,
+    "prompt": "Sharp single ice crack, clean and close, no music",
+    "model_id": "eleven_text_to_sound_v3"
+  }
+]
