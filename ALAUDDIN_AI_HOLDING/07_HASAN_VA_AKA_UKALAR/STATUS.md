@@ -23,13 +23,13 @@ Yangilandi: 2026-12-15 (run_id `hasan-20261215-0645-route-test`).
 | ElevenLabs | ✅ o'qish | Creator tarif, 16 139 / 121 431 belgi |
 | n8n YouTube joylash RfyTKgdBQfZx0Wvs | ⚠️ ishlaydi, xavfli sozlama | 3 ta muvaffaqiyatli qo'lda ijro; nofaol (publish qilinmagan) — pastga qarang |
 | n8n Temur (0KuWuNEMdH802MVz) | ◻️ chaqirilmadi | LLM tokeni sarflaydi; egasi so'rasa |
-| Brend shriftlari (Baloo 2, Nunito) Mac'da | ❌ topilmadi | #145: /Library/Fonts, ~/Library/Fonts, /System/Library/Fonts da yo'q |
+| Brend shriftlari (Baloo 2, Nunito) Mac'da | ✅ o'rnatildi | #147: ~/Library/Fonts ga Baloo2[wght], Nunito[wght], Nunito-Italic[wght] (Google Fonts, OFL). AE'da sinalmagan |
 | ElevenLabs oila voice_id lari | ❌ topilmadi | Brend kartasida yo'q; ElevenLabs'da "Hasan/Husan" nomli o'z ovozi topilmadi |
 | Mac repo nusxasi | ⚠️ orqada | Mac HEAD d451e64, GitHub'da yangiroq commitlar bor |
 
 ## Ochiq savollar (egasi hal qiladi)
-1. Jadval: brend kartasi "haftada 2 epizod", skill "dushanba, chorshanba, juma" deydi. Qaysi biri? (Hozircha karta ustun.)
-2. ElevenLabs'dagi Hasan, Husan, Ali ovozlarining voice_id lari qaysi? Kartaga yoziladi.
+1. ~~Jadval~~ — hal qilindi 2026-12-15: haftada 1 ta sifatli video (`DECISIONS.md`).
+2. Hasan, Husan, Ali ovozlari — egasi keyinroq tanlaydi (ElevenLabs).
 3. n8n joylash workflow: `privacy` bo'sh kelsa `public` ga tushadi va `notifySubscribers=true`. `private` default qilib qo'yish (production o'zgarishi, "ha" kerak)?
 4. 10-dekabrdagi ikki yuklash (FPUY190ezwY, oXIC6znBrRM) takrormi — kanalda qoldirilsinmi?
-5. Baloo 2 va Nunito (Google Fonts, bepul) Mac'ga o'rnatilsinmi?
+5. ~~Shriftlar~~ — o'rnatildi 2026-12-15 (mac_navbat #147).

@@ -2,7 +2,8 @@
 
 ## Hozir (dekabr 2026)
 - [ ] Personajlar: character bible, 3D still, harakat testi (alohida threadda bajarilmoqda).
-- [ ] Egasi qarorlari (`STATUS.md` → "Ochiq savollar"): jadval, ElevenLabs voice_id lar, n8n joylash workflow sozlamalari, Mac'ga Baloo 2/Nunito shriftlari.
+- [ ] Ovozlar tanlash (ElevenLabs voice_id), n8n joylashda privacy default — egasi qarori kutilmoqda.
+- [ ] Ritm: haftada 1 ta sifatli epizod (2026-12-15 qaror).
 - [ ] After Effects: aerender orqali kichik sinov loyihasini render qilish (bepul), so'ng ExtendScript yig'ish shabloni.
 
 ## Keyin

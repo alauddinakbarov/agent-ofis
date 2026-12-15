@@ -11,7 +11,8 @@ Har topshiriq oxirida yangilanadi (xato → sabab → yangi qoida/test → saboq
 
 - 1-qism "Non nimadan tayyorlanadi?" 2026-12-11 da joylangan: YouTube id F9YFw-5WLz4 (manba: n8n exec 3361).
 - 2026-12-10: bir xil fayl ikki marta yuklangan, id FPUY190ezwY va oXIC6znBrRM (manba: n8n exec 3225, 3227). Takrorligi YouTube'da tekshirilmagan.
-- Mac'da Adobe After Effects 2027 va aerender bor; Baloo 2 va Nunito shriftlari yo'q (manba: mac_navbat #145, 2026-12-15).
+- Mac'da Adobe After Effects 2027 va aerender bor; Baloo 2 va Nunito ~/Library/Fonts ga o'rnatildi (manba: mac_navbat #147, 2026-12-15).
+- Ritm: haftada 1 ta sifatli video (egasi qarori 2026-12-15). Ovozlar keyin tanlanadi.
 - Agent/dastur/skill xaritasi: `PROFILE_REGISTRY.json`.
 
 ## Qarorlar

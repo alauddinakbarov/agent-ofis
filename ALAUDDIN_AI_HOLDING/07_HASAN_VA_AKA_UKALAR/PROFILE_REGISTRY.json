@@ -114,7 +114,7 @@
   {"name": "Blender 5.3 (Mac)", "for": "3D model, render", "cost": "free", "status": "present"},
   {"name": "Adobe After Effects 2027 + aerender (Mac)", "for": "yakuniy montaj", "cost": "free", "status": "working", "evidence": "mac_navbat #145 topildi, #146 aerender -help ishladi; real render hali yo'q"},
   {"name": "ffmpeg", "for": "QC, Shorts kesish", "cost": "free", "status": "working"},
-  {"name": "Baloo 2, Nunito shriftlari", "for": "sarlavha yozuvlari (AE)", "cost": "free", "status": "missing", "evidence": "Mac font papkalarida topilmadi (#145)"}
+  {"name": "Baloo 2, Nunito shriftlari", "for": "sarlavha yozuvlari (AE)", "cost": "free", "status": "working", "evidence": "#147: ~/Library/Fonts ga o'rnatildi (OFL); AE'da sinalmagan"}
  ],
  "routes": {
   "inbox": "n8n holding_topshiriqlar TW0JyjDFydqLdVcb",
