@@ -18,3 +18,4 @@ Har topshiriq oxirida yangilanadi (xato → sabab → yangi qoida/test → saboq
 ## Izolyatsiya
 Bu loyihada faqat `brand/brand-card.md` ishlatiladi. Boshqa loyihalarning brend belgilari (ro'yxati: `../00_TEMUR/registry/projects.json` → brand_tokens) bu papkada uchramasligi kerak.
 Tekshiruv: `python3 ../SHARED_SKILLS/quality-control/scripts/isolation_check.py`.
+- 2026-12-15 (pilot 002): ajratilgan qismlar "park" joyi kameralarga yaqin bo'lib, kadrda qora dog' va motion blur arvoh izi chiqdi. Qoida: park joyi barcha kameralardan uzoqda, sakrash faqat kesim kadrida, `motion_blur_position = START`; har shot uchun past sifatli to'liq harakat sinovi va kontakt-varaq ko'rigi 4K renderdan oldin majburiy.
