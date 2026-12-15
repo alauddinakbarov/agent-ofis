@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "project_id": "sxf-house",
+ "updated": "2026-12-15",
+ "rule": "Faqat status=verified profil bilan ishlanadi. Tasdiqlanmagan hisob yaratilmaydi, nashr va mijozga xabar egasining ruxsati bilan. Kalit/token bu faylga yozilmaydi.",
+ "status_legend": {
+  "verified": "havola va boshqaruv huquqi credential orqali tasdiqlangan",
+  "unverified": "mavjudligi yoki havolasi tasdiqlanmagan",
+  "not_connected": "n8n/MCP'da credential yo'q",
+  "internal": "kompaniya ichki tizimi"
+ },
+ "profiles": [
+  {"id": "sxf-instagram", "platform": "Instagram", "handle": null, "url": null, "status": "unverified", "credential": null, "evidence": "n8n credentiallarida SXF Instagram yo'q (2026-12-15)", "owner_action": "Rasmiy handle va kirish huquqini bering; n8n'da Meta credential ulang"},
+  {"id": "sxf-telegram", "platform": "Telegram kanal/bot", "handle": null, "url": null, "status": "unverified", "credential": null, "evidence": "Mavjud Telegram credentiallari egaga tasdiq xabari uchun; SXF kanali tasdiqlanmagan", "owner_action": "Kanal havolasi va bot (BotFather) — ulashni egasi qiladi"},
+  {"id": "sxf-website", "platform": "Veb-sayt", "handle": null, "url": null, "status": "unverified", "credential": null, "evidence": "Domen va hosting topilmadi", "owner_action": "Domen bormi? Hosting (Hostinger MCP mavjud) tanlovi"},
+  {"id": "sxf-facebook-ads", "platform": "Facebook / Meta Ads", "handle": null, "url": null, "status": "not_connected", "credential": null, "evidence": "Reklama hisobi topilmadi", "owner_action": "Mavjud bo'lsa reklama hisobi ID; xarajat faqat ruxsat bilan"},
+  {"id": "sxf-crm", "platform": "Supabase CRM", "handle": "agent-ofis (szlavavdrybrlywizmzo)", "url": null, "status": "internal", "credential": "Supabase-Agent Ofis xotira (postgres)", "evidence": "Loyiha bor, SXF jadvallari yo'q, RLS o'chiq", "owner_action": "sxf_draft sxemasini qo'llashga ruxsat (CRM threadi)"},
+  {"id": "archivision-web", "platform": "Archivision web ilovasi", "handle": null, "url": null, "status": "unverified", "credential": null, "evidence": "Prototip Archivision threadida", "owner_action": "Joylash (deploy) faqat ruxsat bilan"},
+  {"id": "archivision-portfolio", "platform": "Arxitektura portfolio sayti / ijtimoiy profil", "handle": null, "url": null, "status": "unverified", "credential": null, "evidence": "Mustaqil profil topilmadi", "owner_action": "Mavjud bo'lsa havola"},
+  {"id": "github-architecture", "platform": "GitHub", "handle": "alauddinakbarov/agent-ofis", "url": "https://github.com/alauddinakbarov/agent-ofis", "status": "verified", "credential": "Claude GitHub App", "evidence": "Repo o'qildi va branch push qilindi (2026-12-15)", "owner_action": null},
+  {"id": "google-drive-sxf", "platform": "Google Drive", "handle": "SXF_AI_rasmlar; SXF hisobot PDF'lari", "url": null, "status": "verified", "credential": "Google Drive MCP; n8n Google Drive account*", "evidence": "Drive MCP orqali o'qildi; n8n RAG Drive OAuth xato", "owner_action": null}
+ ]
+}
