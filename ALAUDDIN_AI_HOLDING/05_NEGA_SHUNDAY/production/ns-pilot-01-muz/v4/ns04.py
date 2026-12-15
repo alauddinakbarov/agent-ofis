@@ -26,6 +26,7 @@ FR = SH[SHOT]["frames"]
 FPS = 30
 W, H = (540, 960) if MODE in ("preview", "still", "draft") else (1080, 1920)
 if MODE == "stillfull": MODE = "still"; W, H = 1080, 1920
+if MODE == "draft" and os.environ.get("NS_RES"): W, H = map(int, os.environ["NS_RES"].split("x"))
 U = 30.0  # 1 metr = 30 birlik
 G = 9.81
 RHO_W, RHO_I = 999.8, 916.8  # kg/m3, 0 C (Lumen/OpenStax)
