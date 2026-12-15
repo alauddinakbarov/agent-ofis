@@ -1,5 +1,5 @@
 # Holding venv v1 — ~/AgentOfis/holding_venv yaratadi (uv, Python 3.12) va numpy+Pillow o'rnatadi (bepul, tizimga tegmaydi).
-# So'ng repo'ni yangilaydi (ff-only) va testlarni ishga tushiradi. Hech narsa o'chirilmaydi.
+# So'ng repo'ni yangilaydi (test logi git stash'ga saqlanadi, ff-only) va testlarni ishga tushiradi. Hech narsa o'chirilmaydi.
 import os, subprocess, json
 H = os.path.expanduser("~"); OUT = os.environ.get("AGENT_OUT", "."); R = {}
 UV = H + "/.local/bin/uv"; V = H + "/AgentOfis/holding_venv"; D = H + "/AgentOfis/holding"
@@ -8,6 +8,7 @@ def run(k, cmd, cwd=None, t=600):
     R[k] = {"rc": p.returncode, "out": (p.stdout + p.stderr)[-800:]}; return p
 if not os.path.isdir(V): run("venv", [UV, "venv", "--python", "3.12", V])
 run("pip", [UV, "pip", "install", "--python", V + "/bin/python", "numpy", "pillow"])
+run("stash", ["git", "stash", "push", "-m", "mac test log"], cwd=D)
 run("pull", ["git", "pull", "--ff-only"], cwd=D)
 p = run("tests", ["/bin/bash", D + "/ALAUDDIN_AI_HOLDING/01_AUTOMATION_LAB/tests/run_all.sh"])
 lines = (p.stdout + p.stderr).splitlines()

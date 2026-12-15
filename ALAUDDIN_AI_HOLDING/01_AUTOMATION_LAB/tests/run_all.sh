@@ -2,7 +2,7 @@
 # Holding-wide test run: validate every SKILL.md and run every skill's tests. Writes a log to REPORTS/.
 set -u; R=$(cd "$(dirname "$0")/../.." && pwd); cd "$R"
 # Mac: holding venv (numpy, Pillow) va AgentOfis ffmpeg PATH boshiga qo'yiladi (bo'lsa)
-for d in "${HOLDING_VENV:-$HOME/AgentOfis/holding_venv}/bin" "$HOME/AgentOfis/tools/bin"; do [ -d "$d" ] && PATH="$d:$PATH"; done; export PATH
+for d in "${HOLDING_VENV:-$HOME/AgentOfis/holding_venv}/bin" "$HOME/AgentOfis/tools/bin" "$HOME/AgentOfis/keyframes/.keyframes/bin"; do [ -d "$d" ] && PATH="$d:$PATH"; done; export PATH
 LOG="REPORTS/$(date +%F)_tests_run_all.log"; fail=0
 {
 echo "== validate_skill (all)"
