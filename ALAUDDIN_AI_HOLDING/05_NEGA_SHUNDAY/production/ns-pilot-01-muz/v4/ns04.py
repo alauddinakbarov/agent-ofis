@@ -959,7 +959,7 @@ def S19b():  # kub suvga qo'yiladi va 91,7% botgan holatda to'xtaydi (so'nuvchi 
     paper_set(); studio(key_az=-20)
     g, w, hw = glass_water(); a = A_CUBE * U
     cube = ice_cube(a, bubbles=24, seed=6); cube.rotation_mode = "XYZ"
-    sim = float_sim(A_CUBE, -0.004, -0.25, DUR * TS + 0.1)
+    sim = float_sim(A_CUBE, -0.0255, 0.0, DUR * TS + 0.1)  # muvozanatga yaqin ohista qo`yiladi; tepasi suv ostiga tushmaydi
     for f in range(1, FR + 1):
         t = (f - 1) / FPS; zb = sample(sim, t * TS)[1]
         key(cube, "location", f, (0, 0, hw + zb * U + a / 2)); key(cube, "rotation_euler", f, (0.05 * math.exp(-t * 2) * math.sin(t * 9), 0, 0.3))
