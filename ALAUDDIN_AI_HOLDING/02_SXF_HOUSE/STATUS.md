@@ -9,6 +9,7 @@ Belgilar: ✅ dalil bilan ishlaydi · ⚠️ ishlaydi, kamchilik bor · ❌ ishl
 | 2026-12-15 | skill-v1 | done | Skill `sxf-house-studio` yaratildi: validator PASS, tests/run_tests.sh PASS |
 | 2026-12-15 | skill-archivision | done | Tashqi skill archivision-studio bog'landi |
 | 2026-12-15 | sxf-20261215-route-test | done | Claude Project → `holding_topshiriqlar` (qator) → `mac_navbat` #143 → Mac → Drive: 24 s, `holding_run.py --project sxf-house --dry-run` rc 0. Natija: Drive `sxf_probe_v1.json` |
+| 2026-12-15 | sxf-20261215-dispatcher | review | n8n `Holding — topshiriq dispetcheri` (y2aqxH5UJSJuVYLh) yaratildi, NASHR QILINMAGAN. Pin-data testi #3628 success: to'g'ri qator → mac_navbat, noto'g'ri (loyiha/run_id) → xato; Python skriptga argumentlar JSON literal orqali (kod in'ektsiyasi sinovi o'tdi). Real jadvallarga yozilmadi |
 | 2026-12-15 | sxf-20261215-project-files | review | CLAUDE/PROJECT/STATUS/ROADMAP/QUALITY_STANDARDS yangilandi, PROFILE_REGISTRY.json yaratildi (PR) |
 
 ## Parallel ishlar (takrorlanmaydi)
@@ -35,6 +36,9 @@ Belgilar: ✅ dalil bilan ishlaydi · ⚠️ ishlaydi, kamchilik bor · ❌ ishl
 | Twinmotion, SketchUp, Illustrator | ❌ | Mac'da yo'q (probe #143) |
 | Shapr3D, CAD Import PDF→DWG, DaVinci Resolve | ◻️ | o'rnatilgan, avtomatlashtirilmagan |
 | Meshy / Hexa3D / fal | 💲 | ruxsatsiz sinalmaydi |
+
+## Egasi qaror qilishi kerak
+- Dispetcherni nashr qilish: har 5 daqiqada `holding_topshiriqlar` dagi `claude_code` qatorlarini Mac Claude Code'ga avtomatik beradi. Oldin: Mac'dagi Claude Code obuna bilanmi yoki API kalit bilanmi (Mac Terminal: `claude` → `/status`)?
 
 ## Ochiq savollar (egaga)
 1. SXF HOUSE: xususiy uylar yoki ko'p qavatli kvartiralar (yoki ikkalasi)?

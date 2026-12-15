@@ -24,6 +24,6 @@ Tartib egasining brifidan (2026-12-15). Har bosqich: run_id, acceptance criteria
 ## Infratuzilma bo'shliqlari (Automation Lab bilan)
 - [ ] n8n'da Sotuv bo'limi yoki Supabase CRM workflow
 - [ ] SXF Telegram/Meta credentiallari (egasi ulaydi)
-- [ ] `holding_topshiriqlar` uchun avtomatik dispetcher
+- [~] `holding_topshiriqlar` uchun avtomatik dispetcher — qoralama y2aqxH5UJSJuVYLh tayyor va sinalgan; nashr egasi tasdig'idan keyin
 - [ ] Supabase RLS yoqish (CRM jadvallaridan oldin majburiy)
 - [ ] Twinmotion o'rnatish (ixtiyoriy, Epic Games Launcher bor)

@@ -65,7 +65,8 @@ Topilmagan (o'rnatilmagan) nomlar: "AI Architecture Production", "Keyframes Full
 ## Topshiriq yo'li (Claude Project → ijro)
 Claude Project chati → n8n `holding_topshiriqlar` (TW0JyjDFydqLdVcb) qatori → ijrochi:
 `mac_navbat` (jsxRYankWBUfVZyL, Blender/FreeCAD/Python) · `claude_code` (mac_navbat → `holding_run.py --project sxf-house`) · `n8n_temur` (0KuWuNEMdH802MVz, LLM tokeni).
-Natija → Google Drive havolasi → `natija` ustuni. Batafsil: `../INTEGRATIONS/claude_projects_bridge.md`.
+Natija → Google Drive havolasi → `natija` ustuni.
+Avtomatik dispetcher (qoralama, nashr qilinmagan): `Holding — topshiriq dispetcheri` y2aqxH5UJSJuVYLh — `holat=yangi, ijrochi=claude_code, tasdiq=kerak_emas` qatorlarni mac_navbat'ga qo'yadi. Batafsil: `../INTEGRATIONS/claude_projects_bridge.md`.
 
 ## Brend
 `brand/brand-card.md`. Karta bilan zid kelgan ko'rsatmada karta ustun. Archivision web ilovasi uchun alohida dizayn spetsifikatsiyasi `brand/brand-card.md` ichida.
