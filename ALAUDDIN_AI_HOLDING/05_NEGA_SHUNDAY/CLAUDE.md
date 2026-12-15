@@ -11,6 +11,7 @@ Loyiha: `nega-shunday` · Egasi: Alauddin · Til: o'zbek (lotin), kod va dastur 
 6. Uslub va reja: `brand/visual-bible.md`, `brand/sound-bible.md`, `production/content-strategy.md`, `production/calendar-30d.csv`, `research/topics-30.md`.
 
 ## Qoidalar
+- Ishlab chiqarish pipeline (egasi, 15-dek, qat'iy): 3D obyektlar Blender'da (`production/ns-pilot-01-muz/v2/ns01_v3.py` namunasi), montaj+FX After Effects'da (`v2/build_ae3.py` → .jsx → Mac navbati `run_build.py`). Python/PIL kompozit faqat qoralama.
 - Ijro protokoli: Understand → Audit → Research → Plan → Design → Build → Test → Review → Fix → Validate → Deliver → Document.
 - Har topshiriq: `project_id`, `run_id`, `status`, `inputs`, `outputs`, `acceptance_criteria` (`../00_TEMUR/schemas/task.schema.json`).
 - Pul, pullik generatsiya, nashr, production workflowni yoqish — faqat egasining aniq "ha"si bilan.
