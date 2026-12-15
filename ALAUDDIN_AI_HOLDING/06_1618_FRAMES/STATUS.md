@@ -10,6 +10,7 @@ Oxirgi yangilanish: 2026-12-15 11:40 (Toshkent).
 | 2026-12-15 | phi-20261215-audit | done | Premium agentlik pozitsiyasiga o'tkazildi; tizim auditi (pastda); 6 doimiy fayl yangilandi |
 | 2026-12-15 | phi-20261215-route-test | done | Claude Project → holding_topshiriqlar → mac_navbat → Mac marshrut testi PASS |
 | 2026-12-15 | phi-20261215-queue-pause | done | Egasi tasdig'i bilan 74 ta eski AI-art qator `pending` → `paused` (n8n gkzDjMPLDRyLZZQs, exec 3582). Hech narsa o'chirilmadi |
+| 2026-12-15 | phi-20261215-skill-link | done | Egasi ruxsati bilan `install_shared_skills.sh --apply` (mac_navbat #150): 10 ta holding skill `~/.claude/skills` da allaqachon symlink (new=0 kept=10 clash=0). #149 noto'g'ri holat bilan yozilgan, ishga tushmaydi |
 | 2026-12-15 | phi-first-task | blocked | Brand bible, paketlar, strategiya, pilot — egasining 8 ta javobini kutmoqda (alohida ish) |
 
 ## Integratsiyalar testi (2026-12-15, faqat o'qish, pul sarflanmadi)
