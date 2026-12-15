@@ -280,7 +280,7 @@ def K2():
 def K3():
     glass_with_cube()
     ANCH["under"] = ("cube", Vector((0, 0, -0.2))); ANCH["top"] = ("cube", Vector((0, 0, 0.45)))
-    camera(Vector((0, 0, 1.5)), 7.4, 25, 15, 45, lens=50, dist1=6.5)
+    camera(Vector((0, 0, 1.75)), 7.6, 25, 15, 45, lens=50, dist1=6.9)
 
 def K4():
     metal = mat("metal", GREY, 0.45); paper = mat("paper", PAPER, 0.8); dark = mat("dark", GRAPH, 0.6); red = mat("red", RED, 0.5)
@@ -415,8 +415,8 @@ def K8():
     random.seed(4)
     mO, mOi, mH, mB, mE = mat("O", "E9E5DC", 0.6), mat("Oi", RED, 0.5), mat("H", PAPER, 0.6), mat("B", GREY, 0.7), mat("E", GRAPH, 0.6)
     S = 1.6; hs = S / 2
-    for side, cz in (("liq", 1.15), ("ice", -1.15)):
-        root = bpy.data.objects.new(side, None); col("obj").objects.link(root); root.location = (0, 0, cz)
+    for side, cx in (("liq", -1.15), ("ice", 1.15)):
+        root = bpy.data.objects.new(side, None); col("obj").objects.link(root); root.location = (cx, 0, 0)
         corners = [Vector((x, y, z)) for x in (-hs, hs) for y in (-hs, hs) for z in (-hs, hs)]
         for i, a in enumerate(corners):
             for b in corners[i + 1:]:
@@ -425,7 +425,7 @@ def K8():
             pts = []
             while len(pts) < 46:
                 p = Vector([random.uniform(-hs + 0.2, hs - 0.2) for _ in range(3)])
-                if all((p - q).length > 0.36 for q in pts): pts.append(p)
+                if all((p - q).length > 0.31 for q in pts): pts.append(p)
             for p in pts:
                 q0 = Quaternion(Vector([random.uniform(-1, 1) for _ in range(3)]).normalized(), random.uniform(0, 6.28))
                 m = water_molecule(p, q0, mO, mH, mB, root)
@@ -433,13 +433,15 @@ def K8():
                     key(m, "location", f, p + Vector([random.uniform(-0.07, 0.07) for _ in range(3)]))
                     key(m, "rotation_quaternion", f, q0 @ Quaternion(Vector([random.uniform(-1, 1) for _ in range(3)]).normalized(), random.uniform(-0.6, 0.6)))
         else:
-            b = 0.29; sites = []
+            # muz Ih: 3 qatlam x 14 molekula, olti burchakli halqalar orasida bo'shliq (kanal) ko'rinadi
+            b = 0.33; sites = []
             for i in range(-6, 7):
                 for j in range(-6, 7):
                     base = Vector((i * b * math.sqrt(3) + (j % 2) * b * math.sqrt(3) / 2, j * 1.5 * b, 0))
                     sites += [base, base + Vector((0, b, 0))]
-            sites = sorted(sites, key=lambda p: p.length)[:21]
-            pts = [Vector((p.x, p.y, zz + (0.06 if (round(p.y / (0.5 * b)) % 2) else -0.06))) for zz in (-0.33, 0.33) for p in sites]
+            sites = [p for p in sites if abs(p.x) < hs - 0.12 and abs(p.y) < hs - 0.12]
+            sites = sorted(sites, key=lambda p: p.length)[:14]
+            pts = [Vector((p.x, p.y, zz + (0.06 if (round(p.y / (0.5 * b)) % 2) else -0.06))) for zz in (-0.5, 0.0, 0.5) for p in sites]
             for p in pts:
                 nb = sorted([q for q in pts if q is not p], key=lambda q: (q - p).length)[:2]
                 d1 = (nb[0] - p).normalized(); d2 = (nb[1] - p).normalized()
@@ -453,8 +455,9 @@ def K8():
                         for t in range(3):
                             cyl(p + (q - p) * (0.2 + t * 0.22), p + (q - p) * (0.31 + t * 0.22), 0.012, mB, v=5, parent=root)
             print("K8 ice molecules", len(pts))
-    ANCH["liq"] = Vector((0.8, 0, 1.95)); ANCH["ice"] = Vector((0.8, 0, -0.35))
-    camera(Vector((0, 0, 0)), 9.0, 30, 14, -10, lens=50, ortho=5.4)
+            root.rotation_euler = (math.pi / 2, 0, 0)  # olti burchakli halqalar kameraga qaraydi: kanallar ko'rinadi
+    ANCH["liq"] = Vector((-1.15, 0, 0.8)); ANCH["ice"] = Vector((1.15, 0, 0.8))
+    camera(Vector((0, 0, -0.5)), 9.0, 12, 6, -6, lens=50, ortho=7.8)
 
 def K9():
     ice, hold = iceberg(1.0); sea(60, 220, 0.16); floes(7, 0.15, 0.35, seed=8)

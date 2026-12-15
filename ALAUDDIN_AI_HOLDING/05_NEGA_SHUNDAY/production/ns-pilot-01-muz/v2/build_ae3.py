@@ -49,10 +49,10 @@ LABELS = [  # (kadr, anchor, raqam, matn, label nuqtasi, kechikish, rang)
     ("K3", "top", "02", "≈ 8,3% ustida", (560, 610), 22, INK),
     ("K5", "water", "01", "SUV · 1 sm³", (330, 620), 4, INK),
     ("K5", "ice", "02", "MUZ · 1 sm³", (760, 620), 8, RED),
-    ("K6", "corner", "01", "muz kubi burchagi, qirov", (560, 600), 8, INK),
+    ("K6", "corner", "01", "muz kubi burchagi, qirov", (330, 1060), 8, INK),
     ("K7", "ring", "01", "olti burchakli halqa", (600, 600), 20, RED),
-    ("K8", "liq", "01", "SUV · 46 ta molekula", (560, 585), 6, INK),
-    ("K8", "ice", "02", "MUZ · 42 ta, ichi bo'sh", (560, 1225), 18, RED),
+    ("K8", "liq", "01", "SUV · 46 ta molekula", (270, 540), 6, INK),
+    ("K8", "ice", "02", "MUZ · 42 ta, ichi bo'sh", (810, 540), 18, RED),
     ("K9", "wl", "01", "suv chizig'i", (700, 610), 8, RED)]
 SOURCES = {"K1": "Manba: USGS", "K2": "Manba: USGS (~90% suv ostida)", "K3": "Hisob: 0,9168 ÷ 0,9998 ≈ 0,917 (chuchuk suv)",
            "K4": "Manba: Lumen/OpenStax Chemistry, 0 °C", "K6": "Masshtab: kub qirrasi ~3 sm deb olingan",
@@ -143,8 +143,8 @@ try{{var lw=L.property("ADBE Effect Parade").addProperty("ADBE Linear Wipe"); va
 # --- kadrga xos grafika ---
 f0, f1 = span("K1")
 J.append(f"""
-var c1=counter(comp,{f0 + 8},{f1},[540,{SAFE_B - 20}],110,"{INK}",0,10,0,"%",{f0 + 8},{f0 + 30}); c1.name="pct10";
-var t1=mkText(comp,"~ SUV USTIDA",FS,44,"{INK2}",[540,{SAFE_B + 30}],ParagraphJustification.CENTER_JUSTIFY,{f0 + 14},{f1}); fadeIn(t1,{f0 + 14},6);
+var c1=counter(comp,{f0 + 8},{f1},[850,800],110,"{INK}",0,10,0,"%",{f0 + 8},{f0 + 30}); c1.name="pct10";
+var t1=mkText(comp,"~ SUV USTIDA",FS,40,"{INK2}",[850,860],ParagraphJustification.CENTER_JUSTIFY,{f0 + 14},{f1}); fadeIn(t1,{f0 + 14},6);
 """)
 f0, f1 = span("K2")
 J.append(f'var c2=counter(comp,{f0 + 4},{f1},[300,{SAFE_B - 20}],120,"{RED}",0,90,0,"%",{f0 + 4},{f0 + 34});\n')
