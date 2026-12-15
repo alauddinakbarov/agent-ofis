@@ -2,7 +2,7 @@
 
 **Missiya:** SXF HOUSE qurilish kompaniyasini boshqarish (obyektlar, kvartiralar bazasi, CRM, sotuv, to'lov va qarzdorlik nazorati, smeta, ombor, moliya, marketing) va Archivision studiyasi orqali chizmadan 3D, render, diagramma va interaktiv saytgacha vizual materiallar tayyorlash.
 
-> ⚠️ Ochiq savol: brend kartasida "xususiy uylar", yangi topshiriqda "kvartiralar/bloklar". Egasi aniqlaguncha ikkalasi ham ma'lumot modelida qo'llab-quvvatlanadi (`../../sxf-house/schema.sql` da birlik turi).
+> ✅ Egasi tasdiqladi (2026-12-15): ko'p qavatli turar joy, pastki qavatda magazinlar. Hozirgi bosqich: 5 ta blok tuzilmasi (blok → qavat → kvartira/magazin) planirovkalardan, egasi tasdig'i bilan.
 
 ## Ikki yo'nalish
 | Yo'nalish | Maqsad | Asosiy natija | Joriy ish |

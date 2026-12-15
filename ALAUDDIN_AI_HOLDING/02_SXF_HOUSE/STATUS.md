@@ -41,7 +41,7 @@ Belgilar: ✅ dalil bilan ishlaydi · ⚠️ ishlaydi, kamchilik bor · ❌ ishl
 - Dispetcherni nashr qilish: har 5 daqiqada `holding_topshiriqlar` dagi `claude_code` qatorlarini Mac Claude Code'ga avtomatik beradi. Oldin: Mac'dagi Claude Code obuna bilanmi yoki API kalit bilanmi (Mac Terminal: `claude` → `/status`)?
 
 ## Ochiq savollar (egaga)
-1. SXF HOUSE: xususiy uylar yoki ko'p qavatli kvartiralar (yoki ikkalasi)?
+1. ✅ Javob (egasi, 2026-12-15): SXF HOUSE ko'p qavatli turar joy quradi, pastki qavatda magazinlar (tijorat). Keyingi qadam: 5 ta blokning tuzilmasi (planirovkalardan) → egasi tasdig'i → keyingi bosqich.
 2. SXF rasmiy Instagram/Telegram/sayt havolalari va kim boshqaradi?
 3. Brend: logotip fayli, asosiy rang, shrift.
 4. Asl sotuv jadvallari (Sheets/Excel) qayerda?

@@ -5,7 +5,7 @@ Har topshiriq oxirida yangilanadi (xato → sabab → yangi qoida/test → saboq
 
 ## Doimiy faktlar
 - Missiya (2026-12-15, egasi brifi): qurilish biznesini boshqarish (obyekt, kvartira, CRM, to'lov, qarz, smeta, ombor, moliya, marketing) + Archivision arxitektura studiyasi.
-- Ziddiyat (ochiq): brend kartasi "xususiy uylar", brif "kvartiralar" — egadan aniqlanadi.
+- Bino turi (egasi, 2026-12-15): ko'p qavatli turar joy, pastki qavatda magazinlar. 5 ta blok.
 - Kanallar: —
 - n8n workflow/jadval: to'liq ro'yxat `PROJECT.md` va `AGENTS.md` da.
 - Marshrut Claude Project → holding_topshiriqlar → mac_navbat → Mac ishlaydi (2026-12-15, #143, 24 s).
