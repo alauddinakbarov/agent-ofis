@@ -23,10 +23,11 @@ Oxirgi yangilanish: 2026-12-15 11:40 (Toshkent).
 | Blender (Mac) | ✅ | 5.3.0 (`-b --version` rc 0); Blender MCP sahnani o'qidi (sahna boshqa loyihaniki — o'zgartirilmadi) |
 | FFmpeg (Mac) | ✅ | 6.0 |
 | Remotion, Keyframes | ◻️ | papkalar bor; bu auditda render qilinmadi |
-| DaVinci Resolve | ⚠️ | `/Applications` da topilmadi (job #144); SXF probe (#143) uni `~/Desktop` yoki ichki papkada topgan. Ishga tushirib tekshirilmagan |
+| DaVinci Resolve | ✅ topildi | `~/Desktop/DaVinci Resolve.app`, versiya 21.2.1 (job #148). `/Applications` da emas. Ishga tushirish va skript API tekshirilmagan |
 | Adobe Illustrator | ❌ | Mac'da yo'q |
 | ElevenLabs | ✅ | Creator, 16 139 / 121 431 belgi ishlatilgan |
 | Higgsfield | ✅ | Ultra, 5 980.51 kredit |
+| Meta Graph (credential `1618 frames`) | ✅ | exec 3583 (faqat GET): token egasi "Agent ofis System User"; IG @1618.frames_ — nomi "1.618 AI Art & Video", 6 obunachi, 6 media; **Facebook sahifasi bu tokenga biriktirilmagan** (me/accounts bo'sh) |
 | Figma | ✅ | ulangan; seat = **View** (tahrir cheklangan) |
 | Canva | ✅ | ulangan; brand kit **yo'q** |
 | Hostinger | ✅ | websites: 0, domenlar: 0 → **rasmiy sayt yo'q** |
@@ -37,7 +38,7 @@ Oxirgi yangilanish: 2026-12-15 11:40 (Toshkent).
 ## Ochiq muammolar (yashirilmaydi)
 1. **Instagram tarixi.** @1618.frames_ da eski AI-art postlari (#aiart) bor. Premium agentlik pozitsiyasiga zid. Qaror egasida: arxivlash / qoldirish / yangi akkaunt.
 2. ~~74 ta pending navbat qatori~~ — hal qilindi: 15-dek `paused` (qaytarish: status=pending).
-3. **Facebook, YouTube, Behance, sayt, Telegram kanal** — topilmadi yoki tekshirib bo'lmadi (`PROFILE_REGISTRY.json`).
+3. **Facebook sahifasi** credentialga biriktirilmagan; **YouTube, Behance, sayt, Telegram kanal** yo'q (`PROFILE_REGISTRY.json`). IG profil nomi va bio hali eski ("1.618 AI Art & Video").
 4. **Mac repo eskirgan.** Mac `~/AgentOfis/holding` d451e64 da; bu fayllar PR birlashtirilib `git pull` qilingandan keyin ko'rinadi.
 5. `frames-1618-art` skill'i eski AI-art seriyasi uchun yozilgan; CGI agentlik ishiga v2 kerak (`ROADMAP.md`).
 6. Rang palitrasi, shrift, logo — tasdiqlanmagan (brand bible ishida).

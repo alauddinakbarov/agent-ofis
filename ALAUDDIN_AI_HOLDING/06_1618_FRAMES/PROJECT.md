@@ -66,7 +66,7 @@ Holat belgilari: ✅ shu auditda test o'tdi · ◻️ bor, lekin chaqirilmadi ·
 | Keyframes Full Visual | vizual ishlab chiqarish | ◻️ `~/AgentOfis/keyframes` bor; ElevenLabs kaliti ulanmagan |
 | Remotion | motion graphics | ✅ Mac (oldingi probe) |
 | Three.js | protsedural grafika | ◻️ Node bor, `pc_video/three` loyihasida ishlatilgan; 1618 uchun test qilinmagan |
-| DaVinci Resolve | montaj va color | ◻️ 15-dek 06:34 SXF probe `/Applications` da topdi; ishga tushirib tekshirilmagan |
+| DaVinci Resolve | montaj va color | ✅ topildi: `~/Desktop/DaVinci Resolve.app` 21.2.1; ishga tushirib tekshirilmagan. Tavsiya: `/Applications` ga ko'chirish (egasi) |
 | Adobe Illustrator | vektor, brend grafika | ❌ Mac'da topilmadi. Muqobil: Figma (lekin seat = View, tahrir cheklangan) |
 | FFmpeg | eksport | ✅ |
 | Archivision | arxitektura reklamasi | ◻️ skill `archivision-studio` (tashqi skill, 03_AI_ARCHITECTURE'da); tashqi xizmatlari pullik |

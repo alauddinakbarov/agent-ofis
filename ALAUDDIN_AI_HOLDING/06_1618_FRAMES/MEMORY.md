@@ -6,7 +6,8 @@ Har topshiriq oxirida yangilanadi (xato → sabab → yangi qoida/test → saboq
 ## Doimiy faktlar
 - Missiya (2026-12-15, egasi briefi): premium kreativ agentlik — CGI commercial, 3D product animation, motion; UZ + xalqaro bozor.
 - Eski davr (2026-12-08..14): @1618.frames_ da oltin nisbat AI-art Reels/Story; Autoposter'da 1618 tarmog'i uzilgan, navbatdagi 74 qator 15-dek egasi tasdig'i bilan `paused` (manba: n8n, 2026-12-15).
-- Profillar: `PROFILE_REGISTRY.json` (faqat Instagram aktiv; sayt, YouTube, Behance, Telegram yo'q — 2026-12-15 audit).
+- Profillar: `PROFILE_REGISTRY.json` (faqat Instagram aktiv, nomi hali "1.618 AI Art & Video"; FB sahifa credentialga biriktirilmagan; sayt, YouTube, Behance, Telegram yo'q — 2026-12-15).
+- DaVinci Resolve 21.2.1: `~/Desktop/DaVinci Resolve.app` (job #148).
 - n8n: Autoposter FwCmbDK9TkjipLjB, navbat UNrZyaWtqZloDZ6A, credential `1618 frames` KGJJuKwnOb9hSGwO (facebookGraphApi).
 - Ijro: holding_topshiriqlar TW0JyjDFydqLdVcb → mac_navbat jsxRYankWBUfVZyL → Mac; marshrut testi PASS (job #144, 2026-12-15).
 - Loyiha skill'i: `frames-1618-art` (φ vositalari; v2 kerak). Agent → skill xaritasi: `PROJECT.md`.

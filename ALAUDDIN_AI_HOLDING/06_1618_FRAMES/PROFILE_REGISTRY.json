@@ -18,20 +18,31 @@
       "handle": "@1618.frames_",
       "ig_user_id": "17841462876815340",
       "status": "active",
-      "n8n_credential": {"name": "1618 frames", "id": "KGJJuKwnOb9hSGwO", "type": "facebookGraphApi"},
-      "n8n_workflows": ["FwCmbDK9TkjipLjB"],
+      "n8n_credential": {
+        "name": "1618 frames",
+        "id": "KGJJuKwnOb9hSGwO",
+        "type": "facebookGraphApi"
+      },
+      "n8n_workflows": [
+        "FwCmbDK9TkjipLjB"
+      ],
       "queue_table": "UNrZyaWtqZloDZ6A",
-      "evidence": "Navbat jadvalidagi 12 qator 2026-12-08..14 da 'posted' (media id bilan); oxirgisi 2026-12-14 07:02 UTC.",
-      "notes": "Akkauntda eski AI-art seriyasi bor. Autoposter'da 1618 tarmog'i uzilgan; jadvaldagi 74 ta qator 2026-12-15 da 'paused' qilindi. Premium pozitsiyaga o'tish qarori egasida."
+      "evidence": "Navbat jadvalidagi 12 qator 2026-12-08..14 da 'posted' (media id bilan); oxirgisi 2026-12-14 07:02 UTC. Graph GET 2026-12-15 (exec 3583): 6 obunachi, 6 media; bio reklama xizmatini taklif qiladi.",
+      "notes": "Akkauntda eski AI-art seriyasi bor. Autoposter'da 1618 tarmog'i uzilgan; jadvaldagi 74 ta qator 2026-12-15 da 'paused' qilindi. Premium pozitsiyaga o'tish qarori egasida.",
+      "display_name_current": "1.618 AI Art & Video"
     },
     {
       "platform": "facebook",
       "name": "1618 Frames",
       "handle": null,
-      "status": "unverified",
-      "n8n_credential": {"name": "1618 frames", "id": "KGJJuKwnOb9hSGwO", "type": "facebookGraphApi"},
-      "evidence": "Credential Meta Graph turi; Facebook sahifasi mavjudligi o'qib tekshirilmadi.",
-      "notes": "Sahifa bor-yo'qligini egasi tasdiqlaydi."
+      "status": "not_found",
+      "n8n_credential": {
+        "name": "1618 frames",
+        "id": "KGJJuKwnOb9hSGwO",
+        "type": "facebookGraphApi"
+      },
+      "evidence": "Graph GET 2026-12-15 (exec 3583): token 'Agent ofis System User', me/accounts bo'sh — credentialga hech qanday Facebook sahifasi biriktirilmagan.",
+      "notes": "Sahifa bo'lsa, Meta Business Suite'da System User'ga sahifa assetini biriktirish kerak (egasi)."
     },
     {
       "platform": "youtube",
