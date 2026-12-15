@@ -10,7 +10,7 @@
 ## Joriy holat (2026-12-15)
 | Element | Holat |
 |---|---|
-| Mac navbat API + worker | ✅ ishlaydi; token worker.py dan `.agent_token` (600) ga ko'chirildi, #161–#169 muvaffaqiyatli. ⚠️ n8n workflow'da token hali ochiq (egasi: Header Auth credential), recovery yo'q |
+| Mac navbat API + worker | ✅ ishlaydi; token worker.py dan `.agent_token` (600) ga ko'chirildi, #161–#169 muvaffaqiyatli. token rotatsiyasi egasi qarori bilan bekor (token allaqachon almashtirilgan); recovery yo'q |
 | Errors workflow | ✅ yoqildi (v 6ba73054), 27 workflow ulandi, sinov: exec 3576→3577 Telegram |
 | Guardrails | ❌ publish qilinmagan |
 | RAG Load documents | ✅ ishlaydi (v 5d6c246f): eski papka 404 edi → yangi 'AI Knowledge' (1HMnjpHy2...); sinov fayli exec 3614 da brand_v2 ga yozildi |
