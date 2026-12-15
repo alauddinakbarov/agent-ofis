@@ -172,6 +172,8 @@ def main(src, out):
     if renders:
         manifest["results"][0]["render"] = renders[0]
         manifest["renders"] = renders
+        manifest["results"].insert(1, {"id": "render", "title": "Blender render", "kind": "Rendering (Cycles)",
+                                       "file": renders[-1], "render": renders[-1], "extra": renders})
     s_ = summary(res)
     manifest["pipeline"] = [
         {"n": 1, "title": "Manba qabul qilindi", "status": "done", "note": b["meta"]["source"]},

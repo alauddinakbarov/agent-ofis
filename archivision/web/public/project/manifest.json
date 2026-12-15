@@ -7,7 +7,19 @@
    "title": "Qush parvozi",
    "kind": "Bird's-eye view",
    "file": "birdseye.svg",
-   "render": null
+   "render": "render_01_birdseye.jpg"
+  },
+  {
+   "id": "render",
+   "title": "Blender render",
+   "kind": "Rendering (Cycles)",
+   "file": "render_03_corner.jpg",
+   "render": "render_03_corner.jpg",
+   "extra": [
+    "render_01_birdseye.jpg",
+    "render_02_street.jpg",
+    "render_03_corner.jpg"
+   ]
   },
   {
    "id": "program",
@@ -56,6 +68,11 @@
    "file": "elevation_front.svg"
   }
  ],
+ "renders": [
+  "render_01_birdseye.jpg",
+  "render_02_street.jpg",
+  "render_03_corner.jpg"
+ ],
  "pipeline": [
   {
    "n": 1,
@@ -90,14 +107,14 @@
   {
    "n": 6,
    "title": "Materiallar va yoritish",
-   "status": "todo",
+   "status": "done",
    "note": "Blender (Mac)"
   },
   {
    "n": 7,
    "title": "Professional render",
-   "status": "todo",
-   "note": "Blender Cycles, Mac'da"
+   "status": "done",
+   "note": "3 ta render"
   },
   {
    "n": 8,
@@ -120,7 +137,7 @@
   {
    "n": 11,
    "title": "Yakuniy sifat nazorati",
-   "status": "warn",
+   "status": "done",
    "note": "Playwright 390/1440 px"
   }
  ],

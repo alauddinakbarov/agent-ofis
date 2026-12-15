@@ -1,0 +1,64 @@
+{
+ "duration": 31.5,
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "chapters": [
+  {
+   "n": 1,
+   "name": "Uchastka",
+   "t": 0.8,
+   "metric": "Uchastka 624 m²"
+  },
+  {
+   "n": 2,
+   "name": "Asos massasi",
+   "t": 4.1,
+   "metric": "Qurilish dog'i 120 m² · 19%"
+  },
+  {
+   "n": 3,
+   "name": "Vertikal ekstruziya",
+   "t": 7.4,
+   "metric": "Balandlik 7.60 m"
+  },
+  {
+   "n": 4,
+   "name": "Massa artikulyatsiyasi",
+   "t": 10.7,
+   "metric": "2 qavat · umumiy 216 m²"
+  },
+  {
+   "n": 5,
+   "name": "Bo'shliq o'yish",
+   "t": 14.0,
+   "metric": "Terrasa 24 m²"
+  },
+  {
+   "n": 6,
+   "name": "Tom kompozitsiyasi",
+   "t": 17.3,
+   "metric": "Tom +7.60 m, parapet 0.90 m"
+  },
+  {
+   "n": 7,
+   "name": "Funksional tashkil",
+   "t": 20.6,
+   "metric": "10 ta xona"
+  },
+  {
+   "n": 8,
+   "name": "Fasad va material",
+   "t": 23.9,
+   "metric": "18 ta teshik · oynalash 22%"
+  },
+  {
+   "n": 9,
+   "name": "Yakuniy loyiha",
+   "t": 27.2,
+   "metric": "Geometry Lock: chizma bilan mos"
+  }
+ ]
+}

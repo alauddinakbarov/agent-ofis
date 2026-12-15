@@ -6,7 +6,7 @@ import { Layers, RotateCcw } from 'lucide-react'
 
 const groupOf = (name) => (name.match(/^(ground|L\d+|roof)/) || [])[1]
 
-export default function Viewer({ src, levels }) {
+export default function Viewer({ src, levels, t }) {
   const host = useRef(null)
   const api = useRef({})
   const [explode, setExplode] = useState(0)
@@ -44,7 +44,7 @@ export default function Viewer({ src, levels }) {
     controls.addEventListener('change', request)
     const resize = () => {
       const w = el.clientWidth, h = el.clientHeight
-      renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); request()
+      renderer.setSize(w, h); camera.aspect = w / h; camera.fov = w / h < 1 ? 62 : 35; camera.updateProjectionMatrix(); request()
     }
     const ro = new ResizeObserver(resize); ro.observe(el)
 
@@ -81,11 +81,11 @@ export default function Viewer({ src, levels }) {
   useEffect(() => { api.current.setHidden?.(hidden) }, [hidden, ready])
 
   const keys = ['ground', ...Array.from({ length: levels }, (_, i) => `L${i}`), 'roof']
-  const label = (k) => (k === 'ground' ? 'Yer' : k === 'roof' ? 'Tom' : `${+k.slice(1) + 1}-qavat`)
+  const label = (k) => (k === 'ground' ? t.layers.ground : k === 'roof' ? t.layers.roof : `${+k.slice(1) + 1}${t.layers.level}`)
   return (
     <div className="relative h-full min-h-[360px] rounded-3xl overflow-hidden bg-[#ECEBE4]">
       <div ref={host} className="absolute inset-0" data-testid="viewer" />
-      {!ready && <div className="absolute inset-0 grid place-items-center text-sm text-olive">3D model yuklanmoqda…</div>}
+      {!ready && <div className="absolute inset-0 grid place-items-center text-sm text-olive">{t.loading3d}</div>}
       <div className="absolute left-3 right-3 bottom-3 flex flex-wrap items-center gap-2 rounded-2xl bg-white/85 backdrop-blur px-3 py-2 text-xs">
         <Layers size={14} className="text-olive" />
         {keys.map((k) => (
@@ -95,10 +95,10 @@ export default function Viewer({ src, levels }) {
           </button>
         ))}
         <label className="ml-auto flex items-center gap-2">
-          Ajratish
+          {t.explode}
           <input type="range" min="0" max="6" step="0.1" value={explode} onChange={(e) => setExplode(+e.target.value)} className="accent-[#5A5A40] w-24" />
         </label>
-        <button onClick={() => api.current.reset?.()} title="Kamerani qaytarish" className="rounded-full p-1.5 hover:bg-ink/5"><RotateCcw size={14} /></button>
+        <button onClick={() => api.current.reset?.()} title={t.resetCam} className="rounded-full p-1.5 hover:bg-ink/5"><RotateCcw size={14} /></button>
       </div>
     </div>
   )
