@@ -66,7 +66,7 @@ Holat belgilari: ✅ shu auditda test o'tdi · ◻️ bor, lekin chaqirilmadi ·
 | Keyframes Full Visual | vizual ishlab chiqarish | ◻️ `~/AgentOfis/keyframes` bor; ElevenLabs kaliti ulanmagan |
 | Remotion | motion graphics | ✅ Mac, lekin 1618 montaji After Effects'da |
 | Three.js | protsedural grafika | ◻️ Node bor, `pc_video/three` loyihasida ishlatilgan; 1618 uchun test qilinmagan |
-| Adobe After Effects | montaj, compositing, motion, color | ✅ topildi: `/Applications/Adobe After Effects 2027/` 27.0.1 (+ Render Engine, aerender uchun), job #153. Ishga tushirish va litsenziya holati tekshirilmagan |
+| Adobe After Effects | montaj, compositing, motion, color | ✅ topildi: `/Applications/Adobe After Effects 2027/` 27.0.1 (+ Render Engine, aerender uchun), job #153; obuna faol, JSX orqali avtomatik render PASS (job #166) |
 | DaVinci Resolve | — | ❌ 1618'da ishlatilmaydi (egasi qoidasi 2026-12-15). Mac'da bor: `~/Desktop` 21.2.1 |
 | Adobe Illustrator | vektor, brend grafika | ❌ Mac'da topilmadi. Muqobil: Figma (lekin seat = View, tahrir cheklangan) |
 | FFmpeg | eksport | ✅ |

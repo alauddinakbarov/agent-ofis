@@ -13,6 +13,7 @@ Oxirgi yangilanish: 2026-12-15 11:40 (Toshkent).
 | 2026-12-15 | phi-20261215-skill-link | done | Egasi ruxsati bilan `install_shared_skills.sh --apply` (mac_navbat #150): 10 ta holding skill `~/.claude/skills` da allaqachon symlink (new=0 kept=10 clash=0). #149 noto'g'ri holat bilan yozilgan, ishga tushmaydi |
 | 2026-12-15 | phi-20261215-ae-probe | done | Egasi qoidasi: 3D → Blender, montaj → After Effects (DaVinci emas). After Effects 27.0.1 `/Applications/Adobe After Effects 2027/` da topildi (job #153, faqat o'qish) |
 | 2026-12-15 | phi-20261215-ae-license | partial | aerender 27.0.1 ishga tushdi; AE ochiq edi; JSX orqali 1 kadr test render bajarilmadi; Drive yuklash HTTP 500 (job #159) |
+| 2026-12-15 | phi-20261215-ae-license3 | done | Egasi skript sozlamasini yoqdi; v2: shablon nomi xatosi; v3: AE'da avtomatik render PASS (H.264 mp4, job #166) |
 | 2026-12-15 | phi-first-task | blocked | Brand bible, paketlar, strategiya, pilot — egasining 8 ta javobini kutmoqda (alohida ish) |
 
 ## Integratsiyalar testi (2026-12-15, faqat o'qish, pul sarflanmadi)
@@ -26,7 +27,7 @@ Oxirgi yangilanish: 2026-12-15 11:40 (Toshkent).
 | Blender (Mac) | ✅ | 5.3.0 (`-b --version` rc 0); Blender MCP sahnani o'qidi (sahna boshqa loyihaniki — o'zgartirilmadi) |
 | FFmpeg (Mac) | ✅ | 6.0 |
 | Remotion, Keyframes | ◻️ | papkalar bor; bu auditda render qilinmadi |
-| After Effects | ⚠️ qisman | 27.0.1 `/Applications/Adobe After Effects 2027/`; egasi obuna faol deydi. `aerender -version` ishladi (job #159). JSX test render natija bermadi (log bo'sh, PNG yo'q) — ehtimol "Allow Scripts to Write Files and Access Network" o'chiq. Litsenziya render bilan hali isbotlanmagan |
+| After Effects | ✅ ishlaydi | 27.0.1 `/Applications/Adobe After Effects 2027/`, obuna faol. Mac worker → osascript → JSX: comp yaratildi va render bo'ldi (status DONE, `ae_test3.mp4`, job #166). Interfeys ruscha: shablon nomlari ruscha ("PNG Sequence" yo'q). Sozlama "Разрешить сценариям записывать файлы" yoqilgan |
 | DaVinci Resolve | ➖ ishlatilmaydi | Egasi qoidasi bo'yicha 1618 montaji AE'da. Mac'da `~/Desktop` 21.2.1 bor (job #148) |
 | Adobe Illustrator | ❌ | Mac'da yo'q |
 | ElevenLabs | ✅ | Creator, 16 139 / 121 431 belgi ishlatilgan |
