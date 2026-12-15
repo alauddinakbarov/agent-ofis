@@ -193,3 +193,8 @@ Har production o'zgarishidan oldin: `get_workflow_versions` bilan joriy versiya 
 | 4 | Mac navbat tokeni | ⏸ bajarilmadi: MCP orqali credential yaratib bo'lmaydi, Mac faqat o'qish uchun ulangan, worker faol ishlayapti (token almashsa uziladi) | — |
 
 Token uchun egasi qadamlari: (a) n8n → Credentials → Header Auth (nom: `Mac navbat token`, header `X-Agent-Token`, yangi qiymat); (b) Mac'da `~/AgentOfis` ga yozish ruxsati — worker.py tokenni Keychain/fayldan o'qiydigan qilib yangilanadi; (c) keyin bir vaqtda workflow webhook'lari credential'ga o'tkaziladi va eski token bekor qilinadi.
+
+### Davomi (2026-12-15 08:18 UTC)
+- RAG: kuzatilgan papka `1XSYdWb2...` Drive account 3 uchun 404 (yo'q) edi — trigger shuning uchun ham ishlamasdi. "Lab | RAG papka yaratish" (F5ilNpzR65ROR6Qw) bilan yangi `AI Knowledge` papka (1HMnjpHy2zLtiXzW5UGP0wJgMSfZBximb) yaratildi, trigger unga ulandi (v 5d6c246f). "Lab | RAG sinov fayli" (xe42VYV59l7ehDJ3) bilan txt yuklandi → exec 3614 success, 1 bo'lak brand_v2 ga (metadata loyiha='Agent Ofis (umumiy)'). Sinov bo'lagi kolleksiyada qoldi (kalit ibora LAB-RAG-SINOV-1215).
+- Mac worker: `worker.py.bak-20261215-token` zaxira; TOKEN endi `~/AgentOfis/.agent_token` (600) dan o'qiladi, qiymat o'zgarmagan. Keyingi jarayonlar #161–#169 muvaffaqiyatli. Yangi token `~/AgentOfis/.agent_token_new` (600) da tayyor, hali ishlatilmagan. Eski `worker.py.bak-*` fayllarda eski token qoldi (o'chirilmadi).
+- Qolgan yagona egasi qadami: n8n'da Header Auth credential (`Mac navbat token`, header `X-Agent-Token`, qiymat `.agent_token_new` dan). Keyin webhook'lar credential'ga o'tkaziladi va `.agent_token` yangisiga almashtiriladi.

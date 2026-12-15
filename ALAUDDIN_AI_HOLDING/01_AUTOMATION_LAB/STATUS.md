@@ -10,10 +10,10 @@
 ## Joriy holat (2026-12-15)
 | Element | Holat |
 |---|---|
-| Mac navbat API + worker | ✅ ishlaydi, ⚠️ token hali ochiq (egasi: Header Auth credential + Mac yozish ruxsati), recovery yo'q |
+| Mac navbat API + worker | ✅ ishlaydi; token worker.py dan `.agent_token` (600) ga ko'chirildi, #161–#169 muvaffaqiyatli. ⚠️ n8n workflow'da token hali ochiq (egasi: Header Auth credential), recovery yo'q |
 | Errors workflow | ✅ yoqildi (v 6ba73054), 27 workflow ulandi, sinov: exec 3576→3577 Telegram |
 | Guardrails | ❌ publish qilinmagan |
-| RAG Load documents | 🟡 tuzatildi va nashr (v 5b380d1f): Gemini embeddings, brand_v2; to'liq sinov Drive'ga fayl tushganda |
+| RAG Load documents | ✅ ishlaydi (v 5d6c246f): eski papka 404 edi → yangi 'AI Knowledge' (1HMnjpHy2...); sinov fayli exec 3614 da brand_v2 ga yozildi |
 | Temur chati | ✅ faqat n8n login (live 3ea3760b); qoralama fd5c1462 ham tuzatildi, nashr qilinmagan |
 | Claude Project → Mac (holding_run.py) | ✅ #142 |
 | holding_topshiriqlar dispetcheri | ❌ yo'q |
