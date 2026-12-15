@@ -1,6 +1,42 @@
 # 1618 Frames — holat
 
+Oxirgi yangilanish: 2026-12-15 11:40 (Toshkent).
+
+## Jurnal
 | Sana | run_id | Holat | Izoh |
 |---|---|---|---|
 | 2026-12-15 | init | done | Workspace yaratildi (bootstrap) |
 | 2026-12-15 | skill-v1 | done | Skill `frames-1618-art` yaratildi: validator PASS, tests/run_tests.sh PASS |
+| 2026-12-15 | phi-20261215-audit | done | Premium agentlik pozitsiyasiga o'tkazildi; tizim auditi (pastda); 6 doimiy fayl yangilandi |
+| 2026-12-15 | phi-20261215-route-test | done | Claude Project → holding_topshiriqlar → mac_navbat → Mac marshrut testi PASS |
+| 2026-12-15 | phi-first-task | blocked | Brand bible, paketlar, strategiya, pilot — egasining 8 ta javobini kutmoqda (alohida ish) |
+
+## Integratsiyalar testi (2026-12-15, faqat o'qish, pul sarflanmadi)
+| Integratsiya | Natija | Dalil |
+|---|---|---|
+| n8n MCP | ✅ | 38 workflow, 27 credential nomi, 4 data table o'qildi |
+| n8n credential `1618 frames` | ✅ mavjud | id KGJJuKwnOb9hSGwO, turi facebookGraphApi. Autoposter orqali 14-dek 07:02 UTC gacha Story/Reels muvaffaqiyatli joylangan (navbat jadvali `result` ustuni) |
+| Autoposter FwCmbDK9TkjipLjB | ✅ o'qildi, o'zgartirilmadi | Aktiv. Jadval triggeri faqat Nega shunday tarmog'iga ulangan; **1618 tarmog'i uzilgan** (versiya "1618 Frames eski navbati pauzada") |
+| Navbat `1618 frames — queue` | ⚠️ | 86 qator: 12 posted, **74 pending** (AI-art Reels/Story, 2027-01-07 gacha). Tarmoq qayta ulansa, eski AI-art kontent darhol chiqa boshlaydi |
+| holding_topshiriqlar → mac_navbat → Mac | ✅ | job #144: ~48 s ichida `tayyor`; `holding_run.py --dry-run --project 1618-frames` rc 0; natija `frames_probe_v1.json` Drive'da |
+| Blender (Mac) | ✅ | 5.3.0 (`-b --version` rc 0); Blender MCP sahnani o'qidi (sahna boshqa loyihaniki — o'zgartirilmadi) |
+| FFmpeg (Mac) | ✅ | 6.0 |
+| Remotion, Keyframes | ◻️ | papkalar bor; bu auditda render qilinmadi |
+| DaVinci Resolve | ⚠️ | `/Applications` da topilmadi (job #144); SXF probe (#143) uni `~/Desktop` yoki ichki papkada topgan. Ishga tushirib tekshirilmagan |
+| Adobe Illustrator | ❌ | Mac'da yo'q |
+| ElevenLabs | ✅ | Creator, 16 139 / 121 431 belgi ishlatilgan |
+| Higgsfield | ✅ | Ultra, 5 980.51 kredit |
+| Figma | ✅ | ulangan; seat = **View** (tahrir cheklangan) |
+| Canva | ✅ | ulangan; brand kit **yo'q** |
+| Hostinger | ✅ | websites: 0, domenlar: 0 → **rasmiy sayt yo'q** |
+| QC skriptlari (bulut) | ✅ | `quality-control` testlari PASS, `frames-1618-art` testlari PASS, isolation PASS |
+| Temur workflow | ◻️ | chaqirilmadi (LLM tokeni sarflaydi) |
+| Slack, Zapier, ElevenAgents | ❌ | ulagich `connect_incomplete` — 1618 uchun hozir kerak emas |
+
+## Ochiq muammolar (yashirilmaydi)
+1. **Instagram tarixi.** @1618.frames_ da eski AI-art postlari (#aiart) bor. Premium agentlik pozitsiyasiga zid. Qaror egasida: arxivlash / qoldirish / yangi akkaunt.
+2. **74 ta pending navbat qatori.** Autoposter 1618 tarmog'ini kim qayta ulasa, eski kontent nashr bo'ladi. Tavsiya: qatorlarni `status=paused` ga o'tkazish (egasi ruxsati bilan).
+3. **Facebook, YouTube, Behance, sayt, Telegram kanal** — topilmadi yoki tekshirib bo'lmadi (`PROFILE_REGISTRY.json`).
+4. **Mac repo eskirgan.** Mac `~/AgentOfis/holding` d451e64 da; bu fayllar PR birlashtirilib `git pull` qilingandan keyin ko'rinadi.
+5. `frames-1618-art` skill'i eski AI-art seriyasi uchun yozilgan; CGI agentlik ishiga v2 kerak (`ROADMAP.md`).
+6. Rang palitrasi, shrift, logo — tasdiqlanmagan (brand bible ishida).
