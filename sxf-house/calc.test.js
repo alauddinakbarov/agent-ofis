@@ -1,4 +1,4 @@
-// node --test sxf-house/   — faqat test ma'lumotlari
+// node --test sxf-house/calc.test.js   — faqat test ma'lumotlari
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const S = require('./calc.js');

@@ -3,7 +3,7 @@
 Faqat test ma'lumotlari. Haqiqiy mijoz, narx yoki shartnoma yo'q.
 
 - `calc.js` — narx, bo'lib to'lash jadvali, FIFO to'lov taqsimoti, qarzdorlik (aging), zaxira, moliya, smeta farqi
-- `calc.test.js` — `node --test sxf-house/`
+- `calc.test.js` — `node --test sxf-house/calc.test.js`
 - `schema.sql` — Supabase qoralamasi, alohida `sxf_draft` sxemasida, RLS yoqilgan. Ega tasdig'isiz qo'llanmaydi.
 - `prototype/` — `template.html` + `build.js` → `index.html` (calc.js ichiga joylanadi)
 
