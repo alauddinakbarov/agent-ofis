@@ -49,8 +49,8 @@ LABELS = [  # (kadr, anchor, raqam, matn, label nuqtasi, kechikish, rang)
     ("K5", "ice", "02", "MUZ · 1 sm³", (760, 620), 8, RED),
     ("K6", "corner", "01", "muz kubi burchagi, qirov", (330, 1060), 8, INK),
     ("K7", "ring", "01", "olti burchakli halqa", (600, 600), 20, RED),
-    ("K8", "liq", "01", "SUV · 46 ta molekula", (270, 540), 6, INK),
-    ("K8", "ice", "02", "MUZ · 42 ta, ichi bo'sh", (810, 540), 18, RED),
+    ("K8", "liq", "01", "SUV · 46 ta", (110, 545), 6, INK),
+    ("K8", "ice", "02", "MUZ · 42 ta", (970, 545), 18, RED),
     ("K9", "wl", "01", "suv chizig'i", (700, 610), 8, RED)]
 SOURCES = {"K1": "Manba: USGS", "K2": "Manba: USGS (~90% suv ostida)", "K3": "Hisob: 0,9168 ÷ 0,9998 ≈ 0,917 (chuchuk suv)",
            "K4": "Manba: Lumen/OpenStax Chemistry, 0 °C", "K6": "Masshtab: kub qirrasi ~3 sm deb olingan",
@@ -251,6 +251,7 @@ var ks=P(kb,"ADBE Scale"); ks.setValueAtTime(T({ton}),[120,120]); ks.setValueAtT
         y += 96
 
 J.append(r"""
+try{comp.openInViewer(); comp.time=0;}catch(e){log("viewer: "+e);}
 app.project.save(new File(BASE+"/ae/NS01_v2_rich.aep")); log("saved");
 var rq=app.project.renderQueue.items.add(comp); var om=rq.outputModule(1); var tl=om.templates; var pick=null;
 for(var i=0;i<tl.length;i++){ if(tl[i].indexOf("H.264")==0 && tl[i].indexOf("40")>0){pick=tl[i];break;} }
