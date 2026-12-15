@@ -9,6 +9,7 @@ Oxirgi yangilanish: 2026-12-15 11:40 (Toshkent).
 | 2026-12-15 | skill-v1 | done | Skill `frames-1618-art` yaratildi: validator PASS, tests/run_tests.sh PASS |
 | 2026-12-15 | phi-20261215-audit | done | Premium agentlik pozitsiyasiga o'tkazildi; tizim auditi (pastda); 6 doimiy fayl yangilandi |
 | 2026-12-15 | phi-20261215-route-test | done | Claude Project → holding_topshiriqlar → mac_navbat → Mac marshrut testi PASS |
+| 2026-12-15 | phi-20261215-queue-pause | done | Egasi tasdig'i bilan 74 ta eski AI-art qator `pending` → `paused` (n8n gkzDjMPLDRyLZZQs, exec 3582). Hech narsa o'chirilmadi |
 | 2026-12-15 | phi-first-task | blocked | Brand bible, paketlar, strategiya, pilot — egasining 8 ta javobini kutmoqda (alohida ish) |
 
 ## Integratsiyalar testi (2026-12-15, faqat o'qish, pul sarflanmadi)
@@ -17,7 +18,7 @@ Oxirgi yangilanish: 2026-12-15 11:40 (Toshkent).
 | n8n MCP | ✅ | 38 workflow, 27 credential nomi, 4 data table o'qildi |
 | n8n credential `1618 frames` | ✅ mavjud | id KGJJuKwnOb9hSGwO, turi facebookGraphApi. Autoposter orqali 14-dek 07:02 UTC gacha Story/Reels muvaffaqiyatli joylangan (navbat jadvali `result` ustuni) |
 | Autoposter FwCmbDK9TkjipLjB | ✅ o'qildi, o'zgartirilmadi | Aktiv. Jadval triggeri faqat Nega shunday tarmog'iga ulangan; **1618 tarmog'i uzilgan** (versiya "1618 Frames eski navbati pauzada") |
-| Navbat `1618 frames — queue` | ⚠️ | 86 qator: 12 posted, **74 pending** (AI-art Reels/Story, 2027-01-07 gacha). Tarmoq qayta ulansa, eski AI-art kontent darhol chiqa boshlaydi |
+| Navbat `1618 frames — queue` | ⚠️ | 86 qator: 12 posted, **74 paused** (egasi tasdig'i bilan 15-dek pauzaga olindi; 0 pending) |
 | holding_topshiriqlar → mac_navbat → Mac | ✅ | job #144: ~48 s ichida `tayyor`; `holding_run.py --dry-run --project 1618-frames` rc 0; natija `frames_probe_v1.json` Drive'da |
 | Blender (Mac) | ✅ | 5.3.0 (`-b --version` rc 0); Blender MCP sahnani o'qidi (sahna boshqa loyihaniki — o'zgartirilmadi) |
 | FFmpeg (Mac) | ✅ | 6.0 |
@@ -35,7 +36,7 @@ Oxirgi yangilanish: 2026-12-15 11:40 (Toshkent).
 
 ## Ochiq muammolar (yashirilmaydi)
 1. **Instagram tarixi.** @1618.frames_ da eski AI-art postlari (#aiart) bor. Premium agentlik pozitsiyasiga zid. Qaror egasida: arxivlash / qoldirish / yangi akkaunt.
-2. **74 ta pending navbat qatori.** Autoposter 1618 tarmog'ini kim qayta ulasa, eski kontent nashr bo'ladi. Tavsiya: qatorlarni `status=paused` ga o'tkazish (egasi ruxsati bilan).
+2. ~~74 ta pending navbat qatori~~ — hal qilindi: 15-dek `paused` (qaytarish: status=pending).
 3. **Facebook, YouTube, Behance, sayt, Telegram kanal** — topilmadi yoki tekshirib bo'lmadi (`PROFILE_REGISTRY.json`).
 4. **Mac repo eskirgan.** Mac `~/AgentOfis/holding` d451e64 da; bu fayllar PR birlashtirilib `git pull` qilingandan keyin ko'rinadi.
 5. `frames-1618-art` skill'i eski AI-art seriyasi uchun yozilgan; CGI agentlik ishiga v2 kerak (`ROADMAP.md`).

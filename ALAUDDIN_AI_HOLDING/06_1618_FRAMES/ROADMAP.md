@@ -5,7 +5,8 @@ Yangilangan: 2026-12-15. Har bosqich egasi tasdig'i bilan yopiladi.
 ## 0. Poydevor (hozir)
 - [x] Tizim auditi, doimiy fayllar, agent → dastur → skill xaritasi
 - [x] Claude Project → n8n → Mac marshrut testi
-- [ ] Egasi qarori: eski AI-art postlari va 74 ta pending navbat qatori (`STATUS.md` 1–2)
+- [x] 74 ta eski navbat qatori pauzaga olindi (15-dek)
+- [ ] Egasi qarori: Instagram'dagi eski AI-art postlari
 - [ ] Mac'da `git pull` (yangi fayllar Mac runner'ga yetishi uchun)
 
 ## 1. Birinchi vazifa (egasining 8 javobidan keyin)

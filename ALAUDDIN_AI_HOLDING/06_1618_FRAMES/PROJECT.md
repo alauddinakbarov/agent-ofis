@@ -5,7 +5,7 @@ Yangilangan: 2026-12-15 (egasining "1618 FRAMES — PREMIUM CREATIVE AGENCY" bri
 ## Missiya
 O'zbekiston va xalqaro bozordagi tadbirkorlar uchun yuqori sifatli reklama videolari (CGI, 3D, motion) ishlab chiqaradigan daromadli kreativ agentlik.
 
-> Pozitsiya o'zgardi. 2026-12-08…14 davrida @1618.frames_ "oltin nisbat AI-art" seriyasi edi (Reels/Story, #aiart). Bu seriya endi **eski davr** hisoblanadi: arzon ko'rinadigan AI video premium reklama sifatida qabul qilinmaydi. Eski navbat Autoposter'da uzilgan (pastga qarang). Eski skill `frames-1618-art` faqat φ-kompozitsiya vositalari uchun ishlatiladi.
+> Pozitsiya o'zgardi. 2026-12-08…14 davrida @1618.frames_ "oltin nisbat AI-art" seriyasi edi (Reels/Story, #aiart). Bu seriya endi **eski davr** hisoblanadi: arzon ko'rinadigan AI video premium reklama sifatida qabul qilinmaydi. Eski navbat Autoposter'da uzilgan, 74 qator `paused`. Eski skill `frames-1618-art` faqat φ-kompozitsiya vositalari uchun ishlatiladi.
 
 ## Rollar (bitta Claude agent ichida)
 Creative Agency Director · Commercial Director · Art Director · CGI Artist · Motion Designer · Marketing Strategist · Business Development Manager.

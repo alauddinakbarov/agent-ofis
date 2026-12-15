@@ -5,7 +5,7 @@ Har topshiriq oxirida yangilanadi (xato → sabab → yangi qoida/test → saboq
 
 ## Doimiy faktlar
 - Missiya (2026-12-15, egasi briefi): premium kreativ agentlik — CGI commercial, 3D product animation, motion; UZ + xalqaro bozor.
-- Eski davr (2026-12-08..14): @1618.frames_ da oltin nisbat AI-art Reels/Story; Autoposter'da 1618 tarmog'i uzilgan, navbatda 74 pending qator (manba: n8n, 2026-12-15).
+- Eski davr (2026-12-08..14): @1618.frames_ da oltin nisbat AI-art Reels/Story; Autoposter'da 1618 tarmog'i uzilgan, navbatdagi 74 qator 15-dek egasi tasdig'i bilan `paused` (manba: n8n, 2026-12-15).
 - Profillar: `PROFILE_REGISTRY.json` (faqat Instagram aktiv; sayt, YouTube, Behance, Telegram yo'q — 2026-12-15 audit).
 - n8n: Autoposter FwCmbDK9TkjipLjB, navbat UNrZyaWtqZloDZ6A, credential `1618 frames` KGJJuKwnOb9hSGwO (facebookGraphApi).
 - Ijro: holding_topshiriqlar TW0JyjDFydqLdVcb → mac_navbat jsxRYankWBUfVZyL → Mac; marshrut testi PASS (job #144, 2026-12-15).
