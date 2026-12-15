@@ -62,4 +62,4 @@ Pastdagi "Keyingi qadam" bo'limiga qarang.
 - **Izolyatsiya:** `quality-control/scripts/isolation_check.py` boshqa loyihaning brend belgilarini (HEX, shrift, nom) topadi. Birinchi ishga tushirishda mening xatoyimni ushladi: MEMORY.md boshqa brendlarni sanab o'tgan edi, tuzatildi.
 - **Skill va vosita tanlash:** `00_TEMUR/registry/capabilities.json` + `temur.py plan|intake`. Pullik vosita va nashr avtomatik "tasdiq kerak" deb belgilanadi, mavjud bo'lmagan vosita (Twinmotion) yashirilmaydi.
 - **Ko'prik:** n8n jadvali `holding_topshiriqlar` (TW0JyjDFydqLdVcb) yaratildi. Bu barcha loyihalardan kelgan topshiriqlarning yagona jurnali.
-- **Testlar:** `run_all.sh` ALL PASS (bulutda). Mac natijasi: MAC_TESTS.
+- **Testlar:** `run_all.sh` ALL PASS (bulutda). Mac natijasi: ALL PASS (job lab-20261215-venv-v2). Birinchi ishga tushirishda numpy/Pillow va ffprobe yo'q edi, `~/AgentOfis/holding_venv` yaratildi va PATH tuzatildi.
