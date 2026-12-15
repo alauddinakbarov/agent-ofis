@@ -44,17 +44,28 @@
    "dir": "02_SXF_HOUSE",
    "name": "SXF HOUSE",
    "skill": "sxf-house-studio",
-   "mission": "Toshkentdagi qurilish kompaniyasi (xususiy uylar) uchun vizualizatsiya, sayt, marketing materiallari va smeta.",
+   "mission": "Qurilish biznesini boshqarish (obyekt, kvartira, CRM, to'lov, qarz, smeta, ombor, moliya, marketing) va Archivision: chizmadan 3D, render, diagramma va interaktiv sayt.",
    "channels": [],
    "n8n": [
-    "YAjlFJPcBuz4RF3s",
+    "0KuWuNEMdH802MVz",
+    "rUtYII2X7ZcWv9Fg",
+    "6rOuPDDXDemChAxA",
+    "6yvkyGNqKorKne8z",
     "U2fMnJzQ7QddpCRX",
-    "6rOuPDDXDemChAxA"
+    "7xE6H2eIB7TTchuQ",
+    "oW9XG5fcZRKxE1aU",
+    "VrZZ92WCGtbJGbiO",
+    "VhKDooaAO1UoJk2L",
+    "VHZqokYtRwU8qrgK",
+    "YAjlFJPcBuz4RF3s"
    ],
    "existing_skills": [
     "chizmadan-renderga",
     "sayt-dizayn-didi",
-    "scroll-tur-sayt"
+    "scroll-tur-sayt",
+    "archivision-studio",
+    "agent-ofis-n8n-boshqaruv",
+    "xlsx"
    ],
    "brand_tokens": []
   },

@@ -4,9 +4,13 @@ Faqat shu loyihaga tegishli, TEKSHIRILGAN faktlar. Har yozuv: sana + manba. Taxm
 Har topshiriq oxirida yangilanadi (xato → sabab → yangi qoida/test → saboq).
 
 ## Doimiy faktlar
-- Missiya: Toshkentdagi qurilish kompaniyasi (xususiy uylar) uchun vizualizatsiya, sayt, marketing materiallari va smeta.
+- Missiya (2026-12-15, egasi brifi): qurilish biznesini boshqarish (obyekt, kvartira, CRM, to'lov, qarz, smeta, ombor, moliya, marketing) + Archivision arxitektura studiyasi.
+- Ziddiyat (ochiq): brend kartasi "xususiy uylar", brif "kvartiralar" — egadan aniqlanadi.
 - Kanallar: —
-- n8n workflow/jadval: YAjlFJPcBuz4RF3s, U2fMnJzQ7QddpCRX, 6rOuPDDXDemChAxA
+- n8n workflow/jadval: to'liq ro'yxat `PROJECT.md` va `AGENTS.md` da.
+- Marshrut Claude Project → holding_topshiriqlar → mac_navbat → Mac ishlaydi (2026-12-15, #143, 24 s).
+- Mac'da yo'q: Twinmotion, SketchUp, Adobe Illustrator (2026-12-15 probe). Bor: Blender, FreeCAD, Shapr3D, DaVinci Resolve, Epic Games Launcher.
+- SXF Instagram/Telegram/Meta credentiallari n8n'da yo'q (2026-12-15).
 - Loyiha skill'i: `sxf-house-studio`; mavjud skill'lar: chizmadan-renderga, sayt-dizayn-didi, scroll-tur-sayt
 
 ## Qarorlar
