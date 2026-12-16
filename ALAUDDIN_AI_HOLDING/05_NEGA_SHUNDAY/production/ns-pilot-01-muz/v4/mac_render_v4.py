@@ -1,19 +1,22 @@
 # Mac navbati (python): v4 kadrlarini Blender Cycles (Metal GPU) bilan 1080x1920 render qiladi.
-# Ishga tushirish (navbat skripti): git fetch + `git show origin/<branch>:<path>` bilan shu faylni o'qib exec qiladi.
+# Ishga tushirish (navbat skripti): git fetch + `git show FETCH_HEAD:<path>` bilan shu faylni o'qib exec qiladi.
 # Ish papkasi ~/AgentOfis/nega/ns01v4 (holding klonining ishchi daraxtiga tegmaydi). Fayl o'chirmaydi.
 # env: NS_SHOTS="S1,S3" (bo'sh = hammasi), NS_TEST=1 (faqat sinov kadrlari), NS_SAMPLES (standart 32).
 import subprocess, os, json, time, shutil
 H = os.path.expanduser('~'); D = H + '/AgentOfis/holding'; W = H + '/AgentOfis/nega/ns01v4'
-BR = 'origin/claude/project-thread-dam6du'; P = 'ALAUDDIN_AI_HOLDING/05_NEGA_SHUNDAY/production/ns-pilot-01-muz/v4/'
+BR = 'FETCH_HEAD';  # Mac klonida origin/<branch> kuzatuvchi ref yo'q
+P = 'ALAUDDIN_AI_HOLDING/05_NEGA_SHUNDAY/production/ns-pilot-01-muz/v4/'
 B = '/Applications/Blender.app/Contents/MacOS/Blender'
 OUT = os.environ.get('AGENT_OUT', W + '/out'); os.makedirs(W + '/renders', exist_ok=True); os.makedirs(OUT, exist_ok=True)
 subprocess.run(['git', '-C', D, 'fetch', 'origin', 'claude/project-thread-dam6du'], check=True)
 for f in ('ns04.py', 'shots_v4.json', 'build_ae4.py', 'overlay_v4.json'):
     r = subprocess.run(['git', '-C', D, 'show', BR + ':' + P + f], capture_output=True)
-    if r.returncode == 0: open(W + '/' + f, 'wb').write(r.stdout)
+    assert r.returncode == 0, 'git show xato: ' + f + ' ' + r.stderr.decode()[:200]
+    open(W + '/' + f, 'wb').write(r.stdout)
 for f in ('mix_v4.flac',):
     r = subprocess.run(['git', '-C', D, 'show', BR + ':' + P + 'assets/' + f], capture_output=True)
-    if r.returncode == 0: os.makedirs(W + '/assets', exist_ok=True); open(W + '/assets/' + f, 'wb').write(r.stdout)
+    assert r.returncode == 0, 'git show xato: ' + f
+    os.makedirs(W + '/assets', exist_ok=True); open(W + '/assets/' + f, 'wb').write(r.stdout)
 SH = json.load(open(W + '/shots_v4.json'))['shots']
 want = [s for s in os.environ.get('NS_SHOTS', '').split(',') if s]
 env = dict(os.environ, NS_HERE=W, NS_CYCLES='1', NS_GPU='1', NS_SAMPLES=os.environ.get('NS_SAMPLES', '32'))
