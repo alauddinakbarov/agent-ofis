@@ -16,7 +16,7 @@ import random
 
 import bpy
 import numpy as np
-from mathutils import Vector, Matrix
+from mathutils import Quaternion, Vector, Matrix
 
 MODE = os.environ.get("MODE", "hero")
 RES = os.environ.get("RES", "preview")
@@ -674,7 +674,7 @@ def build_cpu(parent):
     box("ihs_body", (0.034, 0.029, 0.0028), (0, 0, 0.0012 + 0.0014), M["nickel"], 0.0011, parent=e)
     box("ihs_ear_a", (0.04, 0.012, 0.0009), (0, 0.0, 0.0012 + 0.00045), M["nickel"], 0.0003, parent=e)
     text("VELTRON", (0, 0.0045, 0.0041), 0.0042, M["steel_dark"], extrude=0.000005, parent=e)
-    text("CORE  V9  285K", (0, -0.0005, 0.0041), 0.0022, M["steel_dark"], extrude=0.000005, parent=e, font=FONT_MED)
+    text("VX-9  PRO", (0, -0.0005, 0.0041), 0.0022, M["steel_dark"], extrude=0.000005, parent=e, font=FONT_MED)
     text("X4M21  2026", (0, -0.0045, 0.0041), 0.0016, M["steel_dark"], extrude=0.000005, parent=e, font=FONT_MED)
     # thermal paste (pea) — shown from the cooler shot on
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0036, location=(0, -0.001, 0.0041), segments=48, ring_count=24)
@@ -1486,25 +1486,106 @@ cs = wb(SOCK[0], SOCK[1], 0.004)
 CEN = L2W((0.0, 0.0, 0.11))
 HC = L2W((MB_U + 0.02, MB_V - 0.02, 0.11))
 cam_hero = camera("CAM_HERO", HC + Vector((-0.52, 0.86, 0.1)), HC + Vector((0.0, 0.03, 0.02)), lens=36, fstop=7.1, focus=HC + Vector((0.0, 0.06, 0.0)))
-cam0 = camera("CAM_0", (0, 0, 0), (0, 0, 0), lens=40, fstop=8.0)
-orbit_keys(cam0, 1, F["A0"] - 1, HC, 1.0, 0.1, 121, 113, look_off=(0, 0.03, 0.02), focus=HC + Vector((0.0, 0.06, 0.0)))
-cam0.data.lens = 36
-camA = camera("CAM_A", (0, 0, 0), (0, 0, 0), lens=85, fstop=4.0)
-orbit_keys(camA, F["A0"], F["A1"], cs, 0.19, 0.07, 58, 70, look_off=(0, 0.0, 0.004), focus=cs)
-cr = wb(DIMM_U, -0.045, 0.02)
-camB = camera("CAM_B", (0, 0, 0), (0, 0, 0), lens=60, fstop=4.0)
-orbit_keys(camB, F["B0"], F["B1"], cr, 0.34, 0.13, 116, 126, look_off=(0, 0.0, 0), focus=cr)
-camB.data.lens = 50
-camB.data.dof.aperture_fstop = 6.3
-cm = wb(M2[0], M2[1] - 0.04, 0.003)
-camC = camera("CAM_C", (0, 0, 0), (0, 0, 0), lens=70, fstop=5.6)
-orbit_keys(camC, F["C0"], F["C1"], cm, 0.26, 0.11, 108, 116, focus=cm)
-camC.data.lens = 60
-cc = wb(SOCK[0], SOCK[1], 0.08)
-camD = camera("CAM_D", (0, 0, 0), (0, 0, 0), lens=50, fstop=5.6)
-orbit_keys(camD, F["D0"], F["D1"], cc, 0.3, 0.2, 146, 136, look_off=(0, 0.0, 0.0), focus=cc)
-camE = camera("CAM_E", (0, 0, 0), (0, 0, 0), lens=40, fstop=8.0)
-orbit_keys(camE, F["E0"], F["E1"], HC + Vector((0, 0, -0.05)), 0.85, 0.22, 126, 110, look_off=(0, 0, 0.03), focus=HC + Vector((0.0, 0.05, -0.04)))
+def _cr(p0, p1, p2, p3, t):
+    """Catmull-Rom point."""
+    t2, t3 = t * t, t * t * t
+    return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3)
+
+
+def _spline(pts, t):
+    pts = [Vector(p) for p in pts]
+    if len(pts) == 1:
+        return pts[0]
+    n = len(pts) - 1
+    x = min(max(t, 0.0), 1.0) * n
+    i = min(int(x), n - 1)
+    lt = x - i
+    p0 = pts[max(i - 1, 0)]
+    p3 = pts[min(i + 2, n)]
+    return _cr(p0, pts[i], pts[i + 1], p3, lt)
+
+
+def ease(t, k=0.5):
+    """blend of linear and smoothstep: k=0 linear, k=1 full ease-in-out"""
+    sm = t * t * (3 - 2 * t)
+    return (1 - k) * t + k * sm
+
+
+def path_keys(cam, f0, f1, pos, look, focus=None, roll=(0.0, 0.0), k=0.5, lens=None, fstops=None):
+    """Spline camera move through waypoint lists (pos/look/focus), eased time, optional roll (deg) and lens/fstop ramps."""
+    for f in range(f0, f1 + 1):
+        t = ease((f - f0) / max(1, f1 - f0), k)
+        p = _spline(pos, t)
+        L = _spline(look, t)
+        q = (L - p).to_track_quat("-Z", "Y")
+        r = math.radians(roll[0] + (roll[1] - roll[0]) * t)
+        q = q @ Quaternion((0, 0, 1), r)
+        cam.rotation_mode = "QUATERNION"
+        if f > f0 and cam.rotation_quaternion.dot(q) < 0:
+            q.negate()          # keep hemisphere continuity for motion-blur sub-frames
+        cam.location = p
+        cam.rotation_quaternion = q
+        cam.keyframe_insert("location", frame=f)
+        cam.keyframe_insert("rotation_quaternion", frame=f)
+        fp = _spline(focus, t) if focus else L
+        cam.data.dof.focus_distance = (fp - p).length
+        cam.data.dof.keyframe_insert("focus_distance", frame=f)
+        if lens:
+            cam.data.lens = lens[0] + (lens[1] - lens[0]) * t
+            cam.data.keyframe_insert("lens", frame=f)
+        if fstops:
+            cam.data.dof.aperture_fstop = fstops[0] + (fstops[1] - fstops[0]) * t
+            cam.data.dof.keyframe_insert("aperture_fstop", frame=f)
+
+
+SU, SV = SOCK
+# --- 0: hero reveal: crane up from below the GPU + arc, rack focus GPU -> cooler
+cam0 = camera("CAM_0", (0, 0, 0), (0, 0, 0), lens=35, fstop=5.6)
+def orb(a, r, h, c=HC):
+    a = math.radians(a)
+    return Vector(c) + Vector((r * math.cos(a), r * math.sin(a), h))
+path_keys(cam0, 1, F["A0"] - 1,
+          pos=[orb(100, 0.95, -0.22), orb(110, 0.9, -0.02), orb(118, 0.88, 0.12)],
+          look=[HC + Vector((0, 0.03, -0.08)), HC + Vector((0, 0.03, 0.02))],
+          focus=[wb(PCIE_U, 0.07, 0.2), HC + Vector((0.0, 0.06, 0.0)), HC + Vector((0.0, 0.06, 0.04))],
+          k=0.7, fstops=(4.0, 6.3))
+# --- A: CPU, grazing slider across the socket at board level, rack focus pins -> IHS, ends pushing in
+camA = camera("CAM_A", (0, 0, 0), (0, 0, 0), lens=70, fstop=5.6)
+_cA = wb(SU, SV, 0.006)
+path_keys(camA, F["A0"], F["A1"],
+          pos=[orb(38, 0.25, 0.12, _cA), orb(55, 0.21, 0.09, _cA), orb(72, 0.17, 0.06, _cA)],
+          look=[_cA + Vector((0, 0, 0.012)), _cA, _cA],
+          focus=[wb(SU, SV, 0.03), wb(SU, SV, 0.008), wb(SU, SV, 0.0075)],
+          k=0.5, fstops=(4.5, 6.3))
+# --- B: RAM, tracking dolly along the DIMM bank (length runs along u), low side angle
+DV = sum(DIMM_V) / len(DIMM_V)
+camB = camera("CAM_B", (0, 0, 0), (0, 0, 0), lens=55, fstop=4.0)
+path_keys(camB, F["B0"], F["B1"],
+          pos=[wb(DIMM_U - 0.17, DV - 0.16, 0.10), wb(DIMM_U - 0.05, DV - 0.17, 0.11), wb(DIMM_U + 0.07, DV - 0.15, 0.12)],
+          look=[wb(DIMM_U - 0.03, DV, 0.02), wb(DIMM_U + 0.02, DV, 0.02), wb(DIMM_U + 0.05, DV, 0.02)],
+          focus=[wb(DIMM_U, DIMM_V[1], 0.03), wb(DIMM_U, DIMM_V[2], 0.03)],
+          k=0.2, fstops=(4.0, 5.6))
+# --- C: SSD, straight-down (board-normal) view, rolling 28 deg -> 0 while easing in
+camC = camera("CAM_C", (0, 0, 0), (0, 0, 0), lens=50, fstop=5.6)
+path_keys(camC, F["C0"], F["C1"],
+          pos=[wb(M2[0] + 0.005, M2[1] - 0.04, 0.24), wb(M2[0] + 0.002, M2[1] - 0.04, 0.17)],
+          look=[wb(M2[0], M2[1] - 0.04, 0.0)],
+          focus=[wb(M2[0], M2[1] - 0.04, 0.004)],
+          roll=(25.0, 0.0), k=0.6)
+# --- D: cooler, worm's-eye low angle from below the socket, slow push + arc
+camD = camera("CAM_D", (0, 0, 0), (0, 0, 0), lens=32, fstop=5.6)
+path_keys(camD, F["D0"], F["D1"],
+          pos=[wb(SU - 0.25, SV - 0.12, 0.04), wb(SU - 0.21, SV - 0.06, 0.035)],
+          look=[wb(SU, SV, 0.085), wb(SU, SV + 0.01, 0.075)],
+          focus=[wb(SU, SV, 0.12), wb(SU, SV, 0.09)],
+          k=0.5, fstops=(5.6, 7.1))
+# --- E: GPU lands close-up at the slot, then the camera pulls out and arcs to the final hero wide
+camE = camera("CAM_E", (0, 0, 0), (0, 0, 0), lens=40, fstop=5.6)
+path_keys(camE, F["E0"], F["E1"],
+          pos=[wb(PCIE_U - 0.11, 0.05, 0.36), wb(PCIE_U - 0.09, 0.0, 0.42), orb(118, 0.78, 0.0), orb(110, 0.86, 0.14)],
+          look=[wb(PCIE_U, 0.06, 0.02), wb(PCIE_U + 0.02, 0.03, 0.03), HC + Vector((0, 0.03, 0.0)), HC + Vector((0, 0.03, 0.02))],
+          focus=[wb(PCIE_U, 0.06, 0.04), wb(PCIE_U, 0.05, 0.05), HC + Vector((0.0, 0.05, -0.02)), HC + Vector((0.0, 0.06, 0.0))],
+          k=0.8, lens=(65.0, 40.0), fstops=(4.5, 8.0))
 
 for nm, f0 in (("CAM_0", 1), ("CAM_A", F["A0"]), ("CAM_B", F["B0"]), ("CAM_C", F["C0"]), ("CAM_D", F["D0"]), ("CAM_E", F["E0"])):
     mk = sc.timeline_markers.new(nm, frame=f0)
@@ -1523,11 +1604,15 @@ cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 3.0
 cy.blur_glossy = 0.6
 pr = bpy.context.preferences.addons["cycles"].preferences
-pr.compute_device_type = "METAL"
-pr.get_devices()
-for d in pr.devices:
-    d.use = d.type == "METAL"
-cy.device = "GPU"
+import sys
+if sys.platform == "darwin":
+    pr.compute_device_type = "METAL"
+    pr.get_devices()
+    for d in pr.devices:
+        d.use = d.type == "METAL"
+    cy.device = "GPU"
+else:
+    cy.device = "CPU"   # cloud preview renders
 W_, H_ = {"tiny": (640, 360), "preview": (960, 540), "half": (1920, 1080), "4k": (3840, 2160)}[RES]
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W_, H_, 100
 sc.view_settings.view_transform = "AgX"
