@@ -1,8 +1,8 @@
 // BNY PC yig'ilishi: rough cut v1 (diktor bilan). After Effects 2027.
 (function () {
   var D = "/Users/alauddin/AgentOfis/bny_pilot002/";
-  var log = new File(D + "ae/build_log.txt"); log.open("w");
-  function L(s) { log.writeln(s); }
+  var LOG = [];
+  function L(s) { LOG.push(s); }
   try {
     app.beginSuppressDialogs();
     app.newProject();
@@ -97,9 +97,11 @@
     if (pick) om.applyTemplate(pick);
     L("picked: " + pick);
     om.file = new File(D + "master/bny_pc_roughcut_v1" + (pick ? ".mp4" : ".mov"));
-    P.save(new File(D + "ae/bny_pc_roughcut_v1.aep"));
     L("OK layers " + comp.numLayers);
-  } catch (e) { L("ERROR " + e.toString() + " line " + e.line); }
+    comp.comment = "BNYLOG[" + LOG.join(" ## ") + "]BNYEND";
+    P.save(new File(D + "ae/bny_pc_roughcut_v1.aep"));
+  } catch (e) {
+    try { var ec = app.project.items.addComp("BNYERR", 16, 16, 1, 1, 30); ec.comment = "BNYLOG[ERROR " + e.toString() + " line " + e.line + " ## " + LOG.join(" ## ") + "]BNYEND"; app.project.save(new File(D + "ae/bny_pc_error.aep")); } catch (e2) {}
+  }
   app.endSuppressDialogs(false);
-  log.close();
 })();
