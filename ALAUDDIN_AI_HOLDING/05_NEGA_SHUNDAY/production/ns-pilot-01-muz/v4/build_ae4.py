@@ -1,5 +1,5 @@
 """NS v4 — After Effects loyiha generatori (.jsx), yakuniy montaj.
-Kirish: overlay_v4.json (spec_v4.py), Blender PNG ketma-ketliklari BASE/renders/<SHOT>/f_####.png, BASE/assets/mix_v4.flac.
+Kirish: overlay_v4.json (spec_v4.py), Blender PNG ketma-ketliklari BASE/renders/<SHOT>/f_####.png, BASE/assets/mix_v4.wav (Mac skripti FLAC dan yasaydi; AE FLAC o'qimaydi).
 Qatlamlar: kadr (Blender beauty: real muz/suv qog'oz fonda) -> masshtab sakrashlarida qisqa dissolve -> subtitr (so'zma-so'z),
 yorliq (3D nuqtaga ulangan Null + leader), hisoblagich, formula (yozilib chiqadi), manba izohi, logo + CTA. Render: AE ichki H.264.
 python3 build_ae4.py OVERLAY_JSON OUT_JSX [BASE]
@@ -44,7 +44,7 @@ var FN={B:(fontsOK["BarlowCondensed-Bold"]>0)?"BarlowCondensed-Bold":"Arial-Bold
         M:(fontsOK["JetBrainsMono-Bold"]>0)?"JetBrainsMono-Bold":"Menlo-Bold", I:(fontsOK["Inter-Medium"]>0)?"Inter-Medium":"Helvetica"};
 var JU={C:ParagraphJustification.CENTER_JUSTIFY, L:ParagraphJustification.LEFT_JUSTIFY, R:ParagraphJustification.RIGHT_JUSTIFY};
 var comp=app.project.items.addComp("NS01_v4",1080,1920,1,%f,FPS); comp.bgColor=C("%s");
-comp.layers.add(importOne(BASE+"/assets/mix_v4.flac")).name="diktor+musiqa+sfx";
+comp.layers.add(importOne(BASE+"/assets/mix_v4.wav")).name="diktor+musiqa+sfx";
 """ % (BASE, S["TOTAL"] / FPS, CL["PAPER"])]
 
 for sh in S["shots"]:

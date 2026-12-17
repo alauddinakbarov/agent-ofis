@@ -7,6 +7,8 @@ H = os.path.expanduser('~'); D = H + '/AgentOfis/holding'; W = H + '/AgentOfis/n
 BR = 'FETCH_HEAD';  # Mac klonida origin/<branch> kuzatuvchi ref yo'q
 P = 'ALAUDDIN_AI_HOLDING/05_NEGA_SHUNDAY/production/ns-pilot-01-muz/v4/'
 B = '/Applications/Blender.app/Contents/MacOS/Blender'
+FF = next((x for x in (shutil.which('ffmpeg'), H + '/homebrew/bin/ffmpeg', '/opt/homebrew/bin/ffmpeg', '/usr/local/bin/ffmpeg') if x and os.path.exists(x)), 'ffmpeg')
+FP = FF[:-6] + 'ffprobe' if FF.endswith('ffmpeg') else 'ffprobe'
 OUT = os.environ.get('AGENT_OUT', W + '/out'); os.makedirs(W + '/renders', exist_ok=True); os.makedirs(OUT, exist_ok=True)
 subprocess.run(['git', '-C', D, 'fetch', 'origin', 'claude/project-thread-dam6du'], check=True)
 for f in ('ns04.py', 'shots_v4.json', 'build_ae4.py', 'overlay_v4.json'):
@@ -61,14 +63,20 @@ if os.environ.get('NS_AE'):
     else:
         os.makedirs(W + '/ae', exist_ok=True); os.makedirs(W + '/out', exist_ok=True)
         jsx = W + '/ae/NS01_v4.jsx'
+        subprocess.run([FF, '-y', '-v', 'error', '-i', W + '/assets/mix_v4.flac', '-c:a', 'pcm_s16le', '-ar', '48000', W + '/assets/mix_v4.wav'], check=True)
         subprocess.run(['python3', W + '/build_ae4.py', W + '/overlay_v4.json', jsx, W], check=True)
-        apps = sorted(glob.glob('/Applications/Adobe After Effects */Adobe After Effects *.app'))
-        app = os.path.basename(apps[-1])[:-4] if apps else 'Adobe After Effects 2027'
+        app = 'Adobe After Effects 2027'  # "Render Engine" ilovasida DoScript yo'q
+        try: os.remove(W + '/ae/build_log.txt')
+        except Exception: pass
         t0 = time.time()
-        r = subprocess.run(['osascript', '-e', 'with timeout of 7200 seconds\ntell application "%s" to DoScript "$.evalFile(\\"%s\\")"\nend timeout' % (app, jsx)], capture_output=True, text=True)
+        osa = 'with timeout of 7200 seconds\ntell application "%s" to DoScript "$.evalFile(' % app + "'" + jsx + "'" + ')"\nend timeout'
+        r = subprocess.run(['osascript', '-e', osa], capture_output=True, text=True, timeout=7300)
         bl = open(W + '/ae/build_log.txt').read() if os.path.exists(W + '/ae/build_log.txt') else ''
         msg = 'AE %s rc=%d %.0fs %s | %s' % (app, r.returncode, time.time() - t0, r.stderr[-300:], bl[-600:])
         print(msg); log.write(msg + '\n'); log.flush()
         mp4 = W + '/out/NS01_v4.mp4'
         if os.path.exists(mp4):
             shutil.copy(mp4, OUT + '/NS01_v4_AE.mp4')
+            subprocess.run([FF, '-y', '-v', 'error', '-i', mp4, '-vf', 'select=not(mod(n\\,60)),scale=216:-1,tile=7x4', '-frames:v', '1', OUT + '/NS01_v4_AE_kadrlar.jpg'])
+            pr = subprocess.run([FP, '-v', 'error', '-show_entries', 'stream=codec_name,width,height,r_frame_rate:format=duration', '-of', 'compact', mp4], capture_output=True, text=True).stdout
+            print(pr); log.write(pr + '\n')
