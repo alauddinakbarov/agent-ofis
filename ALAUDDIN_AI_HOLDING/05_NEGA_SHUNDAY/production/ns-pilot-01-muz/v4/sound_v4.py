@@ -35,7 +35,11 @@ def ff(args):
 
 inputs = ["-i", os.path.join(A, "diktor_v4.mp3"), "-i", os.path.join(A, MUSIC)]
 for f, *_ in CUES: inputs += ["-i", os.path.join(A, f + ".mp3")]
-fc = ["[0:a]aresample=48000,loudnorm=I=-16:TP=-2:LRA=7,asplit=2[vo][sc]",
+# diktor: dinamik loudnorm oxirini (~2,7 s) kesib yuborardi -> o'lchab, chiziqli kuchaytirish + apad
+_vs = ff(["-i", os.path.join(A, "diktor_v4.mp3"), "-af", "loudnorm=I=-16:TP=-2:LRA=7:print_format=json", "-f", "null", "-"])
+_vj = json.loads(_vs[_vs.rindex("{"):_vs.rindex("}") + 1])
+VO_GAIN = -16.0 - float(_vj["input_i"])
+fc = ["[0:a]aresample=48000,volume=%.2fdB,alimiter=limit=0.79,apad=whole_dur=%.2f,asplit=2[vo][sc]" % (VO_GAIN, DUR),
       "[1:a]aresample=48000,volume=-9dB,afade=t=in:d=0.6,afade=t=out:st=%.2f:d=2.0,atrim=0:%.2f[mu0]" % (DUR - 2.0, DUR),
       "[mu0][sc]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=450:makeup=1[mu]"]
 lab = []
