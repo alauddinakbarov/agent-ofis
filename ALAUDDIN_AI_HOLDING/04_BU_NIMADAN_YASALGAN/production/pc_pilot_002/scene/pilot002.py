@@ -510,7 +510,7 @@ def build_motherboard(parent):
     hole = (np.abs(xx - n / 2) < n * 0.17) & (np.abs(yy - n / 2) < n * 0.2)
     dots[hole] = 0
     pm = masked_material("socket_pins", dots, (0.02, 0.019, 0.018), (1.0, 0.8, 0.45), 0.5, 0.2, 0.0, 1.0, bump=0.5)
-    textured_plane("socket_pins", (0.044, 0.0375), (su, sv, TOP + 0.0029), pm, rot=(0, 0, math.pi / 2), parent=mb)
+    textured_plane("socket_pins", (0.040, 0.040), (su, sv, TOP + 0.0029), pm, rot=(0, 0, math.pi / 2), parent=mb)
     # ILM stiffener frame (steel), with 4 screws
     frame_box("ilm_frame", (0.068, 0.076), (0.052, 0.060), 0.0012, (su, sv, TOP + 0.0006), M["steel"], parent=mb)
     for dx in (-0.03, 0.03):
@@ -518,7 +518,7 @@ def build_motherboard(parent):
             cyl("ilm_screw", 0.0022, 0.0016, (su + dx, sv + dy, TOP + 0.0016), M["steel_dark"], verts=24, parent=mb)
     # load plate: hinge at u = su - 0.026 ; plate extends +u
     hinge = empty("loadplate_hinge", (su - 0.026, sv, TOP + 0.0035), mb)
-    lp = frame_box("loadplate", (0.052, 0.050), (0.036, 0.040), 0.0008, (0.026, 0, 0), M["steel"], parent=hinge)
+    lp = frame_box("loadplate", (0.052, 0.052), (0.0385, 0.0385), 0.0008, (0.026, 0, 0), M["steel"], parent=hinge)
     box("loadplate_tongue", (0.008, 0.012, 0.0008), (0.054, 0, 0.0), M["steel"], 0.0003, parent=hinge)
     # lever: rod along v at u = su + 0.033, rotates around its own axis (v)
     lever = empty("lever_pivot", (su + 0.033, sv - 0.03, TOP + 0.0025), mb)
@@ -645,18 +645,18 @@ def build_motherboard(parent):
     return {"latches": latches, "pcie_latch": pl, **sock_parts}
 
 
-# ============================================================== CPU (LGA1851: 45 x 37.5 mm)
+# ============================================================== CPU (AM5 / LGA1718 package: 40 x 40 mm)
 def build_cpu(parent):
     e = parent
     # substrate (green-black FR4) + land grid underside texture
-    box("cpu_sub", (0.045, 0.0375, 0.0012), (0, 0, 0.0006), M["pcb_dark"], 0.0002, parent=e)
+    box("cpu_sub", (0.040, 0.040, 0.0012), (0, 0, 0.0006), M["pcb_dark"], 0.0002, parent=e)
     n = 1024
     yy, xx = np.mgrid[0:n, 0:n]
     p = 18
     pads = ((np.abs((xx % p) - p / 2) < p * 0.3) & (np.abs((yy % p) - p / 2) < p * 0.3)).astype(np.float32)
     pads[(np.abs(xx - n / 2) < n * 0.16) & (np.abs(yy - n / 2) < n * 0.18)] = 0
     pm = masked_material("cpu_lands", pads, (0.02, 0.05, 0.035), (1.0, 0.8, 0.42), 0.45, 0.18, 0.0, 1.0, bump=0.3)
-    textured_plane("cpu_lands", (0.0445, 0.037), (0, 0, -0.00002), pm, rot=(math.pi, 0, 0), parent=e)
+    textured_plane("cpu_lands", (0.0395, 0.0395), (0, 0, -0.00002), pm, rot=(math.pi, 0, 0), parent=e)
     # underside capacitors in the centre
     caps = []
     for i in range(8):
@@ -664,15 +664,24 @@ def build_cpu(parent):
             caps.append((-0.006 + i * 0.0017, -0.005 + j * 0.002, -0.0003, 0.001, 0.0005, 0.0005))
     merged_boxes("cpu_caps", caps, M["smd_dark"], e)
     # top-side SMD caps along edges
-    tcaps = [(-0.0205 + k * 0.0016, 0.016, 0.0014, 0.0008, 0.0005, 0.0004) for k in range(26)]
+    tcaps = []
+    for sx, sy in ((1, 0), (-1, 0), (0, 1), (0, -1)):      # caps sit in the IHS cut-outs (two per side)
+        for off in (-0.0085, 0.0085):
+            for k in range(4):
+                d = off - 0.0024 + k * 0.0016
+                tcaps.append((sx * 0.0172 + sy * d, sy * 0.0172 + sx * d, 0.0014, 0.0008, 0.0005, 0.0004))
     merged_boxes("cpu_topcaps", tcaps, M["smd_tan"], e)
     # gold triangle (pin-1 marker)
     tri = bpy.data.meshes.new("pin1")
-    tri.from_pydata([(-0.0215, -0.0175, 0), (-0.0185, -0.0175, 0), (-0.0215, -0.0145, 0)], [], [(0, 1, 2)])
+    tri.from_pydata([(-0.0195, -0.0195, 0), (-0.0165, -0.0195, 0), (-0.0195, -0.0165, 0)], [], [(0, 1, 2)])
     o = link(bpy.data.objects.new("pin1", tri), e); o.location.z = 0.00122; o.data.materials.append(M["gold"])
     # IHS with ears (nickel)
-    box("ihs_body", (0.034, 0.029, 0.0028), (0, 0, 0.0012 + 0.0014), M["nickel"], 0.0011, parent=e)
-    box("ihs_ear_a", (0.04, 0.012, 0.0009), (0, 0.0, 0.0012 + 0.00045), M["nickel"], 0.0003, parent=e)
+    # AM5 heat spreader: square body with eight legs (corners + side centres), cut-outs between them
+    box("ihs_body", (0.030, 0.030, 0.0028), (0, 0, 0.0012 + 0.0014), M["nickel"], 0.0011, parent=e)
+    for lx, ly in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+        box("ihs_leg_c", (0.0065, 0.0065, 0.0022), (lx * 0.0157, ly * 0.0157, 0.0012 + 0.0011), M["nickel"], 0.0008, parent=e)
+    for lx, ly in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        box("ihs_leg_m", (0.0065 if lx else 0.0075, 0.0075 if lx else 0.0065, 0.0022), (lx * 0.0157, ly * 0.0157, 0.0012 + 0.0011), M["nickel"], 0.0008, parent=e)
     text("VELTRON", (0, 0.0045, 0.0041), 0.0042, M["steel_dark"], extrude=0.000005, parent=e)
     text("VX-9  PRO", (0, -0.0005, 0.0041), 0.0022, M["steel_dark"], extrude=0.000005, parent=e, font=FONT_MED)
     text("X4M21  2026", (0, -0.0045, 0.0041), 0.0016, M["steel_dark"], extrude=0.000005, parent=e, font=FONT_MED)
