@@ -19,6 +19,35 @@ exec(compile(SRC[iS:iC], "pilot002_look", "exec"), g)          # upright, world,
 
 from bpy_extras import anim_utils
 
+
+def recolor(roots, src, base, rough=None, metal=None):
+    """Per-part accent colour: copy material `src` on everything under `roots` and tint the copy."""
+    new = None
+    for r in roots:
+        for o in [r] + list(r.children_recursive):
+            if o.type in ("MESH", "CURVE", "FONT") and o.data.materials and o.data.materials[0].name == src:
+                if new is None:
+                    new = o.data.materials[0].copy(); new.name = src + "_" + roots[0].name
+                    b = new.node_tree.nodes.get("Principled BSDF")
+                    for l in list(b.inputs["Base Color"].links):
+                        new.node_tree.links.remove(l)
+                    b.inputs["Base Color"].default_value = (*base, 1)
+                    if rough is not None and not b.inputs["Roughness"].links:
+                        b.inputs["Roughness"].default_value = rough
+                    if metal is not None:
+                        b.inputs["Metallic"].default_value = metal
+                o.data.materials[0] = new
+    return new
+
+
+_O = bpy.data.objects
+recolor([o for o in _O if o.name.startswith("ram") and o.parent and o.parent.name in ("root", "mb")], "ram_heat", (0.010, 0.150, 0.165))
+recolor([_O["cooler"]], "fan_blade", (0.78, 0.20, 0.025), 0.32)
+recolor([_O["gpu"]], "gunmetal", (0.015, 0.21, 0.09))
+recolor([_O["psu"]], "label", (0.80, 0.50, 0.06), 0.4, 0.0)
+recolor([_O["ssd"]], "steel_dark", (0.17, 0.045, 0.30))
+recolor([_O["ssd"]], "pcb_ssd", (0.004, 0.018, 0.09))
+
 END = 4290
 bpy.context.preferences.edit.keyframe_new_interpolation_type = "BEZIER"
 
