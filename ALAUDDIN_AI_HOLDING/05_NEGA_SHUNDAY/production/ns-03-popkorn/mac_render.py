@@ -1,7 +1,7 @@
 # Mac navbati (python): NS03 popkorn kadrlarini Blender Cycles (Metal GPU) bilan 1080x1920 render qiladi.
 # Ishga tushirish (navbat skripti): git fetch + `git show FETCH_HEAD:<path>` bilan shu faylni o'qib exec qiladi.
 # Ish papkasi ~/AgentOfis/nega/ns03 (holding klonining ishchi daraxtiga tegmaydi). Fayl o'chirmaydi.
-# env: NS_SHOTS="S1,S3" (bo'sh = hammasi), NS_TEST=1 (faqat sinov kadrlari), NS_SAMPLES (standart 24).
+# env: NS_SHOTS="S1,S3" (bo'sh = hammasi), NS_TEST=1 (faqat sinov kadrlari), NS_SAMPLES (standart 16 (OIDN denoise)).
 import subprocess, os, json, time, shutil
 try: subprocess.Popen(['caffeinate', '-ims', '-w', str(os.getpid())])  # uzun render paytida Mac uxlamasin
 except Exception as ex: print('caffeinate', ex)
@@ -23,7 +23,7 @@ for f in ('mix_03.flac',):
     os.makedirs(W + '/assets', exist_ok=True); open(W + '/assets/' + f, 'wb').write(r.stdout)
 SH = json.load(open(W + '/shots.json'))['shots']
 want = [s for s in os.environ.get('NS_SHOTS', '').split(',') if s]
-env = dict(os.environ, NS_HERE=W, NS_CYCLES='1', NS_GPU='1', NS_SAMPLES=os.environ.get('NS_SAMPLES', '24'))
+env = dict(os.environ, NS_HERE=W, NS_CYCLES='1', NS_GPU='1', NS_SAMPLES=os.environ.get('NS_SAMPLES', '16'))
 log = open(OUT + '/ns03_render_log.txt', 'a')
 def run(args):
     t0 = time.time()
