@@ -18,7 +18,7 @@ def cap(n,name,fact,fn):
             d.text((xx,y+150),txt,font=Bd(64),fill=col); xx+=d.textlength(txt,font=Bd(64))
     shadow(im).save(fn)
 G=(215,220,228,255)
-caps=[(1,"ONA PLATA",[("ATX · ",G),("30,5 × 24,4 sm",Y)]),(2,"PROTSESSOR",[("soketda ",G),("1851 ta kontakt",Y)]),(3,"OPERATIV XOTIRA",[("DDR5",Y),(" modul",G)]),(4,"M.2 SSD",[("22 × 80 mm",Y)]),(5,"SOVUTGICH",[("mis quvurlar",Y),(" + alyuminiy plastinalar",G)]),(6,"PLATA KORPUSGA",[("vintlar bilan mahkamlanadi",G)]),(7,"BLOK PITANIYA",[("ATX · ",G),("150 × 86 × 140 mm",Y)]),(8,"VIDEOKARTA",[("PCIe",Y),(" slot",G)]),(9,"KABELLAR",[("24-pin",Y),(" · ATX 3.1 · ",G),("12V-2x6",Y)])]
+caps=[(1,"ASOSIY TAXTA",[("hamma qism ",G),("shunga ulanadi",Y)]),(2,"PROTSESSOR",[("kompyuterning ",G),("miyasi",Y)]),(3,"TEZKOR XOTIRA",[("ochiq dasturlar",Y),(" shu yerda ishlaydi",G)]),(4,"XOTIRA DISKI",[("rasm, video, o'yinlar",Y),(" shu yerda saqlanadi",G)]),(5,"SOVUTGICH",[("issiqni",Y),(" olib ketadi",G)]),(6,"KORPUSGA JOYLASH",[("vintlar bilan mahkamlanadi",G)]),(7,"QUVVAT BLOKI",[("hamma qismga ",G),("tok beradi",Y)]),(8,"VIDEOKARTA",[("ekrandagi rasmni",Y),(" chizadi",G)]),(9,"SIMLAR",[("tokni",Y),(" har bir qismga olib boradi",G)])]
 for n,name,fact in caps: cap(n,name,fact,f"cap_{n:02d}.png")
 def center(lines,fn):
     im=base(); d=ImageDraw.Draw(im); tot=sum(s for _,s,_,_ in lines)+ (len(lines)-1)*40; y=(H-tot)//2
