@@ -129,6 +129,9 @@ for o in [mb, cpu, ssd, ssd_screw, cooler] + [r_[0] for r_ in ram]:
 for o in list(bpy.data.objects):
     if o.name.startswith("standoff"):
         o.parent = case
+STANDOFFS = [o for o in bpy.data.objects if o.name.startswith("standoff")]
+for o in STANDOFFS:
+    o.data.materials.clear(); o.data.materials.append(M["gold"])
 PSU0 = psu.location.copy()
 hinge, lever_arm = mbp["hinge"], bpy.data.objects["lever_arm"]
 latches, pcie_latch = mbp["latches"], mbp["pcie_latch"]
@@ -141,7 +144,7 @@ Hh = 0.122
 M["film"] = mat("film", (0.10, 0.42, 1.0), 0.12, 0.0, coat=1.0)
 M["pea"] = mat("pea", (0.22, 0.52, 0.10), 0.45)
 M["gum_foil"] = mat("gum_foil", (0.78, 0.80, 0.82), 0.28, 1.0)
-M["gum_wrap"] = mat("gum_wrap", (0.80, 0.86, 0.80), 0.6)
+M["gum_wrap"] = mat("gum_wrap", (0.10, 0.62, 0.36), 0.5)
 M["sleeve_pink"] = mat("sleeve_pink", (0.55, 0.06, 0.12), 0.55)
 M["sleeve_orange"] = mat("sleeve_orange", (0.75, 0.28, 0.03), 0.55)
 M["sleeve_green"] = mat("sleeve_green", (0.03, 0.42, 0.20), 0.55)
@@ -327,6 +330,12 @@ P(cooler, C["S24"] + 46, COOL_SEAT)
 c = C["S27"]
 P(case, c, Z0, cut=True)
 P(bgp, c, PARK, cut=True)
+for i_, o in enumerate(sorted(STANDOFFS, key=lambda o: (o.location.x, o.location.y))):   # S28: standoffs screw into the tray
+    b_ = o.location.copy()
+    P(o, 1, b_, (0, 0, 0)); P(o, c, b_ + Vector((0, 0, 0.045)), (0, 0, 0), cut=True)
+    P(o, C["S28"] + 4 + i_ * 5, b_ + Vector((0, 0, 0.045)), (0, 0, 0))
+    P(o, C["S28"] + 20 + i_ * 5, b_ + Vector((0, 0, 0.004)), (0, 0, rad(-360)))
+    P(o, C["S28"] + 28 + i_ * 5, b_, (0, 0, rad(-900)))
 P(bgp, C["S29"], Vector((0, 0, 0.26)), cut=True)
 P(bgp, C["S29"] + 12, Vector((0, 0, 0.26)))
 P(bgp, C["S29"] + 78, Vector((0, 0, 0.004)))
@@ -386,7 +395,7 @@ def grow(cab, f0, f1):
         cu.bevel_factor_end = 1.0; cu.keyframe_insert("bevel_factor_end", frame=f1)
 
 
-for cab, plug, sn, d in ((cab24, plug24, "S37", 96), (cabeps, plugeps, "S38", 46), (cab16, plug16, "S39", 78)):
+for cab, plug, sn, d in ((cab24, plug24, "S37", 70), (cabeps, plugeps, "S38", 46), (cab16, plug16, "S39", 78)):
     P(cab, C[sn], CABHOME[cab.name], cut=True)
     grow(cab, C[sn] + 4, C[sn] + d)
     P(plug, C[sn] + d - 6, CABHOME[plug.name], cut=True)
@@ -441,7 +450,7 @@ for f_, v in ((1, 0.0), (170, 0.0), (190, 6.0), (278, 6.0), (279, 0.0), (4050, 0
 # per-step colour of the background glow and the cool rim (base stays black/graphite)
 TINT = [(1, (0.70, 0.80, 1.00)), (C["S04"], (1.00, 0.90, 0.78)), (C["S07"], (0.25, 0.45, 1.00)), (C["S13"], (0.20, 0.90, 0.80)),
         (C["S17"], (0.60, 0.35, 1.00)), (C["S21"], (0.55, 0.85, 1.00)), (C["S27"], (0.80, 0.82, 0.88)), (C["S30"], (1.00, 0.62, 0.18)),
-        (C["S33"], (0.20, 0.90, 0.50)), (C["S37"], (1.00, 0.32, 0.45)), (C["S41"], (1.00, 0.92, 0.82))]
+        (C["S33"], (0.20, 0.90, 0.50)), (C["S37"], (1.00, 0.32, 0.45)), (C["S41"], (0.70, 0.85, 1.00))]
 for lname, mix in (("bg_glow", 1.0), ("rim_left", 0.7)):
     ld = bpy.data.objects[lname].data
     base = tuple(ld.color)
@@ -453,12 +462,15 @@ for lname, mix in (("bg_glow", 1.0), ("rim_left", 0.7)):
         ld.color = colm; ld.keyframe_insert("color", frame=f_)
         prev = colm
 
+glow = area("power_glow", L2W((0.10, -0.05, 0.30)), L2W((0.02, 0.0, 0.0)), 0.30, 0.0, (0.40, 0.78, 1.0), sy=0.30)
+for f_, e_ in ((1, 0), (4050, 0), (4078, 5), (4110, 3.5), (END, 4)):
+    glow.data.energy = e_ * LK; glow.data.keyframe_insert("energy", frame=f_)
 heat = area("heat", wb(SU - 0.03, SV - 0.03, 0.09), wb(SU, SV, 0.005), 0.05, 0.0, (1.0, 0.28, 0.06), sy=0.05)
-for f_, e_ in ((1, 0), (C["S21"] - 1, 0), (C["S21"] + 14, 9), (C["S21"] + 30, 4), (C["S21"] + 46, 10), (C["S22"] - 1, 6), (C["S22"], 0)):
+for f_, e_ in ((1, 0), (C["S21"] - 1, 0), (C["S21"] + 14, 1.5), (C["S21"] + 30, 0.8), (C["S21"] + 46, 1.8), (C["S22"] - 1, 1.1), (C["S22"], 0)):
     heat.data.energy = e_ * LK; heat.data.keyframe_insert("energy", frame=f_)
 
 # case walls: camera-visible only in wide shots
-WIDE = [(1, 278), (C["S27"], C["S28"] - 1), (C["S29"], C["S35"] - 1), (C["S41"], END)]
+WIDE = [(1, 278), (C["S27"], C["S36"] - 1), (C["S41"], END)]
 walls = [o for o in bpy.data.objects["case_walls"].children_recursive if o.type in ("MESH", "CURVE", "FONT")]
 keys = []
 for a, b in WIDE:
@@ -501,9 +513,9 @@ shot("S05", [wb(-0.14, -0.24, 0.17), wb(0.0, -0.22, 0.15), wb(0.11, -0.18, 0.16)
 shot("S06", [wb(-0.30, -0.28, 0.30), wb(-0.26, -0.32, 0.26)], [wb(0.01, 0, 0)], lens=40, fstop=7.1, k=0.3)
 _c = wb(SU, SV, TOP + 0.075)
 shot("S07", [orb(62, 0.22, 0.03, _c), orb(90, 0.20, 0.0, _c), orb(118, 0.22, -0.03, _c)], [_c], lens=70, fstop=6.3, k=0.2)
-shot("S08", [wb(SU - 0.17, SV - 0.11, 0.05), wb(SU - 0.14, SV - 0.10, 0.15)], [wb(SU, SV, 0.0)], lens=50, fstop=5.6, k=0.5)
+shot("S08", [wb(SU - 0.18, SV - 0.12, 0.11), wb(SU - 0.14, SV - 0.10, 0.17)], [wb(SU, SV, 0.0)], lens=50, fstop=9.0, k=0.5)
 shot("S09", [wb(SU - 0.04, SV + 0.085, 0.17), wb(SU - 0.035, SV + 0.07, 0.14)], [wb(SU - 0.017, SV + 0.017, 0.012)],
-     focus=[wb(SU - 0.0195, SV + 0.0195, 0.018), wb(SU - 0.0195, SV + 0.0195, 0.004)], lens=90, fstop=7.1, k=0.5)
+     focus=[wb(SU - 0.0195, SV + 0.0195, 0.018), wb(SU - 0.0195, SV + 0.0195, 0.004)], lens=90, fstop=11, k=0.5)
 shot("S10", [wb(SU + 0.12, SV - 0.16, 0.17), wb(SU + 0.10, SV - 0.13, 0.15)], [wb(SU, SV, 0.014)], lens=60, fstop=5.6, k=0.4)
 shot("S11", [wb(SU, SV, 0.27), wb(SU, SV, 0.21)], [wb(SU, SV, 0)], lens=60, fstop=8.0, roll=(-6.0, 0.0), k=0.3)
 shot("S12", [wb(SU + 0.07, SV - 0.17, 0.13), wb(SU + 0.05, SV - 0.15, 0.12)], [wb(SU, SV, 0.008)], lens=55, fstop=5.6, k=0.4)
@@ -514,7 +526,7 @@ shot("S15", [wb(DIMM_U - 0.16, DV - 0.27, 0.14), wb(DIMM_U + 0.12, DV - 0.25, 0.
 shot("S16", [wb(DIMM_U, DV, 0.31), wb(DIMM_U, DV, 0.25)], [wb(DIMM_U, DV, 0)], lens=50, fstop=7.1, roll=(0.0, 10.0), k=0.4)
 _c = L2W(SSD_SEAT + Vector((0, -0.04, 0.07)))
 shot("S17", [orb(68, 0.21, 0.03, _c), orb(100, 0.19, 0.0, _c)], [_c], lens=70, fstop=6.3, k=0.2)
-shot("S18", [wb(-0.022, -0.02, 0.44), wb(-0.022, -0.02, 0.38)], [wb(-0.022, -0.02, 0.085)], lens=85, fstop=6.3, k=0.3)
+shot("S18", [wb(-0.10, -0.10, 0.40), wb(-0.022, -0.04, 0.40), wb(0.03, 0.03, 0.36)], [wb(-0.022, -0.02, 0.085)], lens=85, fstop=8.0, k=0.3)
 shot("S19", [wb(M2[0] - 0.13, M2[1] - 0.19, 0.11), wb(M2[0] - 0.11, M2[1] - 0.16, 0.10)], [wb(M2[0], M2[1] - 0.03, 0.008)], lens=60, fstop=5.6, k=0.4)
 shot("S20", [wb(M2[0] + 0.005, M2[1] - 0.04, 0.24), wb(M2[0] + 0.002, M2[1] - 0.04, 0.17)], [wb(M2[0], M2[1] - 0.04, 0.0)],
      focus=[wb(M2[0], M2[1] - 0.04, 0.004)], roll=(25.0, 0.0), k=0.6)
@@ -524,19 +536,20 @@ shot("S23", [wb(SU - 0.14, SV - 0.11, 0.045), wb(SU - 0.11, SV - 0.13, 0.06)], [
 shot("S24", [wb(SU - 0.25, SV - 0.12, 0.04), wb(SU - 0.21, SV - 0.06, 0.035)], [wb(SU, SV, 0.085), wb(SU, SV + 0.01, 0.075)],
      focus=[wb(SU, SV, 0.12), wb(SU, SV, 0.09)], lens=32, fstops=(5.6, 7.1), k=0.5)
 shot("S27", [orb(112, 0.80, 0.08), orb(104, 1.0, 0.12)], [HC + V(0, 0.03, 0.0)], lens=35, fstop=7.1, k=0.4)
-shot("S28", [wb(0.17, -0.17, 0.05), wb(0.13, -0.03, 0.045)], [wb(0.145, -0.10, 0.0), wb(0.145, 0.0, 0.0)], lens=70, fstop=4.0, k=0.2)
+shot("S28", [rl(MB_U - 0.24, MB_V - 0.22, 0.30), rl(MB_U - 0.12, MB_V - 0.24, 0.24)], [rl(MB_U, MB_V, 0.0)], lens=40, fstop=11, k=0.3)
 shot("S29", [orb(128, 0.95, 0.10), orb(120, 0.88, 0.06)], [HC + V(0, 0.08, 0.0), HC + V(0, 0.03, 0.0)], lens=40, fstop=7.1, k=0.5)
 _p = L2W(PSU0 + Vector((0, 0, 0.30)))
 shot("S30", [orb(72, 0.44, 0.07, _p), orb(104, 0.42, 0.02, _p)], [_p], lens=50, fstop=6.3, k=0.2)
 _p0 = L2W(PSU0)
 shot("S31", [_p0 + V(-0.36, 0.86, 0.14), _p0 + V(-0.26, 0.74, 0.06)], [L2W(PSU0 + Vector((0, 0, 0.14))), L2W(PSU0 + Vector((0, 0, 0.06)))], lens=40, fstop=6.3, k=0.5)
-shot("S32", [_p0 + V(0.06, 0.58, 0.035), _p0 + V(0.02, 0.44, 0.02)], [L2W(PSU0 + Vector((0, -0.01, 0.075)))], lens=70, fstop=6.3, k=0.3)
+shot("S32", [_p0 + V(-0.20, 0.52, 0.06), _p0 + V(0.0, 0.50, 0.03), _p0 + V(0.14, 0.40, 0.02)], [L2W(PSU0 + Vector((0, -0.01, 0.075)))], lens=70, fstop=6.3, k=0.3)
 _g = L2W(GF + Vector((-0.02, -0.15, 0.06)))
 shot("S33", [_g + V(-0.16, 0.46, -0.20), _g + V(-0.05, 0.50, 0.02)], [_g], lens=40, fstop=6.3, k=0.5)
 shot("S34", [_g + V(0.06, 0.50, -0.19), _g + V(0.0, 0.54, -0.16)], [_g + V(0, 0, -0.03)], lens=45, fstop=7.1, k=0.3)
-shot("S35", [wb(PCIE_U - 0.11, 0.05, 0.36), wb(PCIE_U - 0.09, 0.0, 0.42)], [wb(PCIE_U, 0.06, 0.02), wb(PCIE_U + 0.02, 0.03, 0.03)],
-     focus=[wb(PCIE_U, 0.06, 0.04), wb(PCIE_U, 0.05, 0.05)], lens=65, lens2=50, fstops=(4.5, 6.3), k=0.6)
-shot("S36", [wb(PCIE_U - 0.11, 0.0, 0.31), wb(PCIE_U - 0.085, 0.02, 0.27)], [wb(PCIE_U - 0.012, 0.126, 0.125)], lens=75, fstop=5.6, k=0.4)
+_s = L2W(GPU_SEAT + Vector((-0.02, -0.12, 0.06)))
+shot("S35", [_s + V(-0.24, 0.48, 0.12), _s + V(-0.10, 0.44, 0.04)], [_s], lens=45, fstop=7.1, k=0.5)
+_w = L2W(GSCREW)
+shot("S36", [_w + V(-0.14, 0.20, 0.07), _w + V(-0.08, 0.17, 0.04)], [_w], lens=70, fstop=9.0, k=0.4)
 shot("S37", [wb(ATX24[0] - 0.10, ATX24[1] - 0.14, 0.13), wb(ATX24[0] - 0.06, ATX24[1] - 0.12, 0.10)], [wb(ATX24[0] + 0.01, ATX24[1] - 0.02, 0.012)], lens=50, fstop=5.6, k=0.3)
 shot("S38", [wb(0.21, 0.25, 0.17), wb(0.20, 0.22, 0.14)], [wb(EPS[0], EPS[1], 0.02)], lens=60, fstop=5.6, k=0.3)
 shot("S39", [wb(PCIE_U - 0.22, -0.19, 0.32), wb(PCIE_U - 0.16, -0.15, 0.30)], [wb(PCIE_U - 0.03, -0.03, 0.15)], lens=50, fstop=5.6, k=0.4)
