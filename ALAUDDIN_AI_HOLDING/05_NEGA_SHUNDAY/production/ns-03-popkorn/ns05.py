@@ -1086,6 +1086,7 @@ anchors()
 if MODE != "anchors":
     if MODE in ("full", "draft"):
         d = os.path.join(OUT, SHOT); os.makedirs(d, exist_ok=True)
+        sc.render.use_overwrite = False; sc.render.use_placeholder = False  # navbat vaqti tugasa, keyingi ish qolgan kadrdan davom etadi
         sc.render.filepath = os.path.join(d, "f_"); bpy.ops.render.render(animation=True)
     else:
         frames = [FR // 2] if MODE == "still" else [1, FR // 2, FR]
