@@ -37,7 +37,7 @@ def overlays(h, top, big, maxch=99):
             f.append(dt(num, f"(w-text_w)/2-{int(fs * 0.02)}", top, int(fs * 1.5), YEL, t0, t1, int(5 * s * big)))
             f.append(dt(title, "(w-text_w)/2", top + int(fs * 1.75), fs, WHITE, t0, t1, int(5 * s * big)))
         else:
-            f.append(dt(title, "(w-text_w)/2", top + int(fs * 0.6), int(fs * 1.15), WHITE, t0, t1, int(5 * s * big)))
+            f.append(dt(title, "(w-text_w)/2", top + int(fs0 * 0.6), min(int(fs0 * 1.15), int(fs0 * 0.92 * maxch / len(title))), WHITE, t0, t1, int(5 * s * big)))
     for t0, t1, text, col in NOTES:
         f.append(dt(text, "(w-text_w)/2", f"h*0.74", int(fs0 * 1.5), col, t0, t1, int(6 * s * big)))
     return ",".join(f)
