@@ -14,9 +14,9 @@
     function still(path) { var io = new ImportOptions(new File(path)); io.sequence = false; return P.importFile(io); }
     var V2 = seq(D + "pilot4k_v2/f_0001.png"), V1 = seq(D + "pilot4k/f_0001.png");
     var HERO = still(D + "renders/hero_4k_v1.png"), F1 = still(D + "ae/still_v2_0001.png");
-    var AUD = still(D + "ae/diktor_v1_davronbek.mp3");
+    var AUD = still(D + "ae/diktor_v2_montaj.mp3");
     L("v2 dur " + V2.duration + " v1 dur " + V1.duration);
-    var T = [0, 4.74, 13.90, 26.64, 34.83, 44.17, 52.86, 57.11, 64.61, 72.54, 85.21, 91.9];
+    var T = [0, 4.83, 10.605, 19.87, 27.74, 35.95, 42.32, 47.27, 53.46, 59.51, 64.76, 72.3];
     var comp = P.items.addComp("BNY_PC_master_4k", 3840, 2160, 1, T[11], 30);
     comp.frameBlending = true;
     function clip(item, f0, f1, t0, playDur, t1, drift) {
@@ -41,34 +41,19 @@
       sc.setValueAtTime(t0, [s0, s0]); sc.setValueAtTime(t1, [s1, s1]);
       return ly;
     }
-    // 0 ochilish
-    clip(V2, 1, 60, T[0], T[1] - T[0], T[1], 0);
-    // 1 ona plata: hero kadrda plataga yaqinlashish
-    zoom(HERO, T[1], T[2], 2150, 1050, 100, 165);
-    // 2 CPU: v2 burchak + v1 burchak + ushlab turish
-    clip(V2, 61, 120, T[2], 5.0, T[2] + 5.0, 0);
-    clip(V1, 61, 120, T[2] + 5.0, 5.0, T[3], 3);
-    // 3 RAM
-    clip(V2, 121, 180, T[3], 4.1, T[3] + 4.1, 0);
-    clip(V1, 121, 180, T[3] + 4.1, T[4] - T[3] - 4.1, T[4], 0);
-    // 4 SSD
-    clip(V2, 181, 225, T[4], 4.6, T[4] + 4.6, 0);
-    clip(V1, 181, 225, T[4] + 4.6, 4.2, T[5], 3);
-    // 5 kuler
-    clip(V2, 226, 285, T[5], 4.4, T[5] + 4.4, 0);
-    clip(V1, 226, 285, T[5] + 4.4, T[6] - T[5] - 4.4, T[6], 0);
-    // 6 plata korpusga: hero kadrda uzoqlashish
-    zoom(HERO, T[6], T[7], 2150, 1050, 165, 105);
-    // 7 PSU: birinchi kadrda PSU'ga yaqinlashish
-    zoom(F1, T[7], T[8], 1560, 1790, 100, 230);
-    // 8 GPU
-    clip(V2, 286, 339, T[8], 3.9, T[8] + 3.9, 0);
-    clip(V1, 286, 390, T[8] + 3.9, T[9] - T[8] - 3.9, T[9], 0);
-    // 9 kabellar
-    zoom(HERO, T[9], T[9] + 7.0, 2480, 920, 120, 190);
-    clip(V1, 340, 390, T[9] + 7.0, T[10] - T[9] - 7.0, T[10], 0);
-    // 10 yakun
-    clip(V2, 330, 390, T[10], T[11] - T[10], T[11], 0);
+    function two(f0, f1, i) { var h = (T[i + 1] - T[i]) / 2; clip(V2, f0, f1, T[i], h, T[i] + h, 0); clip(V1, f0, f1, T[i] + h, h, T[i + 1], 0); }
+    clip(V2, 1, 60, T[0], T[1] - T[0], T[1], 0);            // 0 ochilish
+    zoom(HERO, T[1], T[2], 2150, 1050, 100, 165);           // 1 asosiy taxta
+    two(61, 120, 2);                                        // 2 protsessor
+    two(121, 180, 3);                                       // 3 tezkor xotira
+    two(181, 225, 4);                                       // 4 xotira diski
+    two(226, 285, 5);                                       // 5 sovutgich
+    zoom(HERO, T[6], T[7], 2150, 1050, 165, 105);           // 6 korpusga joylash
+    zoom(F1, T[7], T[8], 1560, 1790, 100, 230);             // 7 quvvat bloki
+    clip(V2, 286, 339, T[8], 3.0, T[8] + 3.0, 0);           // 8 videokarta
+    clip(V1, 286, 390, T[8] + 3.0, T[9] - T[8] - 3.0, T[9], 0);
+    zoom(HERO, T[9], T[10], 2480, 920, 120, 190);           // 9 simlar
+    clip(V2, 330, 390, T[10], T[11] - T[10], T[11], 0);     // 10 yakun
     // matnlar
     function overlay(path, t0, t1) {
       var ly = comp.layers.add(still(path)); ly.inPoint = t0; ly.outPoint = t1;
@@ -79,8 +64,8 @@
       return ly;
     }
     overlay(D + "ae/title.png", 0.3, T[1] - 0.1);
-    for (var i = 1; i <= 9; i++) { var n = (i < 10 ? "0" : "") + i; overlay(D + "ae/cap_" + n + ".png", T[i] + 0.3, Math.min(T[i + 1] - 0.2, T[i] + 6.5)); }
-    overlay(D + "ae/end.png", T[10] + 2.6, T[11]);
+    for (var i = 1; i <= 9; i++) { var n = (i < 10 ? "0" : "") + i; overlay(D + "ae/cap_" + n + ".png", T[i] + 0.3, T[i + 1] - 0.25); }
+    overlay(D + "ae/end.png", T[10] + 4.2, T[11]);
     // umumiy fade in/out
     var bl = comp.layers.addSolid([0, 0, 0], "fade", 3840, 2160, 1, T[11]);
     var bo = bl.property("ADBE Transform Group").property("ADBE Opacity");
@@ -96,10 +81,10 @@
     if (!pick) for (var j = 0; j < tpl.length; j++) if (tpl[j].indexOf("H.264") === 0) { pick = tpl[j]; break; }
     if (pick) om.applyTemplate(pick);
     L("picked: " + pick);
-    om.file = new File(D + "master/bny_pc_roughcut_v1" + (pick ? ".mp4" : ".mov"));
+    om.file = new File(D + "master/bny_pc_roughcut_v2" + (pick ? ".mp4" : ".mov"));
     L("OK layers " + comp.numLayers);
     comp.comment = "BNYLOG[" + LOG.join(" ## ") + "]BNYEND";
-    P.save(new File(D + "ae/bny_pc_roughcut_v1.aep"));
+    P.save(new File(D + "ae/bny_pc_roughcut_v2.aep"));
   } catch (e) {
     try { var ec = app.project.items.addComp("BNYERR", 16, 16, 1, 1, 30); ec.comment = "BNYLOG[ERROR " + e.toString() + " line " + e.line + " ## " + LOG.join(" ## ") + "]BNYEND"; app.project.save(new File(D + "ae/bny_pc_error.aep")); } catch (e2) {}
   }
