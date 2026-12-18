@@ -463,10 +463,10 @@ for lname, mix in (("bg_glow", 1.0), ("rim_left", 0.7)):
         prev = colm
 
 glow = area("power_glow", L2W((0.10, -0.05, 0.30)), L2W((0.02, 0.0, 0.0)), 0.30, 0.0, (0.40, 0.78, 1.0), sy=0.30)
-for f_, e_ in ((1, 0), (4050, 0), (4078, 5), (4110, 3.5), (END, 4)):
+for f_, e_ in ((1, 0), (4050, 0), (4078, 1.4), (4110, 0.9), (END, 1.1)):
     glow.data.energy = e_ * LK; glow.data.keyframe_insert("energy", frame=f_)
 heat = area("heat", wb(SU - 0.03, SV - 0.03, 0.09), wb(SU, SV, 0.005), 0.05, 0.0, (1.0, 0.28, 0.06), sy=0.05)
-for f_, e_ in ((1, 0), (C["S21"] - 1, 0), (C["S21"] + 14, 1.5), (C["S21"] + 30, 0.8), (C["S21"] + 46, 1.8), (C["S22"] - 1, 1.1), (C["S22"], 0)):
+for f_, e_ in ((1, 0), (C["S21"] - 1, 0), (C["S21"] + 14, 0.8), (C["S21"] + 30, 0.4), (C["S21"] + 46, 0.9), (C["S22"] - 1, 0.6), (C["S22"], 0)):
     heat.data.energy = e_ * LK; heat.data.keyframe_insert("energy", frame=f_)
 
 # case walls: camera-visible only in wide shots
