@@ -131,7 +131,6 @@ gum = empty("gum", PARK, bgp)
 box("gum_stick", (0.019, 0.073, 0.0022), (0, 0, 0), M["gum_foil"], 0.0005, parent=gum)
 box("gum_band", (0.0192, 0.03, 0.0023), (0, 0, 0), M["gum_wrap"], 0.0005, parent=gum)
 
-text("ATX 3.1", (0, -0.03, 0.0756), 0.012, M["alu_brushed"], extrude=0.00003, parent=psu)
 
 # 12V-2x6 (16-pin) cable: PSU shroud -> GPU top-edge connector
 g16 = GPU_SEAT + Vector((0.0, -0.15, Hh + 0.012))
@@ -158,6 +157,23 @@ box("mon_tip", (0.015, 0.006, 0.0045), (0, -0.002, 0), M["steel"], 0.0004, paren
 tube_path("mon_wire", [tuple(p) for p in bezier_pts([(0, 0.03, 0), (0, 0.12, 0), (-0.05, 0.22, 0.0), (-0.20, 0.27, 0.0), (-0.45, 0.28, 0.0)], 30)],
           0.0032, M["sleeve"], parent=mon)
 HV = CW_V / 2
+# rear exterior: board I/O plate and the video card's bracket with its ports
+box("rear_io_plate", (0.158, 0.0012, 0.046), (0.13, HV + 0.0012, 0.03), M["steel"], 0.0004, parent=case)
+for k_ in range(7):
+    box("rear_io_port", (0.013, 0.0016, 0.007 + 0.004 * (k_ % 2)), (0.065 + k_ * 0.02, HV + 0.0016, 0.03), M["ink"], 0.0005, parent=case)
+box("rear_gpu_plate", (0.038, 0.0012, 0.105), (0.012, HV + 0.0012, 0.075), M["steel"], 0.0004, parent=gpu)
+bpy.data.objects["rear_gpu_plate"].location = Vector((0.012, HV + 0.0012, 0.075)) - GPU_SEAT
+for k_ in range(4):
+    o_ = box("rear_gpu_port", (0.016, 0.0016, 0.006), Vector((0.012, HV + 0.0016, 0.03 + k_ * 0.02)) - GPU_SEAT, M["ink"], 0.0005, parent=gpu)
+# rear exhaust grille and expansion-slot bars so the back is not a blank wall
+for i_ in range(11):
+    for j_ in range(11):
+        du_, dz_ = (i_ - 5) * 0.0105 + (0.005 if j_ % 2 else 0), (j_ - 5) * 0.0095
+        if du_ * du_ + dz_ * dz_ < 0.056 ** 2:
+            box("rear_vent", (0.0082, 0.0012, 0.0072), (0.13 + du_, HV + 0.0008, 0.12 + dz_), M["ink"], 0.0025, parent=case)
+for k_ in range(2, 7):
+    box("rear_slot", (0.016, 0.0012, 0.105), (0.012 - k_ * 0.0203, HV + 0.0008, 0.075), M["steel"], 0.0004, parent=case)
+box("rear_psu_frame", (0.088, 0.0012, 0.152), (-0.186, HV + 0.0008, 0.085), M["ink"], 0.0006, parent=case)
 MON_WRONG = Vector((0.13, HV + 0.004, 0.03))
 MON_RIGHT = Vector((0.012, HV + 0.004, 0.03))
 
@@ -451,30 +467,30 @@ HX = HC + V(0, 0.10, 0.0)
 shot("S01", [orb(97, 1.22, -0.04), orb(105, 1.15, 0.05), orb(113, 1.02, 0.12)], [HX, HC + V(0, 0.03, 0.02)], lens=35, fstop=7.1, k=0.6)
 shot("S03", [orb(113, 1.02, 0.12), orb(108, 0.84, 0.10)], [HC + V(0, 0.03, 0.02)], lens=38, fstop=7.1, k=0.4)
 shot("S04", [wb(0, 0, 0.68), wb(0, 0, 0.60)], [wb(0, 0, 0)], lens=35, fstop=8.0, roll=(8.0, 0.0), k=0.4)
-shot("S05", [wb(-0.10, -0.10, 0.035), wb(0.0, -0.02, 0.03), wb(0.09, 0.05, 0.035)],
-     [wb(0.0, 0.02, 0.0), wb(0.08, 0.06, 0.0), wb(0.13, 0.09, 0.0)], lens=45, fstop=3.5, k=0.2)
+shot("S05", [wb(-0.14, -0.24, 0.17), wb(0.0, -0.22, 0.15), wb(0.11, -0.18, 0.16)],
+     [wb(-0.05, 0.0, 0.0), wb(0.03, 0.02, 0.0), wb(0.09, 0.03, 0.0)], lens=40, fstop=4.0, k=0.2)
 shot("S06", [wb(-0.30, -0.28, 0.30), wb(-0.26, -0.32, 0.26)], [wb(0.01, 0, 0)], lens=40, fstop=7.1, k=0.3)
 _c = wb(SU, SV, TOP + 0.075)
-shot("S07", [orb(62, 0.17, 0.03, _c), orb(90, 0.155, 0.0, _c), orb(118, 0.17, -0.03, _c)], [_c], lens=70, fstop=6.3, k=0.2)
+shot("S07", [orb(62, 0.22, 0.03, _c), orb(90, 0.20, 0.0, _c), orb(118, 0.22, -0.03, _c)], [_c], lens=70, fstop=6.3, k=0.2)
 shot("S08", [wb(SU - 0.17, SV - 0.11, 0.05), wb(SU - 0.14, SV - 0.10, 0.15)], [wb(SU, SV, 0.0)], lens=50, fstop=5.6, k=0.5)
-shot("S09", [wb(SU - 0.075, SV + 0.055, 0.08), wb(SU - 0.062, SV + 0.047, 0.066)], [wb(SU - 0.017, SV + 0.017, 0.012)],
+shot("S09", [wb(SU - 0.04, SV + 0.085, 0.17), wb(SU - 0.035, SV + 0.07, 0.14)], [wb(SU - 0.017, SV + 0.017, 0.012)],
      focus=[wb(SU - 0.0195, SV + 0.0195, 0.018), wb(SU - 0.0195, SV + 0.0195, 0.004)], lens=90, fstop=7.1, k=0.5)
-shot("S10", [wb(SU - 0.19, SV - 0.05, 0.022), wb(SU - 0.17, SV - 0.03, 0.026)], [wb(SU, SV, 0.014)], lens=60, fstop=5.6, k=0.4)
+shot("S10", [wb(SU + 0.12, SV - 0.16, 0.17), wb(SU + 0.10, SV - 0.13, 0.15)], [wb(SU, SV, 0.014)], lens=60, fstop=5.6, k=0.4)
 shot("S11", [wb(SU, SV, 0.27), wb(SU, SV, 0.21)], [wb(SU, SV, 0)], lens=60, fstop=8.0, roll=(-6.0, 0.0), k=0.3)
-shot("S12", [wb(SU + 0.02, SV - 0.17, 0.05), wb(SU - 0.01, SV - 0.16, 0.055)], [wb(SU, SV, 0.008)], lens=55, fstop=5.6, k=0.4)
-shot("S13", [wb(DIMM_U - 0.17, DV - 0.22, 0.17), wb(DIMM_U + 0.07, DV - 0.21, 0.18)], [wb(DIMM_U, DV - 0.02, 0.10)], lens=50, fstop=5.6, k=0.2)
-shot("S14", [wb(DIMM_U - 0.03, DV - 0.21, 0.034), wb(DIMM_U, DV - 0.18, 0.03)], [wb(DIMM_U, DIMM_V[slot0], 0.014)], lens=85, fstop=6.3, k=0.4)
-shot("S15", [wb(DIMM_U - 0.14, DV - 0.13, 0.07), wb(DIMM_U + 0.10, DV - 0.12, 0.08)],
-     [wb(DIMM_U - 0.05, DIMM_V[slot0], 0.015), wb(DIMM_U + 0.06, DIMM_V[slot0], 0.015)], lens=60, fstop=5.6, k=0.2)
+shot("S12", [wb(SU + 0.07, SV - 0.17, 0.13), wb(SU + 0.05, SV - 0.15, 0.12)], [wb(SU, SV, 0.008)], lens=55, fstop=5.6, k=0.4)
+shot("S13", [wb(DIMM_U - 0.20, DV - 0.40, 0.24), wb(DIMM_U + 0.08, DV - 0.38, 0.25)], [wb(DIMM_U, DV - 0.02, 0.10)], lens=45, fstop=5.6, k=0.2)
+shot("S14", [wb(DIMM_U - 0.05, DV - 0.33, 0.09), wb(DIMM_U - 0.01, DV - 0.29, 0.08)], [wb(DIMM_U, DIMM_V[slot0], 0.02)], lens=60, fstop=6.3, k=0.4)
+shot("S15", [wb(DIMM_U - 0.16, DV - 0.27, 0.14), wb(DIMM_U + 0.12, DV - 0.25, 0.15)],
+     [wb(DIMM_U - 0.05, DIMM_V[slot0], 0.015), wb(DIMM_U + 0.06, DIMM_V[slot0], 0.015)], lens=60, fstop=13, k=0.2)
 shot("S16", [wb(DIMM_U, DV, 0.31), wb(DIMM_U, DV, 0.25)], [wb(DIMM_U, DV, 0)], lens=50, fstop=7.1, roll=(0.0, 10.0), k=0.4)
 _c = L2W(SSD_SEAT + Vector((0, -0.04, 0.07)))
 shot("S17", [orb(68, 0.21, 0.03, _c), orb(100, 0.19, 0.0, _c)], [_c], lens=70, fstop=6.3, k=0.2)
 shot("S18", [wb(-0.022, -0.02, 0.44), wb(-0.022, -0.02, 0.38)], [wb(-0.022, -0.02, 0.085)], lens=85, fstop=6.3, k=0.3)
-shot("S19", [wb(M2[0] - 0.16, M2[1] - 0.10, 0.03), wb(M2[0] - 0.14, M2[1] - 0.08, 0.036)], [wb(M2[0], M2[1] - 0.03, 0.008)], lens=60, fstop=5.6, k=0.4)
+shot("S19", [wb(M2[0] - 0.13, M2[1] - 0.19, 0.11), wb(M2[0] - 0.11, M2[1] - 0.16, 0.10)], [wb(M2[0], M2[1] - 0.03, 0.008)], lens=60, fstop=5.6, k=0.4)
 shot("S20", [wb(M2[0] + 0.005, M2[1] - 0.04, 0.24), wb(M2[0] + 0.002, M2[1] - 0.04, 0.17)], [wb(M2[0], M2[1] - 0.04, 0.0)],
      focus=[wb(M2[0], M2[1] - 0.04, 0.004)], roll=(25.0, 0.0), k=0.6)
 shot("S21", [wb(SU - 0.10, SV - 0.12, 0.10), wb(SU - 0.08, SV - 0.10, 0.085)], [wb(SU, SV, 0.005)], lens=70, fstop=5.6, k=0.3)
-shot("S22", [wb(SU - 0.085, SV - 0.035, 0.036), wb(SU - 0.07, SV - 0.025, 0.031)], [wb(SU, SV - 0.006, 0.009)], lens=85, fstop=7.1, k=0.4)
+shot("S22", [wb(SU - 0.10, SV - 0.11, 0.10), wb(SU - 0.085, SV - 0.095, 0.085)], [wb(SU, SV - 0.008, 0.009)], lens=75, fstop=16, k=0.4)
 shot("S23", [wb(SU - 0.14, SV - 0.11, 0.045), wb(SU - 0.11, SV - 0.13, 0.06)], [wb(SU, SV, 0.172)], lens=50, fstop=6.3, k=0.4)
 shot("S24", [wb(SU - 0.25, SV - 0.12, 0.04), wb(SU - 0.21, SV - 0.06, 0.035)], [wb(SU, SV, 0.085), wb(SU, SV + 0.01, 0.075)],
      focus=[wb(SU, SV, 0.12), wb(SU, SV, 0.09)], lens=32, fstops=(5.6, 7.1), k=0.5)
@@ -488,7 +504,7 @@ shot("S31", [_p0 + V(-0.36, 0.86, 0.14), _p0 + V(-0.26, 0.74, 0.06)], [L2W(PSU0 
 shot("S32", [_p0 + V(0.06, 0.58, 0.035), _p0 + V(0.02, 0.44, 0.02)], [L2W(PSU0 + Vector((0, -0.01, 0.075)))], lens=70, fstop=6.3, k=0.3)
 _g = L2W(GF + Vector((-0.02, -0.15, 0.06)))
 shot("S33", [_g + V(-0.16, 0.46, -0.20), _g + V(-0.05, 0.50, 0.02)], [_g], lens=40, fstop=6.3, k=0.5)
-shot("S34", [_g + V(0.05, 0.42, -0.40), _g + V(0.0, 0.46, -0.36)], [_g + V(0, 0, -0.03)], lens=45, fstop=7.1, k=0.3)
+shot("S34", [_g + V(0.06, 0.50, -0.19), _g + V(0.0, 0.54, -0.16)], [_g + V(0, 0, -0.03)], lens=45, fstop=7.1, k=0.3)
 shot("S35", [wb(PCIE_U - 0.11, 0.05, 0.36), wb(PCIE_U - 0.09, 0.0, 0.42)], [wb(PCIE_U, 0.06, 0.02), wb(PCIE_U + 0.02, 0.03, 0.03)],
      focus=[wb(PCIE_U, 0.06, 0.04), wb(PCIE_U, 0.05, 0.05)], lens=65, lens2=50, fstops=(4.5, 6.3), k=0.6)
 shot("S36", [wb(PCIE_U - 0.11, 0.0, 0.31), wb(PCIE_U - 0.085, 0.02, 0.27)], [wb(PCIE_U - 0.012, 0.126, 0.125)], lens=75, fstop=5.6, k=0.4)
@@ -496,7 +512,7 @@ shot("S37", [wb(ATX24[0] - 0.10, ATX24[1] - 0.14, 0.13), wb(ATX24[0] - 0.06, ATX
 shot("S38", [wb(0.21, 0.25, 0.17), wb(0.20, 0.22, 0.14)], [wb(EPS[0], EPS[1], 0.02)], lens=60, fstop=5.6, k=0.3)
 shot("S39", [wb(PCIE_U - 0.22, -0.19, 0.32), wb(PCIE_U - 0.16, -0.15, 0.30)], [wb(PCIE_U - 0.03, -0.03, 0.15)], lens=50, fstop=5.6, k=0.4)
 shot("S40", [wb(PCIE_U + 0.075, -0.125, 0.20), wb(PCIE_U + 0.06, -0.10, 0.19)], [wb(PCIE_U, -0.029, 0.145)], lens=85, fstop=5.6, k=0.4)
-shot("S41", [rl(0.12, 0.82, 0.32), rl(0.09, 0.72, 0.27)], [rl(0.07, 0.22, 0.04)], lens=45, fstop=6.3, k=0.4)
+shot("S41", [rl(0.16, 0.80, 0.20), rl(0.10, 0.62, 0.15)], [rl(0.06, 0.22, 0.07)], lens=40, fstop=6.3, k=0.4)
 shot("S42", [orb(100, 0.72, 0.02), orb(106, 0.64, 0.06)], [HC + V(0, 0.03, 0.0)], lens=40, fstop=7.1, k=0.4)
 shot("S43", [orb(106, 0.64, 0.06), orb(112, 0.90, 0.12), orb(118, 1.05, 0.16)], [HC + V(0, 0.03, 0.02)], lens=36, fstop=7.1, k=0.5)
 
