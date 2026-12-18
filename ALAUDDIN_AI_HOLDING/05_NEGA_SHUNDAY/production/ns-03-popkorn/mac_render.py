@@ -44,16 +44,15 @@ else:
         if os.path.isdir(d) and len([f for f in os.listdir(d) if f.endswith('.png')]) >= s['frames']:
             print(k, 'bor'); continue
         run([k, W + '/renders', 'full'])
-    # kontakt varag'i: har kadrning o'rta kadri (QC uchun)
+    # kontakt varag'i (ffmpeg; Mac python'da PIL yo'q): har tayyor kadrning o'rta kadri
     try:
-        from PIL import Image
-        ims = []
+        import tempfile
+        td = tempfile.mkdtemp(); n = 0
         for s in SH:
             p = '%s/renders/%s/f_%04d.png' % (W, s['shot'], max(1, s['frames'] // 2))
-            if os.path.exists(p): ims.append(Image.open(p).resize((216, 384)))
-        sheet = Image.new('RGB', (216 * 7, 384 * ((len(ims) + 6) // 7)), 'white')
-        for i, im in enumerate(ims): sheet.paste(im, (216 * (i % 7), 384 * (i // 7)))
-        sheet.save(OUT + '/ns03_kadrlar.jpg', quality=85)
+            if os.path.exists(p): n += 1; shutil.copy(p, '%s/%03d.png' % (td, n))
+        if n:
+            subprocess.run([FF, '-y', '-v', 'error', '-framerate', '1', '-i', td + '/%03d.png', '-vf', 'scale=216:384,tile=7x5', '-frames:v', '1', OUT + '/ns03_kadrlar.jpg'], check=True)
     except Exception as ex: print('sheet', ex)
 
 # ---- After Effects montaj (NS_AE=1): jsx yaratish -> AE (osascript DoScript, uzun timeout) -> natija AGENT_OUT ga ----
