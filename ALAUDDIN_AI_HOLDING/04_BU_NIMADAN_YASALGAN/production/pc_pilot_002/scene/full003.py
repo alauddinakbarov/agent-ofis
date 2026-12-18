@@ -1,0 +1,512 @@
+"""Bu nimadan yasalgan? — PC yig'ilishi, to'liq video v3 (142 s, 43 kadr) — Blender 5.3 Cycles.
+
+Modellar, materiallar, yorug'lik va render sozlamalari pilot002.py dan olinadi (bo'limlari exec qilinadi);
+bu faylda faqat yangi vaqt chizig'i, yangi rekvizitlar, animatsiya va kameralar.
+Env: pilot002.py bilan bir xil (MODE, RES, SAMPLES, FRAMES, CAM, FRAME, OUT, FONT). FRAMES ni doim bering (1-4290).
+Vaqtlar diktor_v3_davronbek.mp3 dagi pauzalardan olingan (taxminan +-0.3 s).
+"""
+import os, math
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = open(os.path.join(HERE, "pilot002.py"), encoding="utf-8").read()
+BAR = "# ============================================================== "
+iA, iS, iR = SRC.index(BAR + "ANIMATION"), SRC.index(BAR + "STAND THE CASE UPRIGHT"), SRC.index(BAR + "RENDER SETTINGS")
+iC = SRC.index("SU, SV = SOCK")
+g = globals()
+exec(compile(SRC[:iA], "pilot002_models", "exec"), g)          # models + scene assembly
+exec(compile(SRC[iS:iC], "pilot002_look", "exec"), g)          # upright, world, floor, lights, camera helpers
+
+from bpy_extras import anim_utils
+
+END = 4290
+bpy.context.preferences.edit.keyframe_new_interpolation_type = "BEZIER"
+
+
+def fr(t):
+    return int(round(t * 30)) + 1
+
+
+# ------------------------------------------------------------------ shots: (name, first frame)
+CUTS = [
+    ("S01", 1), ("S03", 173),
+    ("S04", 279), ("S05", 348), ("S06", 473),
+    ("S07", 565), ("S08", 675), ("S09", 832), ("S10", 906), ("S11", 979), ("S12", 1108),
+    ("S13", 1163), ("S14", 1297), ("S15", 1437), ("S16", 1519),
+    ("S17", 1600), ("S18", 1749), ("S19", 1941), ("S20", 2011),
+    ("S21", 2066), ("S22", 2129), ("S23", 2267), ("S24", 2409),
+    ("S27", 2488), ("S28", 2559), ("S29", 2641),
+    ("S30", 2758), ("S31", 2824), ("S32", 2912),
+    ("S33", 3110), ("S34", 3179), ("S35", 3257), ("S36", 3408),
+    ("S37", 3485), ("S38", 3616), ("S39", 3681), ("S40", 3782),
+    ("S41", 3862), ("S42", 3979), ("S43", 4084),
+]
+C = dict(CUTS)
+NEXT = {CUTS[i][0]: (CUTS[i + 1][1] if i + 1 < len(CUTS) else END + 1) for i in range(len(CUTS))}
+
+# ------------------------------------------------------------------ keying helpers (state-tracked, cut-aware)
+STATE = {}
+JUMPS = defaultdict(set)
+PARK = Vector((-30.0, 0.0, -30.0))
+
+
+def P(o, f, loc=None, rot=None, cut=False):
+    """Key location/rotation at frame f. cut=True: hold the previous pose until f-1 (CONSTANT), then jump."""
+    st = STATE.setdefault(o.name, [o.location.copy(), tuple(o.rotation_euler)])
+    if cut and f > 1:
+        o.location = st[0]; o.rotation_euler = st[1]
+        o.keyframe_insert("location", frame=f - 1); o.keyframe_insert("rotation_euler", frame=f - 1)
+        JUMPS[o.name].add(f - 1)
+    if loc is not None:
+        st[0] = Vector(loc)
+    if rot is not None:
+        st[1] = tuple(rot)
+    o.location = st[0]; o.rotation_euler = st[1]
+    o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
+
+
+def hold(o, f):
+    P(o, f)
+
+
+def float_drift(o, f0, f1, base, rot=None, amp=0.004, ph=0.0, rotamp=0.0, rax=2, cut=False):
+    for f in range(f0, f1 + 1, 4):
+        t = f / 30.0
+        r = None
+        if rot is not None:
+            r = list(rot); r[rax] += rotamp * math.sin(0.6 * t + ph)
+        P(o, f, Vector(base) + Vector((0, 0, amp * math.sin(0.9 * t + ph))), r, cut=(cut and f == f0))
+
+
+def set_const(idblock, frames):
+    ad = idblock.animation_data
+    if not ad or not ad.action:
+        return
+    cb = anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot)
+    for fc in cb.fcurves:
+        for kp in fc.keyframe_points:
+            if int(round(kp.co.x)) in frames:
+                kp.interpolation = "CONSTANT"
+
+
+def rad(d):
+    return math.radians(d)
+
+
+# ------------------------------------------------------------------ regroup: board + its parts move together
+bgp = empty("board_group", (0, 0, 0), root)
+for o in [mb, cpu, ssd, ssd_screw, cooler] + [r_[0] for r_ in ram]:
+    o.parent = bgp
+for o in list(bpy.data.objects):
+    if o.name.startswith("standoff"):
+        o.parent = case
+PSU0 = psu.location.copy()
+hinge, lever_arm = mbp["hinge"], bpy.data.objects["lever_arm"]
+latches, pcie_latch = mbp["latches"], mbp["pcie_latch"]
+CPU_ROT = (0, 0, -math.pi / 2)
+SU, SV = SOCK
+DV = sum(DIMM_V) / len(DIMM_V)
+Hh = 0.122
+
+# ------------------------------------------------------------------ new props
+M["film"] = mat("film", (0.10, 0.42, 1.0), 0.12, 0.0, coat=1.0)
+M["pea"] = mat("pea", (0.22, 0.52, 0.10), 0.45)
+M["gum_foil"] = mat("gum_foil", (0.78, 0.80, 0.82), 0.28, 1.0)
+M["gum_wrap"] = mat("gum_wrap", (0.80, 0.86, 0.80), 0.6)
+M["sleeve_pink"] = mat("sleeve_pink", (0.55, 0.06, 0.12), 0.55)
+M["sleeve_orange"] = mat("sleeve_orange", (0.75, 0.28, 0.03), 0.55)
+M["sleeve_green"] = mat("sleeve_green", (0.03, 0.42, 0.20), 0.55)
+
+film = empty("film", (0, 0, -0.0003), cooler)
+box("film_sheet", (0.040, 0.042, 0.0004), (0, 0, 0), M["film"], 0.0001, parent=film)
+box("film_tab", (0.008, 0.012, 0.0004), (0.024, 0.012, 0), M["film"], 0.0001, parent=film)
+
+pea = empty("pea", PARK, bgp)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.004, location=(0, 0, 0), segments=32, ring_count=16)
+_o = bpy.context.active_object; _o.name = "pea_mesh"; _o.parent = pea; _o.data.materials.append(M["pea"])
+for _p in _o.data.polygons:
+    _p.use_smooth = True
+
+gum = empty("gum", PARK, bgp)
+box("gum_stick", (0.019, 0.073, 0.0022), (0, 0, 0), M["gum_foil"], 0.0005, parent=gum)
+box("gum_band", (0.0192, 0.03, 0.0023), (0, 0, 0), M["gum_wrap"], 0.0005, parent=gum)
+
+text("ATX 3.1", (0, -0.03, 0.0756), 0.012, M["alu_brushed"], extrude=0.00003, parent=psu)
+
+# 12V-2x6 (16-pin) cable: PSU shroud -> GPU top-edge connector
+g16 = GPU_SEAT + Vector((0.0, -0.15, Hh + 0.012))
+cab16 = cable_bundle("cable16", [(-0.123, g16.y, 0.15), (-0.10, g16.y, 0.19), (g16.x - 0.035, g16.y, g16.z + 0.045),
+                                 (g16.x, g16.y, g16.z + 0.03), (g16.x, g16.y, g16.z + 0.006)], 2, 6, 0.003, root, 0.0014)
+plug16 = empty("plug16", (g16.x, g16.y, g16.z + 0.004), root)
+box("plug16_body", (0.0065, 0.0205, 0.011), (0, 0, 0), M["black_plastic"], 0.0006, parent=plug16)
+cab24, cabeps = bpy.data.objects["cable24"], bpy.data.objects["cable_eps"]
+plug24, plugeps = bpy.data.objects["cable24_plug"], bpy.data.objects["eps_plug"]
+for cab, mname in ((cab24, "sleeve_pink"), (cabeps, "sleeve_orange"), (cab16, "sleeve_green")):
+    for w in cab.children:
+        w.data.materials.clear(); w.data.materials.append(M[mname])
+
+# GPU bracket screw
+gscrew = empty("gpu_screw", PARK, root)
+cyl("gpu_screw_head", 0.003, 0.0016, (0, 0, 0.0008), M["nickel"], verts=32, parent=gscrew)
+box("gpu_screw_slot", (0.0036, 0.0006, 0.0003), (0, 0, 0.0016), M["ink"], 0, parent=gscrew)
+GSCREW = GPU_SEAT + Vector((-0.012, 0.006, Hh + 0.0055))
+
+# monitor cable (rear)
+mon = empty("mon_cable", PARK, root)
+box("mon_plug", (0.017, 0.032, 0.0075), (0, 0.016, 0), M["black_plastic"], 0.0012, parent=mon)
+box("mon_tip", (0.015, 0.006, 0.0045), (0, -0.002, 0), M["steel"], 0.0004, parent=mon)
+tube_path("mon_wire", [tuple(p) for p in bezier_pts([(0, 0.03, 0), (0, 0.12, 0), (-0.05, 0.22, 0.0), (-0.20, 0.27, 0.0), (-0.45, 0.28, 0.0)], 30)],
+          0.0032, M["sleeve"], parent=mon)
+HV = CW_V / 2
+MON_WRONG = Vector((0.13, HV + 0.004, 0.03))
+MON_RIGHT = Vector((0.012, HV + 0.004, 0.03))
+
+# ------------------------------------------------------------------ PART ANIMATION
+EX = {"cpu": Vector((0, 0, 0.11)), "ram0": Vector((0, -0.02, 0.13)), "ram1": Vector((0, -0.035, 0.16)),
+      "ssd": Vector((-0.01, -0.01, 0.10)), "cooler": Vector((0.05, 0.02, 0.25))}
+GPU_EX = GPU_SEAT + Vector((-0.05, -0.04, 0.33))
+PSU_EX = PSU0 + Vector((0.0, -0.02, 0.34))
+BG_EX = Vector((0, 0, 0.09))
+Z0 = Vector((0, 0, 0))
+ram0, seat0, slot0 = ram[0]
+ram1, seat1, slot1 = ram[1]
+scr0 = ssd_screw.location.copy()
+
+# ---- hook (S01 exploded float + fly together, S03 assembled)
+float_drift(bgp, 1, 84, BG_EX, (0, 0, 0), 0.003, 0.3)
+P(bgp, 118, Z0)
+float_drift(cpu, 1, 96, CPU_SEAT + EX["cpu"], CPU_ROT, 0.004, 0.0, 0.05); P(cpu, 124, CPU_SEAT, CPU_ROT)
+float_drift(ram0, 1, 100, seat0 + EX["ram0"], (0, 0, 0), 0.004, 1.3); P(ram0, 128, seat0)
+float_drift(ram1, 1, 104, seat1 + EX["ram1"], (0, 0, 0), 0.004, 2.3); P(ram1, 132, seat1)
+float_drift(ssd, 1, 104, SSD_SEAT + EX["ssd"], (rad(-18), 0, 0), 0.004, 2.1); P(ssd, 130, SSD_SEAT, (0, 0, 0))
+P(ssd_screw, 1, scr0, (0, 0, 0))
+float_drift(cooler, 1, 112, COOL_SEAT + EX["cooler"], (0, 0, 0), 0.004, 0.7); P(cooler, 146, COOL_SEAT)
+float_drift(psu, 1, 88, PSU_EX, (0, 0, 0), 0.004, 1.1); P(psu, 126, PSU0)
+float_drift(gpu, 1, 124, GPU_EX, (0, rad(34), 0), 0.004, 0.2); P(gpu, 162, GPU_SEAT, (0, 0, 0))
+P(case, 1, Z0, (0, 0, 0))
+P(film, 1, PARK, (0, 0, 0))
+P(pea, 1, PARK, (0, 0, 0)); P(gum, 1, PARK, (0, 0, 0)); P(gscrew, 1, PARK, (0, 0, 0)); P(mon, 1, PARK, (0, 0, 0))
+P(paste, 1, PARK, (0, 0, 0))
+PASTE0 = Vector((0, -0.001, 0.0041))
+for o in (cab24, cabeps, cab16, plug24, plugeps, plug16):
+    STATE[o.name] = [o.location.copy(), tuple(o.rotation_euler)]
+CABHOME = {o.name: o.location.copy() for o in (cab24, cabeps, cab16, plug24, plugeps, plug16)}
+for o in (cab24, cabeps, cab16, plug24, plugeps, plug16):
+    P(o, 1, PARK)
+    P(o, C["S03"], CABHOME[o.name], cut=True)
+P(hinge, 1, None, (0, 0, 0)); P(lever_arm, 1, None, (0, rad(-4), 0))
+for la in latches:
+    P(la, 1, None, (0, 0, 0))
+P(pcie_latch, 1, None, (0, 0, 0))
+
+# ---- step 1: board alone (S04-S06)
+c = C["S04"]
+for o in (case, psu, gpu, cab24, cabeps, cab16, plug24, plugeps, plug16, cpu, ram0, ram1, ssd, ssd_screw, cooler):
+    P(o, c, PARK, cut=True)
+P(bgp, c, Z0, cut=True)
+for la in latches:
+    P(la, c, None, (0, rad(28), 0), cut=True)
+P(pcie_latch, c, None, (rad(-22), 0, 0), cut=True)
+
+# ---- step 2: CPU (S07-S12)
+c = C["S07"]
+P(cpu, c, CPU_SEAT + Vector((0, 0, 0.07)), (rad(25), 0, -math.pi / 2), cut=True)
+P(cpu, C["S08"] - 1, CPU_SEAT + Vector((0, 0, 0.07)), (rad(165), 0, -math.pi / 2))
+P(cpu, C["S08"], PARK, CPU_ROT, cut=True)                                   # S08: socket opens
+hold(lever_arm, C["S08"] + 12); P(lever_arm, C["S08"] + 42, None, (0, rad(-95), 0))
+hold(hinge, C["S08"] + 44); P(hinge, C["S08"] + 96, None, (0, rad(-112), 0))
+float_drift(cpu, C["S09"], C["S10"] - 1, CPU_SEAT + Vector((0, 0, 0.016)), CPU_ROT, 0.0012, 0.5, cut=True)   # S09: marker macro
+P(cpu, C["S10"], CPU_SEAT + Vector((0, 0, 0.038)), CPU_ROT, cut=True)       # S10: lowers under its own weight
+P(cpu, C["S10"] + 40, CPU_SEAT + Vector((0, 0, 0.0012)))
+P(cpu, C["S10"] + 48, CPU_SEAT)
+hold(hinge, C["S12"] + 3); P(hinge, C["S12"] + 22, None, (0, 0, 0))         # S12: plate + lever close
+hold(lever_arm, C["S12"] + 20); P(lever_arm, C["S12"] + 46, None, (0, rad(-4), 0))
+
+# ---- step 3: RAM (S13-S16)
+c = C["S13"]
+RF0 = seat0 + Vector((0, -0.02, 0.09)); RF1 = seat1 + Vector((0, -0.035, 0.12))
+P(ram0, c, RF0, (0, 0, 0), cut=True); P(ram1, c, RF1, (0, 0, 0), cut=True)
+float_drift(ram0, c, C["S14"] - 1, RF0, (rad(8), 0, 0), 0.004, 1.3, 0.05, 0)
+float_drift(ram1, c, C["S14"] - 1, RF1, (rad(-6), 0, 0), 0.004, 2.3, 0.05, 0)
+P(ram1, C["S14"], PARK, (0, 0, 0), cut=True)
+P(ram0, C["S14"], seat0 + Vector((0, 0, 0.034)), (0, 0, 0), cut=True)       # S14: notch lines up
+P(ram0, C["S15"] - 1, seat0 + Vector((0, 0, 0.012)))
+P(ram0, C["S15"] + 30, seat0 + Vector((0, 0, 0.004)))                        # S15: pressed, latch clicks
+P(ram0, C["S15"] + 36, seat0 + Vector((0, 0, -0.0005))); P(ram0, C["S15"] + 40, seat0)
+hold(latches[slot0], C["S15"] + 32); P(latches[slot0], C["S15"] + 37, None, (0, 0, 0))
+P(ram1, C["S16"], seat1 + Vector((0, 0, 0.05)), (0, 0, 0), cut=True)        # S16: second stick
+P(ram1, C["S16"] + 34, seat1 + Vector((0, 0, 0.004)))
+P(ram1, C["S16"] + 40, seat1 + Vector((0, 0, -0.0005))); P(ram1, C["S16"] + 44, seat1)
+hold(latches[slot1], C["S16"] + 36); P(latches[slot1], C["S16"] + 41, None, (0, 0, 0))
+
+# ---- step 4: SSD (S17-S20)
+c = C["S17"]
+SF = SSD_SEAT + Vector((0, 0.0, 0.07))
+P(ssd, c, SF, (rad(-30), 0, 0), cut=True)
+P(ssd, C["S18"] - 1, SF, (rad(-30), rad(50), 0))
+CMP = W(-0.005, 0.02, 0.085)                                                # S18: next to a stick of gum
+P(ssd, C["S18"], CMP, (0, 0, 0), cut=True)
+float_drift(ssd, C["S18"], C["S19"] - 1, CMP, (0, 0, 0), 0.0015, 0.4)
+GUMP = W(-0.04, -0.02, 0.085)
+P(gum, C["S18"], GUMP, (0, 0, 0), cut=True)
+float_drift(gum, C["S18"], C["S19"] - 1, GUMP, (0, 0, 0), 0.0015, 1.4)
+P(gum, C["S19"], PARK, cut=True)
+P(ssd, C["S19"], SSD_SEAT + Vector((0, -0.03, 0.03)), (rad(-18), 0, 0), cut=True)   # S19: slides in at an angle
+P(ssd, C["S19"] + 40, SSD_SEAT + Vector((0, 0, 0.0004)), (rad(-18), 0, 0))
+hold(ssd, C["S20"] + 2); P(ssd, C["S20"] + 14, SSD_SEAT, (0, 0, 0))          # S20: laid flat + one screw
+P(ssd_screw, C["S20"], scr0 + Vector((0, 0, 0.045)), (0, 0, 0), cut=True)
+P(ssd_screw, C["S20"] + 18, scr0 + Vector((0, 0, 0.012)))
+P(ssd_screw, C["S20"] + 26, scr0 + Vector((0, 0, 0.0015)), (0, 0, 0))
+P(ssd_screw, C["S20"] + 50, scr0, (0, 0, rad(-720)))
+
+# ---- step 5: cooler (S21-S24)
+P(paste, C["S22"], PASTE0 + Vector((0, 0, 0.03)), cut=True)                  # S22: pea of paste
+P(paste, C["S22"] + 12, PASTE0 + Vector((0, 0, 0.03)))
+P(paste, C["S22"] + 34, PASTE0)
+paste.scale = (1, 1, 0.5); paste.keyframe_insert("scale", frame=1); paste.keyframe_insert("scale", frame=C["S24"] + 36)
+paste.scale = (2.3, 2.3, 0.08); paste.keyframe_insert("scale", frame=C["S24"] + 46)
+PEAP = W(SU, SV - 0.0235, TOP + 0.0085)
+P(pea, C["S22"], PEAP, cut=True); P(pea, C["S23"], PARK, cut=True)
+CF = COOL_SEAT + Vector((0, 0, 0.16))                                        # S23: film on the base
+float_drift(cooler, C["S23"], C["S24"] - 1, CF, (0, 0, 0), 0.002, 0.7, cut=True)
+P(film, C["S23"], (0, 0, -0.0003), (0, 0, 0), cut=True)
+P(film, C["S23"] + 70, (0, 0, -0.0003), (0, 0, 0))
+P(film, C["S23"] + 110, (0.03, 0.01, -0.03), (0, rad(-55), 0))
+P(film, C["S23"] + 135, (0.10, 0.03, -0.12), (0, rad(-80), rad(20)))
+P(film, C["S24"], PARK, (0, 0, 0), cut=True)
+P(cooler, C["S24"], COOL_SEAT + Vector((0, 0, 0.075)), (0, 0, 0), cut=True)  # S24: lowers, paste spreads
+P(cooler, C["S24"] + 38, COOL_SEAT + Vector((0, 0, 0.002)))
+P(cooler, C["S24"] + 46, COOL_SEAT)
+
+# ---- step 6: into the case (S27-S29)
+c = C["S27"]
+P(case, c, Z0, cut=True)
+P(bgp, c, PARK, cut=True)
+P(bgp, C["S29"], Vector((0, 0, 0.26)), cut=True)
+P(bgp, C["S29"] + 12, Vector((0, 0, 0.26)))
+P(bgp, C["S29"] + 78, Vector((0, 0, 0.004)))
+P(bgp, C["S29"] + 88, Z0)
+
+# ---- step 7: PSU (S30-S32)
+c = C["S30"]
+PF = PSU0 + Vector((0, 0, 0.30))
+P(psu, c, PF, (rad(-40), 0, 0), cut=True)
+P(psu, C["S31"] - 1, PF, (rad(20), 0, 0))
+P(psu, C["S31"], PF, (0, 0, 0), cut=True)
+P(psu, C["S31"] + 8, PF)
+P(psu, C["S31"] + 62, PSU0 + Vector((0, 0, 0.004)))
+P(psu, C["S31"] + 70, PSU0)
+
+# ---- step 8: GPU (S33-S36)
+c = C["S33"]
+for k in (0, 1):                                                              # slot covers removed first
+    for nm in (f"slot_cover{k}", f"slot_cover_vent{k}"):
+        o = bpy.data.objects[nm]
+        P(o, 1); P(o, C["S04"], PARK, cut=True)
+        if k > 1:
+            P(o, C["S27"], STATE[o.name][0], cut=True)
+GF = GPU_SEAT + Vector((-0.02, -0.02, 0.20))
+P(gpu, c, GF, (0, rad(34), 0), cut=True)
+float_drift(gpu, c, C["S35"] - 1, GF, (0, rad(34), 0), 0.003, 0.2)
+grpS, grpF = [], []
+for ch in gpu.children:
+    if ch.name.startswith(("shroud", "gpu_fan", "gpu_rotor", "gpu_lightbar")) or (ch.type == "FONT" and ch.location.x < -0.01):
+        grpS.append(ch)
+    elif ch.name.startswith(("gpu_fins", "gpu_hp")):
+        grpF.append(ch)
+for grp, dx in ((grpS, -0.075), (grpF, -0.03)):
+    for ch in grp:
+        base = ch.location.copy()
+        r0 = tuple(ch.rotation_euler)
+        ch.keyframe_insert("location", frame=1)
+        for f_, d in ((C["S34"] + 6, 0.0), (C["S34"] + 30, dx), (C["S34"] + 48, dx), (C["S34"] + 72, 0.0)):
+            ch.location = base + Vector((d, 0, 0)); ch.keyframe_insert("location", frame=f_)
+P(gpu, C["S35"], GPU_SEAT + Vector((0, 0, 0.12)), (0, rad(9), 0), cut=True)
+P(gpu, C["S35"] + 40, GPU_SEAT + Vector((0, 0, 0.06)), (0, 0, 0))
+P(gpu, C["S35"] + 84, GPU_SEAT + Vector((0, 0, 0.002)))
+P(gpu, C["S35"] + 92, GPU_SEAT)
+hold(pcie_latch, C["S35"] + 84); P(pcie_latch, C["S35"] + 90, None, (0, 0, 0))
+P(gscrew, C["S36"], GSCREW + Vector((0, 0, 0.05)), (0, 0, 0), cut=True)
+P(gscrew, C["S36"] + 26, GSCREW + Vector((0, 0, 0.004)), (0, 0, 0))
+P(gscrew, C["S36"] + 62, GSCREW, (0, 0, rad(-900)))
+
+# ---- step 9: cables grow in (S37-S40)
+def grow(cab, f0, f1):
+    for w in cab.children:
+        cu = w.data
+        cu.bevel_factor_end = 1.0; cu.keyframe_insert("bevel_factor_end", frame=1)
+        cu.keyframe_insert("bevel_factor_end", frame=f0 - 2)
+        cu.bevel_factor_end = 0.0; cu.keyframe_insert("bevel_factor_end", frame=f0 - 1)
+        cu.keyframe_insert("bevel_factor_end", frame=f0)
+        cu.bevel_factor_end = 1.0; cu.keyframe_insert("bevel_factor_end", frame=f1)
+
+
+for cab, plug, sn, d in ((cab24, plug24, "S37", 96), (cabeps, plugeps, "S38", 46), (cab16, plug16, "S39", 78)):
+    P(cab, C[sn], CABHOME[cab.name], cut=True)
+    grow(cab, C[sn] + 4, C[sn] + d)
+    P(plug, C[sn] + d - 6, CABHOME[plug.name], cut=True)
+# 16-pin stops 5 mm short in S39, pushed fully home in S40
+GAP = Vector((0, 0, 0.005))
+P(cab16, C["S39"], CABHOME[cab16.name] + GAP); P(plug16, C["S39"] + 72, CABHOME[plug16.name] + GAP)
+P(cab16, C["S40"] + 24, CABHOME[cab16.name] + GAP); P(plug16, C["S40"] + 24, CABHOME[plug16.name] + GAP)
+P(cab16, C["S40"] + 44, CABHOME[cab16.name]); P(plug16, C["S40"] + 44, CABHOME[plug16.name])
+
+# ---- step 10: monitor cable wrong -> right, power on (S41-S43)
+c = C["S41"]
+OUTV = Vector((0, 0.09, 0))
+P(mon, c, MON_WRONG + OUTV, (0, 0, 0), cut=True)
+P(mon, c + 28, MON_WRONG)
+P(mon, c + 52, MON_WRONG)
+P(mon, c + 66, MON_WRONG + OUTV)
+P(mon, c + 84, MON_RIGHT + OUTV)
+P(mon, c + 104, MON_RIGHT)
+
+for nm, fr_ in JUMPS.items():
+    set_const(bpy.data.objects[nm], fr_)
+
+# ------------------------------------------------------------------ fans, LEDs, lights
+T_ON = 4012
+
+
+def spin(o, intervals, idx=2):
+    ang = 0.0
+    for f in range(1, END + 1):
+        w = 0.0
+        for a, b, rpm in intervals:
+            if a <= f <= b:
+                ramp = min(1.0, (f - a) / 40.0)
+                w = ramp * ramp * (3 - 2 * ramp) * rpm
+        ang += w / 60.0 * 2 * math.pi / 30.0
+        r = list(o.rotation_euler); r[idx] = ang; o.rotation_euler = r
+        o.keyframe_insert("rotation_euler", index=idx, frame=f)
+
+
+spin(cooler_rot, [(176, 278, 900), (T_ON, END, 900)])
+for k, gr in enumerate(gpu_rots):
+    spin(gr, [(178 + k * 3, 278, 700), (T_ON + 6 + k * 3, END, 700)])
+spin(rear_rot, [(176, 278, 700), (T_ON + 2, END, 700)])
+for fr_ in front_rots:
+    spin(fr_, [(176, 278, 650), (T_ON, END, 650)])
+spin(psu_rot, [(180, 278, 500), (T_ON + 4, END, 500)])
+
+led_in = M["led_white"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+for f_, v in ((1, 0.0), (170, 0.0), (190, 6.0), (278, 6.0), (279, 0.0), (4050, 0.0), (4078, 6.0)):
+    led_in.default_value = v; led_in.keyframe_insert("default_value", frame=f_)
+
+# per-step colour of the background glow and the cool rim (base stays black/graphite)
+TINT = [(1, (0.70, 0.80, 1.00)), (C["S04"], (1.00, 0.90, 0.78)), (C["S07"], (0.25, 0.45, 1.00)), (C["S13"], (0.20, 0.90, 0.80)),
+        (C["S17"], (0.60, 0.35, 1.00)), (C["S21"], (0.55, 0.85, 1.00)), (C["S27"], (0.80, 0.82, 0.88)), (C["S30"], (1.00, 0.62, 0.18)),
+        (C["S33"], (0.20, 0.90, 0.50)), (C["S37"], (1.00, 0.32, 0.45)), (C["S41"], (1.00, 0.92, 0.82))]
+for lname, mix in (("bg_glow", 1.0), ("rim_left", 0.7)):
+    ld = bpy.data.objects[lname].data
+    base = tuple(ld.color)
+    prev = None
+    for f_, col in TINT:
+        colm = tuple(base[i] * (1 - mix) + col[i] * mix for i in range(3))
+        if prev is not None:
+            ld.color = prev; ld.keyframe_insert("color", frame=f_ - 1)
+        ld.color = colm; ld.keyframe_insert("color", frame=f_)
+        prev = colm
+
+heat = area("heat", wb(SU - 0.03, SV - 0.03, 0.09), wb(SU, SV, 0.005), 0.05, 0.0, (1.0, 0.28, 0.06), sy=0.05)
+for f_, e_ in ((1, 0), (C["S21"] - 1, 0), (C["S21"] + 14, 9), (C["S21"] + 30, 4), (C["S21"] + 46, 10), (C["S22"] - 1, 6), (C["S22"], 0)):
+    heat.data.energy = e_ * LK; heat.data.keyframe_insert("energy", frame=f_)
+
+# case walls: camera-visible only in wide shots
+WIDE = [(1, 278), (C["S27"], C["S28"] - 1), (C["S29"], C["S35"] - 1), (C["S41"], END)]
+walls = [o for o in bpy.data.objects["case_walls"].children_recursive if o.type in ("MESH", "CURVE", "FONT")]
+keys = []
+for a, b in WIDE:
+    keys += [(a, True), (b + 1, False)]
+keys = [(1, any(a <= 1 <= b for a, b in WIDE))] + [k for k in keys if 1 < k[0] <= END]
+for o in walls:
+    for f_, vis in keys:
+        for attr in ("visible_camera", "visible_glossy", "visible_diffuse"):
+            setattr(o, attr, vis)
+            o.keyframe_insert(attr, frame=f_)
+
+# ------------------------------------------------------------------ CAMERAS (one move per shot)
+def orb(a, r, h, c=HC):
+    a = math.radians(a)
+    return Vector(c) + Vector((r * math.cos(a), r * math.sin(a), h))
+
+
+def rl(x, y, z):
+    return L2W((x, y, z))
+
+
+def V(x, y, z):
+    return Vector((x, y, z))
+
+
+def shot(name, pos, look, focus=None, lens=50, fstop=5.6, roll=(0.0, 0.0), k=0.5, lens2=None, fstops=None):
+    cam = camera("CAM_" + name, (0, 0, 0), (0, 0, 1), lens=lens, fstop=fstop)
+    path_keys(cam, C[name], NEXT[name] - 1, pos=pos, look=look, focus=focus, roll=roll, k=k,
+              lens=(lens, lens2) if lens2 else None, fstops=fstops)
+    mk = sc.timeline_markers.new("CAM_" + name, frame=C[name])
+    mk.camera = cam
+
+
+HX = HC + V(0, 0.10, 0.0)
+shot("S01", [orb(97, 1.22, -0.04), orb(105, 1.15, 0.05), orb(113, 1.02, 0.12)], [HX, HC + V(0, 0.03, 0.02)], lens=35, fstop=7.1, k=0.6)
+shot("S03", [orb(113, 1.02, 0.12), orb(108, 0.84, 0.10)], [HC + V(0, 0.03, 0.02)], lens=38, fstop=7.1, k=0.4)
+shot("S04", [wb(0, 0, 0.68), wb(0, 0, 0.60)], [wb(0, 0, 0)], lens=35, fstop=8.0, roll=(8.0, 0.0), k=0.4)
+shot("S05", [wb(-0.10, -0.10, 0.035), wb(0.0, -0.02, 0.03), wb(0.09, 0.05, 0.035)],
+     [wb(0.0, 0.02, 0.0), wb(0.08, 0.06, 0.0), wb(0.13, 0.09, 0.0)], lens=45, fstop=3.5, k=0.2)
+shot("S06", [wb(-0.30, -0.28, 0.30), wb(-0.26, -0.32, 0.26)], [wb(0.01, 0, 0)], lens=40, fstop=7.1, k=0.3)
+_c = wb(SU, SV, TOP + 0.075)
+shot("S07", [orb(62, 0.17, 0.03, _c), orb(90, 0.155, 0.0, _c), orb(118, 0.17, -0.03, _c)], [_c], lens=70, fstop=6.3, k=0.2)
+shot("S08", [wb(SU - 0.17, SV - 0.11, 0.05), wb(SU - 0.14, SV - 0.10, 0.15)], [wb(SU, SV, 0.0)], lens=50, fstop=5.6, k=0.5)
+shot("S09", [wb(SU - 0.075, SV + 0.055, 0.08), wb(SU - 0.062, SV + 0.047, 0.066)], [wb(SU - 0.017, SV + 0.017, 0.012)],
+     focus=[wb(SU - 0.0195, SV + 0.0195, 0.018), wb(SU - 0.0195, SV + 0.0195, 0.004)], lens=90, fstop=7.1, k=0.5)
+shot("S10", [wb(SU - 0.19, SV - 0.05, 0.022), wb(SU - 0.17, SV - 0.03, 0.026)], [wb(SU, SV, 0.014)], lens=60, fstop=5.6, k=0.4)
+shot("S11", [wb(SU, SV, 0.27), wb(SU, SV, 0.21)], [wb(SU, SV, 0)], lens=60, fstop=8.0, roll=(-6.0, 0.0), k=0.3)
+shot("S12", [wb(SU + 0.02, SV - 0.17, 0.05), wb(SU - 0.01, SV - 0.16, 0.055)], [wb(SU, SV, 0.008)], lens=55, fstop=5.6, k=0.4)
+shot("S13", [wb(DIMM_U - 0.17, DV - 0.22, 0.17), wb(DIMM_U + 0.07, DV - 0.21, 0.18)], [wb(DIMM_U, DV - 0.02, 0.10)], lens=50, fstop=5.6, k=0.2)
+shot("S14", [wb(DIMM_U - 0.03, DV - 0.21, 0.034), wb(DIMM_U, DV - 0.18, 0.03)], [wb(DIMM_U, DIMM_V[slot0], 0.014)], lens=85, fstop=6.3, k=0.4)
+shot("S15", [wb(DIMM_U - 0.14, DV - 0.13, 0.07), wb(DIMM_U + 0.10, DV - 0.12, 0.08)],
+     [wb(DIMM_U - 0.05, DIMM_V[slot0], 0.015), wb(DIMM_U + 0.06, DIMM_V[slot0], 0.015)], lens=60, fstop=5.6, k=0.2)
+shot("S16", [wb(DIMM_U, DV, 0.31), wb(DIMM_U, DV, 0.25)], [wb(DIMM_U, DV, 0)], lens=50, fstop=7.1, roll=(0.0, 10.0), k=0.4)
+_c = L2W(SSD_SEAT + Vector((0, -0.04, 0.07)))
+shot("S17", [orb(68, 0.21, 0.03, _c), orb(100, 0.19, 0.0, _c)], [_c], lens=70, fstop=6.3, k=0.2)
+shot("S18", [wb(-0.022, -0.02, 0.44), wb(-0.022, -0.02, 0.38)], [wb(-0.022, -0.02, 0.085)], lens=85, fstop=6.3, k=0.3)
+shot("S19", [wb(M2[0] - 0.16, M2[1] - 0.10, 0.03), wb(M2[0] - 0.14, M2[1] - 0.08, 0.036)], [wb(M2[0], M2[1] - 0.03, 0.008)], lens=60, fstop=5.6, k=0.4)
+shot("S20", [wb(M2[0] + 0.005, M2[1] - 0.04, 0.24), wb(M2[0] + 0.002, M2[1] - 0.04, 0.17)], [wb(M2[0], M2[1] - 0.04, 0.0)],
+     focus=[wb(M2[0], M2[1] - 0.04, 0.004)], roll=(25.0, 0.0), k=0.6)
+shot("S21", [wb(SU - 0.10, SV - 0.12, 0.10), wb(SU - 0.08, SV - 0.10, 0.085)], [wb(SU, SV, 0.005)], lens=70, fstop=5.6, k=0.3)
+shot("S22", [wb(SU - 0.085, SV - 0.035, 0.036), wb(SU - 0.07, SV - 0.025, 0.031)], [wb(SU, SV - 0.006, 0.009)], lens=85, fstop=7.1, k=0.4)
+shot("S23", [wb(SU - 0.14, SV - 0.11, 0.045), wb(SU - 0.11, SV - 0.13, 0.06)], [wb(SU, SV, 0.172)], lens=50, fstop=6.3, k=0.4)
+shot("S24", [wb(SU - 0.25, SV - 0.12, 0.04), wb(SU - 0.21, SV - 0.06, 0.035)], [wb(SU, SV, 0.085), wb(SU, SV + 0.01, 0.075)],
+     focus=[wb(SU, SV, 0.12), wb(SU, SV, 0.09)], lens=32, fstops=(5.6, 7.1), k=0.5)
+shot("S27", [orb(112, 0.80, 0.08), orb(104, 1.0, 0.12)], [HC + V(0, 0.03, 0.0)], lens=35, fstop=7.1, k=0.4)
+shot("S28", [wb(0.17, -0.17, 0.05), wb(0.13, -0.03, 0.045)], [wb(0.145, -0.10, 0.0), wb(0.145, 0.0, 0.0)], lens=70, fstop=4.0, k=0.2)
+shot("S29", [orb(128, 0.95, 0.10), orb(120, 0.88, 0.06)], [HC + V(0, 0.08, 0.0), HC + V(0, 0.03, 0.0)], lens=40, fstop=7.1, k=0.5)
+_p = L2W(PSU0 + Vector((0, 0, 0.30)))
+shot("S30", [orb(72, 0.44, 0.07, _p), orb(104, 0.42, 0.02, _p)], [_p], lens=50, fstop=6.3, k=0.2)
+_p0 = L2W(PSU0)
+shot("S31", [_p0 + V(-0.36, 0.86, 0.14), _p0 + V(-0.26, 0.74, 0.06)], [L2W(PSU0 + Vector((0, 0, 0.14))), L2W(PSU0 + Vector((0, 0, 0.06)))], lens=40, fstop=6.3, k=0.5)
+shot("S32", [_p0 + V(0.06, 0.58, 0.035), _p0 + V(0.02, 0.44, 0.02)], [L2W(PSU0 + Vector((0, -0.01, 0.075)))], lens=70, fstop=6.3, k=0.3)
+_g = L2W(GF + Vector((-0.02, -0.15, 0.06)))
+shot("S33", [_g + V(-0.16, 0.46, -0.20), _g + V(-0.05, 0.50, 0.02)], [_g], lens=40, fstop=6.3, k=0.5)
+shot("S34", [_g + V(0.05, 0.42, -0.40), _g + V(0.0, 0.46, -0.36)], [_g + V(0, 0, -0.03)], lens=45, fstop=7.1, k=0.3)
+shot("S35", [wb(PCIE_U - 0.11, 0.05, 0.36), wb(PCIE_U - 0.09, 0.0, 0.42)], [wb(PCIE_U, 0.06, 0.02), wb(PCIE_U + 0.02, 0.03, 0.03)],
+     focus=[wb(PCIE_U, 0.06, 0.04), wb(PCIE_U, 0.05, 0.05)], lens=65, lens2=50, fstops=(4.5, 6.3), k=0.6)
+shot("S36", [wb(PCIE_U - 0.11, 0.0, 0.31), wb(PCIE_U - 0.085, 0.02, 0.27)], [wb(PCIE_U - 0.012, 0.126, 0.125)], lens=75, fstop=5.6, k=0.4)
+shot("S37", [wb(ATX24[0] - 0.10, ATX24[1] - 0.14, 0.13), wb(ATX24[0] - 0.06, ATX24[1] - 0.12, 0.10)], [wb(ATX24[0] + 0.01, ATX24[1] - 0.02, 0.012)], lens=50, fstop=5.6, k=0.3)
+shot("S38", [wb(0.21, 0.25, 0.17), wb(0.20, 0.22, 0.14)], [wb(EPS[0], EPS[1], 0.02)], lens=60, fstop=5.6, k=0.3)
+shot("S39", [wb(PCIE_U - 0.22, -0.19, 0.32), wb(PCIE_U - 0.16, -0.15, 0.30)], [wb(PCIE_U - 0.03, -0.03, 0.15)], lens=50, fstop=5.6, k=0.4)
+shot("S40", [wb(PCIE_U + 0.075, -0.125, 0.20), wb(PCIE_U + 0.06, -0.10, 0.19)], [wb(PCIE_U, -0.029, 0.145)], lens=85, fstop=5.6, k=0.4)
+shot("S41", [rl(0.12, 0.82, 0.32), rl(0.09, 0.72, 0.27)], [rl(0.07, 0.22, 0.04)], lens=45, fstop=6.3, k=0.4)
+shot("S42", [orb(100, 0.72, 0.02), orb(106, 0.64, 0.06)], [HC + V(0, 0.03, 0.0)], lens=40, fstop=7.1, k=0.4)
+shot("S43", [orb(106, 0.64, 0.06), orb(112, 0.90, 0.12), orb(118, 1.05, 0.16)], [HC + V(0, 0.03, 0.02)], lens=36, fstop=7.1, k=0.5)
+
+exec(compile(SRC[iR:], "pilot002_render", "exec"), g)
+
+if MODE == "sheet":      # QC: one still per listed frame, cameras follow the timeline markers
+    sc.render.image_settings.file_format = "JPEG"
+    sc.render.image_settings.quality = 88
+    for f in (int(x) for x in os.environ["SHEET"].split(",")):
+        sc.frame_set(f)
+        sc.render.filepath = os.path.join(OUT, f"q_{f:04d}.jpg")
+        bpy.ops.render.render(write_still=True)
+    print("DONE sheet", flush=True)
