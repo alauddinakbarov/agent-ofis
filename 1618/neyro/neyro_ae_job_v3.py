@@ -1,0 +1,146 @@
+# 1618 Frames: NEYRO Buds AE montaj v3 (quti + ochilish + 12 detal yozuvi + yakuniy karta/CTA) + ovoz.
+# Faqat AGENT_OUT va ~/AgentOfis/1618/neyro ga yozadi. Bepul, nashr qilmaydi.
+import os, subprocess, glob, json
+H = os.path.expanduser('~'); OUT = os.path.abspath(os.environ.get('AGENT_OUT', '.'))
+WD = H + '/AgentOfis/1618/neyro'; SEQ = WD + '/frames_v3/f0001.png'
+AEP = WD + '/neyro_montage_v3.aep'; MP4 = OUT + '/neyro_ae_v3_silent.mp4'
+APP = '/Applications/Adobe After Effects 2027'
+LOG = OUT + '/ae_neyro_v3_log.txt'; jsx = OUT + '/neyro_montage_v3.jsx'
+FF = H + '/AgentOfis/tools/bin/ffmpeg'
+n = len([p for p in glob.glob(WD + '/frames_v3/f*.png') if os.path.getsize(p) > 1000]); print('frames ok', n)
+if n < 560: raise SystemExit('kadrlar to`liq emas: %d' % n)
+LB = json.load(open(WD + '/v3/labels.json'))
+# JS literal: [ [text, side, in, out, [[t,ex,ey],...]], ... ]
+rows = []
+for L in LB['labels']:
+    pts = [[round((p[0] - 1) / 25.0, 3), p[3], p[4]] for p in L['pts']]
+    rows.append([L['text'], L['side'], round((L['in'] - 1) / 25.0, 3), round((L['out'] - 1) / 25.0, 3), pts])
+DATA = json.dumps(rows, ensure_ascii=True)
+J = r'''
+var log = new File("%(LOG)s"); log.encoding = "UTF-8"; log.open("w");
+function L(s){ log.writeln(s); }
+function setp(fx, mn, v){ try { fx.property(mn).setValue(v); L("ok " + mn); } catch(e){ L("skip " + mn + " " + e); } }
+function setFont(td, names){ for (var i=0;i<names.length;i++){ try { td.font = names[i]; return names[i]; } catch(e){} } return "default"; }
+var LBL = %(DATA)s;
+try {
+  app.beginSuppressDialogs();
+  app.newProject(); try { app.project.bitsPerChannel = 16; } catch(e){}
+  var io = new ImportOptions(new File("%(SEQ)s")); io.sequence = true;
+  var ft = app.project.importFile(io); ft.mainSource.conformFrameRate = 25;
+  L("footage frames=" + Math.round(ft.duration*25));
+  var W = 1080, Hh = 1920, D = 24;
+  var c = app.project.items.addComp("NEYRO_Buds_v3", W, Hh, 1, D, 25);
+  c.layers.addSolid([0.039,0.043,0.051], "OBSIDIAN", W, Hh, 1);
+  var bg = c.layers.add(ft); bg.timeRemapEnabled = true; bg.outPoint = D;
+  var adj = c.layers.addSolid([1,1,1], "GRADE", W, Hh, 1); adj.adjustmentLayer = true;
+  var bc = adj.property("ADBE Effect Parade").addProperty("ADBE Brightness & Contrast 2");
+  setp(bc, "ADBE Brightness & Contrast 2-0001", -2); setp(bc, "ADBE Brightness & Contrast 2-0002", 10);
+  var vg = c.layers.addSolid([0,0,0], "VIGNETTE", W, Hh, 1);
+  var m = vg.property("ADBE Mask Parade").addProperty("ADBE Mask Atom");
+  var sh = new Shape(); var k = 0.5523, rx = 700, ry = 1150, cx = W/2, cy = Hh/2;
+  sh.vertices = [[cx,cy-ry],[cx+rx,cy],[cx,cy+ry],[cx-rx,cy]];
+  sh.inTangents = [[-rx*k,0],[0,-ry*k],[rx*k,0],[0,ry*k]]; sh.outTangents = [[rx*k,0],[0,ry*k],[-rx*k,0],[0,-ry*k]]; sh.closed = true;
+  m.property("ADBE Mask Shape").setValue(sh); m.inverted = true; m.property("ADBE Mask Feather").setValue([380,380]);
+  vg.property("ADBE Transform Group").property("ADBE Opacity").setValue(45);
+  var F1 = ["Unbounded-Bold","Unbounded-SemiBold","Montserrat-SemiBold","HelveticaNeue-Medium","Helvetica"];
+  var F2 = ["Inter-Medium","Inter-Regular","HelveticaNeue","Helvetica"];
+  var F3 = ["JetBrainsMono-Medium","JetBrainsMono-Regular","Menlo-Regular","Courier"];
+  var WHITE = [0.96,0.97,0.98], ION = [0,0.82,1], GREY = [0.80,0.86,0.92], DEEP = [0.02,0.16,0.27];
+  function mkText(name, s, size, track, col, fonts, just){
+    var t = c.layers.addText(s); t.name = name;
+    var p = t.property("ADBE Text Properties").property("ADBE Text Document"); var d = p.value;
+    d.resetCharStyle(); d.fontSize = size; d.tracking = track; d.fillColor = col; d.applyFill = true; d.applyStroke = false;
+    d.justification = just || ParagraphJustification.CENTER_JUSTIFY;
+    var f = setFont(d, fonts); p.setValue(d); L(name + " font=" + p.value.font);
+    return t;
+  }
+  function fade(t, t0, t1, dy){
+    var tr = t.property("ADBE Transform Group"); var op = tr.property("ADBE Opacity");
+    op.setValueAtTime(t0, 0); op.setValueAtTime(t0+0.45, 100);
+    if (t1) { op.setValueAtTime(t1-0.35, 100); op.setValueAtTime(t1, 0); }
+  }
+  function txt(name, s, size, track, col, x, y, fonts, t0, t1, just){
+    var t = mkText(name, s, size, track, col, fonts, just);
+    var pos = t.property("ADBE Transform Group").property("ADBE Position");
+    pos.setValueAtTime(t0, [x, y+24]); pos.setValueAtTime(t0+0.6, [x, y]);
+    fade(t, t0, t1); return t;
+  }
+  // ---- hook (0.3 - 3.9 s) ----
+  var hk0 = txt("HOOK_TAG", "NEYRO BUDS", 30, 600, ION, 540, 300, F3, 0.3, 3.9);
+  var hk1 = txt("HOOK", "Ichida nima bor?", 78, 0, WHITE, 540, 400, F1, 0.5, 3.9);
+  // ---- section tag during exploded view ----
+  txt("SEC", "ICHKI TUZILISH \u00B7 12 DETAL", 26, 300, WHITE, 540, 1700, F3, 7.4, 15.4);
+  // ---- part labels ----
+  for (var i=0;i<LBL.length;i++){
+    var R = LBL[i]; var name = R[0], side = R[1], tin = R[2], tout = R[3], P = R[4];
+    var sgn = (side == "L") ? -1 : 1; var LEN = 120;
+    var times = [], tpos = [], lpos = [];
+    for (var j=0;j<P.length;j++){
+      times.push(P[j][0]);
+      lpos.push([P[j][1], P[j][2]]);
+      tpos.push([P[j][1] + sgn*(LEN+16), P[j][2] + 10]);
+    }
+    // leader line + dot
+    var sl = c.layers.addShape(); sl.name = "LINE_" + i;
+    var cont = sl.property("ADBE Root Vectors Group");
+    var g = cont.addProperty("ADBE Vector Group"); var gv = g.property("ADBE Vectors Group");
+    var pth = gv.addProperty("ADBE Vector Shape - Group"); var ls = new Shape();
+    ls.vertices = [[0,0],[sgn*LEN,0]]; ls.inTangents = [[0,0],[0,0]]; ls.outTangents = [[0,0],[0,0]]; ls.closed = false;
+    pth.property("ADBE Vector Shape").setValue(ls);
+    var st = gv.addProperty("ADBE Vector Graphic - Stroke"); st.property("ADBE Vector Stroke Color").setValue(WHITE); st.property("ADBE Vector Stroke Width").setValue(2.2);
+    var tm = gv.addProperty("ADBE Vector Filter - Trim"); var te = tm.property("ADBE Vector Trim End");
+    te.setValueAtTime(tin, 0); te.setValueAtTime(tin+0.4, 100);
+    var g2 = cont.addProperty("ADBE Vector Group"); var gv2 = g2.property("ADBE Vectors Group");
+    var el = gv2.addProperty("ADBE Vector Shape - Ellipse"); el.property("ADBE Vector Ellipse Size").setValue([11,11]);
+    var fl = gv2.addProperty("ADBE Vector Graphic - Fill"); fl.property("ADBE Vector Fill Color").setValue(ION);
+    var spos = sl.property("ADBE Transform Group").property("ADBE Position"); spos.setValuesAtTimes(times, lpos);
+    var sop = sl.property("ADBE Transform Group").property("ADBE Opacity");
+    sop.setValueAtTime(tin, 0); sop.setValueAtTime(tin+0.15, 100); sop.setValueAtTime(tout-0.3, 100); sop.setValueAtTime(tout, 0);
+    // text
+    var t = mkText("LBL_" + i, name, 34, 20, WHITE, F2, side=="L" ? ParagraphJustification.RIGHT_JUSTIFY : ParagraphJustification.LEFT_JUSTIFY);
+    var tp = t.property("ADBE Transform Group").property("ADBE Position"); tp.setValuesAtTimes(times, tpos);
+    var top_ = t.property("ADBE Transform Group").property("ADBE Opacity");
+    top_.setValueAtTime(tin+0.2, 0); top_.setValueAtTime(tin+0.6, 100); top_.setValueAtTime(tout-0.3, 100); top_.setValueAtTime(tout, 0);
+    // soft shadow for legibility
+    var ds = t.property("ADBE Effect Parade").addProperty("ADBE Drop Shadow");
+    setp(ds, "ADBE Drop Shadow-0001", DEEP); setp(ds, "ADBE Drop Shadow-0002", 140); setp(ds, "ADBE Drop Shadow-0004", 2); setp(ds, "ADBE Drop Shadow-0005", 10);
+  }
+  L("labels " + LBL.length);
+  // ---- end card ----
+  var dim = c.layers.addSolid([0.039,0.043,0.051], "ENDCARD_DIM", W, Hh, 1);
+  var dop = dim.property("ADBE Transform Group").property("ADBE Opacity"); dop.setValueAtTime(20.6, 0); dop.setValueAtTime(21.4, 72);
+  txt("NEYRO", "NEYRO", 150, 420, WHITE, 540, 760, F1, 21.0);
+  txt("SUB", "BUDS", 40, 900, ION, 540, 840, F2, 21.2);
+  txt("CTA1", "Sizga ham shunday video kerak bo\u2018lsa,", 40, 20, WHITE, 540, 1320, F2, 21.6);
+  txt("CTA2", "Direct\u2019ga murojaat qiling", 40, 20, ION, 540, 1378, F2, 21.7);
+  txt("STUDIO", "1618 FRAMES", 24, 500, GREY, 540, 1640, F2, 21.9);
+  app.project.save(new File("%(AEP)s")); L("saved aep");
+  var rq = app.project.renderQueue.items.add(c);
+  var om = rq.outputModule(1); var t = om.templates; var pick = null;
+  for (var i=0;i<t.length;i++){ if (/H\.264/.test(t[i]) && /40/.test(t[i])) { pick = t[i]; break; } }
+  if (!pick) for (var i=0;i<t.length;i++){ if (/H\.264/.test(t[i])) { pick = t[i]; break; } }
+  L("template=" + pick); if (pick) om.applyTemplate(pick);
+  om.file = new File("%(MP4)s");
+  app.project.renderQueue.render(); L("render status=" + rq.status);
+  app.project.close(CloseOptions.DO_NOT_SAVE_CHANGES);
+  app.endSuppressDialogs(false);
+} catch (e) { L("ERROR " + e.toString() + " line " + e.line); try { app.project.close(CloseOptions.DO_NOT_SAVE_CHANGES); } catch(x){} }
+log.close();
+''' % dict(LOG=LOG, SEQ=SEQ, AEP=AEP, MP4=MP4, DATA=DATA)
+open(jsx, 'w', encoding='utf-8').write(J)
+p = subprocess.run(['osascript', '-e', 'with timeout of 3000 seconds', '-e', 'tell application "%s/Adobe After Effects 2027.app" to DoScriptFile "%s"' % (APP, jsx), '-e', 'end timeout'], capture_output=True, text=True, timeout=3100)
+print('osascript', p.returncode, p.stdout[-500:], p.stderr[-800:])
+print(open(LOG).read()[-3000:] if os.path.exists(LOG) else 'NO LOG')
+if not os.path.exists(MP4): raise SystemExit('mp4 yo`q')
+AUD = WD + '/neyro_mix_v3.m4a'
+subprocess.run(['curl', '-sSL', '-o', AUD, 'https://raw.githubusercontent.com/alauddinakbarov/agent-ofis/c1257b7/media/neyro-mix-v3.m4a'], check=True)
+print('audio bytes', os.path.getsize(AUD))
+FIN = WD + '/neyro_buds_final_v3.mp4'
+subprocess.run([FF, '-y', '-v', 'error', '-i', MP4, '-i', AUD, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', FIN], check=True)
+IG = OUT + '/neyro_buds_v3_ig_9x16.mp4'
+subprocess.run([FF, '-y', '-v', 'error', '-i', FIN, '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-b:v', '3.4M', '-maxrate', '4.5M', '-bufsize', '8M', '-pix_fmt', 'yuv420p', '-r', '25', '-g', '50', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', IG], check=True)
+subprocess.run([FF, '-y', '-v', 'error', '-i', FIN, '-vf', 'select=not(mod(n\\,40)),scale=216:-1,tile=5x3', '-frames:v', '1', '-q:v', '3', OUT + '/neyro_v3_kadrlar.jpg'], check=True)
+for ss, nm in [('13.8', 'labels'), ('23.0', 'endcard'), ('2.0', 'hook')]:
+    subprocess.run([FF, '-y', '-v', 'error', '-ss', ss, '-i', FIN, '-frames:v', '1', '-q:v', '3', '-vf', 'scale=540:-1', OUT + '/neyro_v3_%s.jpg' % nm], check=True)
+os.remove(MP4)
+r = subprocess.run([FF.replace('ffmpeg', 'ffprobe'), '-v', 'error', '-show_entries', 'stream=codec_type,width,height,duration:format=size', '-of', 'csv', IG], capture_output=True, text=True); print(r.stdout, r.stderr[-300:])
