@@ -631,6 +631,51 @@ for o in walls:
             setattr(o, attr, vis)
             o.keyframe_insert(attr, frame=f_)
 
+# ------------------------------------------------------------------ real-hardware look (owner reference images, 2026-12-19)
+def _bsdf(name):
+    return bpy.data.materials[name].node_tree.nodes["Principled BSDF"].inputs
+
+
+for _mn, _col, _ro, _me in (("gunmetal", (0.022, 0.023, 0.026), 0.42, 0.55), ("dark_alu", (0.016, 0.017, 0.019), 0.5, 0.45),
+                            ("ram_heat", (0.02, 0.021, 0.024), 0.4, 0.55), ("socket_plastic", (0.012, 0.012, 0.012), 0.45, 0.0),
+                            ("grey_plastic", (0.035, 0.036, 0.04), 0.4, 0.0), ("choke", (0.05, 0.05, 0.055), 0.5, 0.3)):
+    _i = _bsdf(_mn)
+    _i["Base Color"].default_value = (*_col, 1); _i["Roughness"].default_value = _ro; _i["Metallic"].default_value = _me
+for _n in bpy.data.materials["pcb_top"].node_tree.nodes:      # black solder mask, traces only just visible
+    if _n.type == "MIX" and _n.data_type == "RGBA" and tuple(round(x, 3) for x in _n.inputs[7].default_value[:3]) == (0.03, 0.034, 0.036):
+        _n.inputs[6].default_value = (0.006, 0.0065, 0.007, 1); _n.inputs[7].default_value = (0.013, 0.014, 0.015, 1)
+    if _n.type == "BUMP":
+        _n.inputs["Strength"].default_value = 0.15
+for _o in bpy.data.objects:                                    # AM5 board: no Intel chipset name
+    if _o.type == "FONT" and "Z890" in _o.data.body:
+        _o.data.body = _o.data.body.replace("VELTRON  Z890  PRO", "VELTRON  AM5  PRO").replace("Z890", "VELTRON")
+        if _o.data.body == "VELTRON":
+            _o.data.size = 0.0048
+text("AM5", (SOCK[0] + 0.0305, SOCK[1], TOP + 0.00125), 0.0034, M["steel_dark"], rot=RZ, extrude=0.00001, parent=mb, font=FONT_MED)
+text("DDR5", (DIMM_U + DIMM_LEN / 2 + 0.012, DIMM_V[0] + 0.012, TOP + 0.00006), 0.0036, M["silk"], rot=RZ, extrude=0, parent=mb)
+# power supply: black label with white print, like a real unit
+M["psu_label"] = mat("psu_label", (0.012, 0.012, 0.013), 0.5)
+for _o in _O["psu"].children_recursive:
+    if _o.name.startswith("psu_label"):
+        _o.data.materials.clear(); _o.data.materials.append(M["psu_label"])
+    elif _o.type == "FONT":
+        _o.data.materials.clear(); _o.data.materials.append(M["silk"])
+for _x in (0.012, -0.0065, -0.0165, -0.0315):
+    box("psu_label_rule", (0.0003, 0.086, 0.0002), (_x, 0, 0.0755), M["silk"], 0, parent=_O["psu"])
+for _n in [n for m_ in ("socket_pins", "cpu_lands") for n in bpy.data.materials[m_].node_tree.nodes]:   # dull gold on black, not a white tile
+    if _n.type == "MIX":
+        _n.inputs[6].default_value = (0.008, 0.008, 0.008, 1); _n.inputs[7].default_value = (0.42, 0.30, 0.12, 1)
+    if _n.type == "MAP_RANGE" and abs(_n.inputs["To Max"].default_value - 0.2) < 1e-4:
+        _n.inputs["To Max"].default_value = 0.42
+# exposure: the board close-ups were lit too hot (black parts read grey, metal blew out to white)
+EXPB = float(os.environ.get("EXPB", "-1.5"))
+for f_, e_ in ((1, 0.0), (C["S04"], EXPB), (C["S27"], 0.0)):
+    sc.view_settings.exposure = e_; sc.view_settings.keyframe_insert("exposure", frame=f_)
+for fc in anim_utils.action_get_channelbag_for_slot(sc.animation_data.action, sc.animation_data.action_slot).fcurves:
+    if fc.data_path == "view_settings.exposure":
+        for kp in fc.keyframe_points:
+            kp.interpolation = "CONSTANT"
+
 # ------------------------------------------------------------------ CAMERAS (one move per shot)
 def orb(a, r, h, c=HC):
     a = math.radians(a)
