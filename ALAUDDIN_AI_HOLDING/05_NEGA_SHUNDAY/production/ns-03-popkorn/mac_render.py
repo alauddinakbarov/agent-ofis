@@ -41,7 +41,7 @@ else:
         k = s['shot']
         if want and k not in want: continue
         d = W + '/renders/' + k
-        if os.path.isdir(d) and len([f for f in os.listdir(d) if f.endswith('.png')]) >= s['frames']:
+        if not os.environ.get('NS_FORCE') and os.path.isdir(d) and len([f for f in os.listdir(d) if f.endswith('.png')]) >= s['frames']:
             print(k, 'bor'); continue
         run([k, W + '/renders', 'full'])
     # kontakt varag'i (ffmpeg; Mac python'da PIL yo'q): har tayyor kadrning o'rta kadri

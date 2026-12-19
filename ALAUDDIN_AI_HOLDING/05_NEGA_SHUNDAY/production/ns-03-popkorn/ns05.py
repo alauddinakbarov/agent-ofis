@@ -344,12 +344,16 @@ def ease_io(x):
     x = min(max(x, 0.0), 1.0); return 0.5 - 0.5 * math.cos(math.pi * x)
 
 # ---------- materiallar ----------
-def kernel_mat(name="kernel", glow=None):
+def kernel_mat(name="kernel", glow=None, offset=None):
     """Popkorn doni: yaltiroq qattiq qobiq, tepasi och sariq, uchi to'q sariq-jigarrang, yarim shaffof (SSS)."""
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; p = P(m)
-    tc = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"], sp.inputs[0])
+    tc = nt.nodes.new("ShaderNodeTexCoord"); co = tc.outputs["Object"]
+    if offset is not None:  # mesh siljitilgan bo'lsa (gulbarglar), rang butun don koordinatasida qolsin
+        va = nt.nodes.new("ShaderNodeVectorMath"); va.operation = "ADD"; va.inputs[1].default_value = tuple(offset)
+        nt.links.new(co, va.inputs[0]); co = va.outputs[0]
+    sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(co, sp.inputs[0])
     nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0
-    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    nt.links.new(co, nz.inputs["Vector"])
     add_ = nt.nodes.new("ShaderNodeMath"); add_.operation = "MULTIPLY_ADD"; add_.inputs[1].default_value = 0.25
     nt.links.new(nz.outputs["Fac"], add_.inputs[0]); nt.links.new(sp.outputs[2], add_.inputs[2])
     ramp = nt.nodes.new("ShaderNodeValToRGB"); cr = ramp.color_ramp
@@ -697,7 +701,7 @@ def petals(seed, f0, f1, cname="obj", m=None, hinge_z=-0.45, n=4, open_deg=150):
         mid = (lo + hi) / 2; hp = Vector((0.55 * math.cos(mid), 0.55 * 0.74 * math.sin(mid), hinge_z * 1.12))
         piv = empty("petpiv", hp, cname=cname); piv["ease"] = 1
         for v in bm.verts: v.co -= hp
-        o = new_obj("petal", bm, m, cname, smooth=True); o.parent = piv; o.modifiers.new("s", "SOLIDIFY").thickness = HULL_T
+        o = new_obj("petal", bm, kernel_mat("petal%d" % k, offset=hp) if m is None or m.name.startswith("petal") else m, cname, smooth=True); o.parent = piv; o.modifiers.new("s", "SOLIDIFY").thickness = HULL_T
         axis = Vector((-math.sin(mid), math.cos(mid), 0))
         q1 = Quaternion(axis, math.radians(open_deg * random.uniform(0.85, 1.1)))
         piv.rotation_mode = "QUATERNION"
@@ -714,7 +718,7 @@ def burst(f_crack, f_full, seed=1, fseed=3, center=(0, 0, 0)):
     key(root, "location", 1, (center[0], center[1], zl)); key(root, "location", max(1, f_crack), (center[0], center[1], zl))
     key(root, "location", max(2, f_full), (center[0], center[1], zf))
     k = kernel(seed=seed); k.parent = root
-    keyvis(k, 1, f_crack + 2)
+    k.hide_render = True; k.hide_viewport = True  # gulbarglar + taglik butun donni yopadi; ustma-ust bo'lsa z-fighting (dog'li jigarrang)
     crack_line(seed, max(1, f_crack - 10), f_crack + 1).parent = root
     for o in petals(seed, f_crack + 1, f_full): o.parent = root
     fl = flake_mesh(fseed, loc=(0, 0, 0.1), grow=(f_crack + 1, f_full), name="burstfl"); fl.parent = root; fl["ease"] = 1
@@ -1086,7 +1090,7 @@ anchors()
 if MODE != "anchors":
     if MODE in ("full", "draft"):
         d = os.path.join(OUT, SHOT); os.makedirs(d, exist_ok=True)
-        sc.render.use_overwrite = False; sc.render.use_placeholder = False  # navbat vaqti tugasa, keyingi ish qolgan kadrdan davom etadi
+        sc.render.use_overwrite = bool(os.environ.get("NS_FORCE")); sc.render.use_placeholder = False  # navbat vaqti tugasa, keyingi ish qolgan kadrdan davom etadi
         sc.render.filepath = os.path.join(d, "f_"); bpy.ops.render.render(animation=True)
     else:
         frames = [FR // 2] if MODE == "still" else [1, FR // 2, FR]

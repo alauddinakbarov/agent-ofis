@@ -73,12 +73,12 @@ LABELS = [
     ("S10", "g1", "01", "havo · 1 bar", (230, 560), 4, INK),
     ("S10", "g10", "02", "don ichi · ~10 bar", (860, 560), 18, RED),
     ("S11", "c", "01", "yoriq", (800, 1180), 8, RED),
-    ("S13", "k", "01", "don · R ≈ 3,1 mm", (250, 600), 4, INK),
-    ("S13", "fl", "02", "popkorn · R ≈ 6,5 mm", (830, 600), 12, RED),
+    ("S13", "k", "01", "don · R ≈ 3,1 mm", (230, 520), 4, INK),
+    ("S13", "fl", "02", "popkorn · R ≈ 6,5 mm", (850, 680), 12, RED),
     ("S14a", "k", "01", "don: zich", (300, 1160), 4, INK),
-    ("S14a", "fl", "02", "ko'pik: 8× siyrak", (820, 1160), 12, RED),
+    ("S14a", "fl", "02", "ko'pik: 8× siyrak", (840, 1060), 12, RED),
     ("S14b", "k", "01", "don · ~172 mg", (280, 1160), 4, INK),
-    ("S14b", "fl", "02", "popkorn · ~165 mg", (800, 1160), 10, RED),
+    ("S14b", "fl", "02", "popkorn · ~165 mg", (820, 1060), 10, RED),
     ("S16", "fl", "01", "bug' chiqadi", (800, 600), 6, INK),
     ("S17", "leg", "01", "kraxmal «oyog'i»", (820, 1180), 6, RED),
     ("S18", "leg", "02", "tovaga bosiladi", (820, 1180), 6, RED),
@@ -102,7 +102,7 @@ def wave(k, d0, pts, col, n=12, width=4, d1=None):
 
 # harorat va bosim hisoblagichlari
 counter("S7", 2, [540, 1120], 120, INK, 20, 100, 0, " °C", 28)
-counter("S9a", 2, [540, 1120], 150, RED, 100, 180, 0, " °C", 30)
+counter("S9a", 2, [330, 1120], 150, RED, 100, 180, 0, "°C", 30)
 counter("S9b", 2, [540, 640], 150, RED, 1, 10, 0, " bar", 30); text("S9b", 6, "DON ICHIDAGI BOSIM", "S", 46, INK, [540, 700])
 text("S10", 30, "10× ko'p", "B", 80, RED, [540, 1200], box=RED)
 text("S13", 30, "2× katta", "B", 80, RED, [540, 1160], box=RED)
@@ -120,12 +120,12 @@ def popwave(xs):
     pts = []
     for i in range(121):
         x = X0 + (X1 - X0) * i / 120; t = (x - xs) / 60.0
-        a = 0 if x < xs else 130 * _m.exp(-max(t, 0) * 1.1) * abs(_m.sin(i * 1.9))
+        a = 0 if x < xs else 85 * _m.exp(-max(t, 0) * 1.1) * abs(_m.sin(i * 1.9))
         pts.append([x, YB - a * (1 if i % 2 else -1)])
     return pts
 wave("S21a", 4, flat, INK2, n=10); wave("S21b", 2, popwave(440), RED, n=24); text("S21b", 20, "«pop»", "B", 72, RED, [690, 960])
 wave("S22", 2, popwave(620), RED, n=30)
-text("S22", 2, "0 ms · yoriq", "M", 34, INK, [260, 1260], just="C"); text("S22", 30, "6 ms · «pop»", "M", 34, RED, [640, 1260], just="C")
+text("S22", 2, "0 ms · yoriq", "M", 34, INK, [260, 1020], just="C"); text("S22", 30, "6 ms · «pop»", "M", 34, RED, [700, 1020], just="C")
 text("S25b", 8, "?", "B", 220, RED, [540, 760])
 text("S26", 12, "NEGA SHUNDAY?", "B", 120, INK, [540, 1520])
 text("S26", 18, "Javobingizni izohda yozing", "S", 48, RED, [540, 1590])
