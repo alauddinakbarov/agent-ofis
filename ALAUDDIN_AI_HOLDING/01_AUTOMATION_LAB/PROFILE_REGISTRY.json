@@ -1,0 +1,276 @@
+{
+ "version": 1,
+ "project_id": "automation-lab",
+ "updated": "2026-12-15",
+ "run_id": "lab-20261215-integration-audit",
+ "legend": {
+  "working": "shu auditda dalil bor",
+  "risk": "ishlaydi, lekin xavf/kamchilik bor",
+  "broken": "ishlamaydi",
+  "off": "o'chiq/publish qilinmagan",
+  "untested": "tekshirilmadi",
+  "missing": "yo'q"
+ },
+ "isolation": "Faqat shu loyiha brend kartasi (brand/brand-card.md) va fayllari. Boshqa loyiha uchun ish qilinsa, o'sha loyihaning kartasini TEMUR uzatadi.",
+ "agents": [
+  {
+   "id": "temur",
+   "name": "TEMUR (n8n)",
+   "where": "n8n 0KuWuNEMdH802MVz",
+   "does": "Topshiriqni bo'limlarga taqsimlaydi",
+   "uses_skills": [],
+   "uses_programs": [
+    "Claude Opus 5.5 (n8n)",
+    "Supabase chat xotira",
+    "Langfuse"
+   ],
+   "status": "risk",
+   "note": "Chat trigger public; draft != published; Guardrails chaqirilmaydi"
+  },
+  {
+   "id": "menejment-texnik",
+   "name": "Bo'lim: Menejment va texnik",
+   "where": "n8n VHZqokYtRwU8qrgK",
+   "does": "n8n xato nazorati, Guardrails, API/MCP integratsiyalar, Notion vazifalar",
+   "uses_skills": [],
+   "uses_programs": [
+    "n8n",
+    "Notion",
+    "Guardrails sub-workflow"
+   ],
+   "status": "untested",
+   "note": "7-dek #805 xato; Guardrails'ni chaqiradigan yagona bo'lim"
+  },
+  {
+   "id": "mac-worker",
+   "name": "Mac worker",
+   "where": "Mac ~/AgentOfis/worker.py (launchd uz.agentofis.worker, har daqiqa)",
+   "does": "mac_navbat qatorini oladi, Blender/FreeCAD/Python/Remotion ishga tushiradi, natijani Drive'ga yuklaydi",
+   "uses_skills": [],
+   "uses_programs": [
+    "Blender 5.3.0",
+    "FreeCAD 1.1.4",
+    "Python",
+    "Remotion",
+    "ffmpeg"
+   ],
+   "status": "risk",
+   "note": "Token ochiq; kod tekshiruvsiz ishga tushadi; heartbeat/retry/recovery yo'q"
+  },
+  {
+   "id": "claude-code-mac",
+   "name": "Claude Code (Mac, headless)",
+   "where": "mac_navbat python job -> scripts/holding_run.py -> ~/.local/bin/claude -p",
+   "does": "Skill va QC talab qiladigan ishlar",
+   "uses_skills": [
+    "automation-lab-engineer",
+    "quality-control"
+   ],
+   "uses_programs": [
+    "Claude Code",
+    "holding_venv Python 3.12"
+   ],
+   "status": "working",
+   "note": "#142 rc 0 (2026-12-15)"
+  },
+  {
+   "id": "claude-code-cloud",
+   "name": "Claude Code (bulut)",
+   "where": "claude.ai/code sessiyasi, repo agent-ofis",
+   "does": "Audit, kod, testlar, PR",
+   "uses_skills": [
+    "automation-lab-engineer",
+    "quality-control"
+   ],
+   "uses_programs": [
+    "n8n MCP",
+    "gh",
+    "bpy",
+    "ffmpeg"
+   ],
+   "status": "working",
+   "note": "run_all.sh ALL PASS (2026-12-15)"
+  },
+  {
+   "id": "claude-project-chat",
+   "name": "Claude Project chati",
+   "where": "claude.ai Project",
+   "does": "Reja, matn; topshiriqni holding_topshiriqlar/mac_navbat ga yozadi",
+   "uses_skills": [],
+   "uses_programs": [
+    "n8n konnektori"
+   ],
+   "status": "working",
+   "note": "Repo skill fayllarini o'qiy olmaydi: qoidalar Project Instructions'da (INTEGRATIONS/claude_projects/01_AUTOMATION_LAB.md)"
+  }
+ ],
+ "skills": [
+  {
+   "name": "automation-lab-engineer",
+   "path": "01_AUTOMATION_LAB/.claude/skills/automation-lab-engineer",
+   "tasks": [
+    "n8n audit/qurish",
+    "mac_navbat job (mac_job.py lint)",
+    "testlar"
+   ],
+   "status": "working",
+   "last_test": "2026-12-15 run_all ALL PASS; mac_job.py lint: yaxshi skript rc 0, xavfli skript LINT FAIL"
+  },
+  {
+   "name": "quality-control",
+   "path": "SHARED_SKILLS/quality-control (holding .claude/skills symlink)",
+   "tasks": [
+    "har natijadan oldin QC"
+   ],
+   "status": "working",
+   "last_test": "2026-12-15 run_all ALL PASS"
+  },
+  {
+   "name": "agent-ofis-n8n-boshqaruv",
+   "path": "claude.ai account skill",
+   "tasks": [
+    "Temur'ga brif yuborish"
+   ],
+   "status": "untested",
+   "last_test": null
+  },
+  {
+   "name": "mcp-ornatuvchi",
+   "path": "claude.ai account skill",
+   "tasks": [
+    "MCP server o'rnatish"
+   ],
+   "status": "untested",
+   "last_test": null
+  }
+ ],
+ "programs": [
+  {
+   "name": "n8n Cloud",
+   "version": "cloud",
+   "where": "akbaroff.app.n8n.cloud",
+   "status": "working",
+   "evidence": "MCP o'qish: 38 workflow, 27 credential, 4 jadval"
+  },
+  {
+   "name": "Mac navbat API",
+   "version": "workflow CaEMkNf3uzoI3pUY",
+   "where": "n8n",
+   "status": "risk",
+   "evidence": "15-dek 19 ketma-ket muvaffaqiyat"
+  },
+  {
+   "name": "Errors workflow",
+   "version": "08EL7IgI24PGAqjr",
+   "where": "n8n",
+   "status": "off",
+   "evidence": "publish yo'q, chatId placeholder, 0 dependency"
+  },
+  {
+   "name": "Guardrails",
+   "version": "TaFA2merRpIg7A1J",
+   "where": "n8n",
+   "status": "off",
+   "evidence": "publish yo'q"
+  },
+  {
+   "name": "RAG | Load documents",
+   "version": "RF8x02uhcv3GchIg",
+   "where": "n8n",
+   "status": "broken",
+   "evidence": "82/82 xato (7-10 dek)"
+  },
+  {
+   "name": "Blender",
+   "version": "5.3.0",
+   "where": "Mac /Applications",
+   "status": "working",
+   "evidence": "mac_navbat #131, probe v3"
+  },
+  {
+   "name": "FreeCAD",
+   "version": "1.1.4",
+   "where": "Mac /Applications",
+   "status": "working",
+   "evidence": "probe v3"
+  },
+  {
+   "name": "Remotion",
+   "version": "4.0.548",
+   "where": "Mac ~/AgentOfis/remotion",
+   "status": "working",
+   "evidence": "probe v3"
+  },
+  {
+   "name": "Claude Code",
+   "version": "2.1.345",
+   "where": "Mac ~/.local/bin/claude",
+   "status": "working",
+   "evidence": "#142"
+  },
+  {
+   "name": "Keyframes",
+   "version": "0.2.14 / full-visual 0.2.2",
+   "where": "Mac ~/AgentOfis/keyframes (+ ~/Desktop/skill/$ nusxa)",
+   "status": "untested",
+   "evidence": "doctor ok; ovoz kaliti yo'q"
+  },
+  {
+   "name": "DaVinci Resolve",
+   "version": "21.2.1",
+   "where": "Mac ~/Desktop",
+   "status": "untested",
+   "evidence": "Info.plist; /Applications da emas"
+  },
+  {
+   "name": "Twinmotion",
+   "version": null,
+   "where": null,
+   "status": "missing",
+   "evidence": "topilmadi"
+  },
+  {
+   "name": "OmniBridge",
+   "version": null,
+   "where": null,
+   "status": "untested",
+   "evidence": "repo, n8n, ~/Desktop, ~/AgentOfis da iz yo'q"
+  }
+ ],
+ "routing": [
+  {
+   "task": "n8n workflow audit/tuzatish",
+   "agent": "claude-code-cloud",
+   "skill": "automation-lab-engineer",
+   "program": "n8n MCP",
+   "approval": "publish/update uchun egasi"
+  },
+  {
+   "task": "Mac'da render/CAD/skript",
+   "agent": "mac-worker",
+   "skill": "automation-lab-engineer (mac_job.py lint)",
+   "program": "Blender/FreeCAD/Python",
+   "approval": "kerak emas (bepul), o'chirish taqiqlangan"
+  },
+  {
+   "task": "Skill+QC talab qiladigan ish Project chatidan",
+   "agent": "claude-code-mac",
+   "skill": "automation-lab-engineer + quality-control",
+   "program": "holding_run.py",
+   "approval": "kerak emas (obuna limiti)"
+  },
+  {
+   "task": "Ko'p bo'limli ish",
+   "agent": "temur",
+   "skill": null,
+   "program": "n8n Temur",
+   "approval": "LLM tokeni: egasi so'raganda"
+  }
+ ],
+ "known_gaps": [
+  "temur.py plan n8n topshiriqlari uchun capabilities=[] qaytaradi (n8n capability yo'q)",
+  "mac_job.py 'remotion' dasturini qabul qilmaydi, worker esa qabul qiladi",
+  "Worker mac_job.py lint'ni o'zi ishlatmaydi",
+  "holding_topshiriqlar dispetcheri yo'q"
+ ]
+}
