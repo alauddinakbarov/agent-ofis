@@ -1,8 +1,8 @@
-"""Bu nimadan yasalgan? — PC yig'ilishi, to'liq video v3 (142 s, 43 kadr) — Blender 5.3 Cycles.
+"""Bu nimadan yasalgan? — PC yig'ilishi, to'liq video v4 (146 s, 41 kadr, v4 ovoz) — Blender 5.3 Cycles.
 
 Modellar, materiallar, yorug'lik va render sozlamalari pilot002.py dan olinadi (bo'limlari exec qilinadi);
 bu faylda faqat yangi vaqt chizig'i, yangi rekvizitlar, animatsiya va kameralar.
-Env: pilot002.py bilan bir xil (MODE, RES, SAMPLES, FRAMES, CAM, FRAME, OUT, FONT). FRAMES ni doim bering (1-4290).
+Env: pilot002.py bilan bir xil (MODE, RES, SAMPLES, FRAMES, CAM, FRAME, OUT, FONT). FRAMES ni doim bering (1-4380); PORTRAIT=1 -> 9:16.
 Vaqtlar diktor_v3_davronbek.mp3 dagi pauzalardan olingan (taxminan +-0.3 s).
 """
 import os, math
@@ -41,14 +41,27 @@ def recolor(roots, src, base, rough=None, metal=None):
 
 
 _O = bpy.data.objects
-recolor([o for o in _O if o.name.startswith("ram") and o.parent and o.parent.name in ("root", "mb")], "ram_heat", (0.010, 0.150, 0.165))
-recolor([_O["cooler"]], "fan_blade", (0.78, 0.20, 0.025), 0.32)
-recolor([_O["gpu"]], "gunmetal", (0.015, 0.21, 0.09))
-recolor([_O["psu"]], "label", (0.80, 0.50, 0.06), 0.4, 0.0)
-recolor([_O["ssd"]], "steel_dark", (0.17, 0.045, 0.30))
-recolor([_O["ssd"]], "pcb_ssd", (0.004, 0.018, 0.09))
+PORTRAIT = bool(os.environ.get("PORTRAIT"))
+# real-part look (owner, 2026-12-19): colours and small print as on real hardware, no fantasy accents
+recolor([_O["psu"]], "label", (0.74, 0.74, 0.72), 0.45, 0.0)
+_pt = bpy.data.materials["pcb_top"]                      # matte black board: no grey glare in close-ups
+for _n in _pt.node_tree.nodes:
+    if _n.type == "MAP_RANGE":
+        _n.inputs["To Min"].default_value, _n.inputs["To Max"].default_value = 0.82, 0.62
+    if _n.type == "BSDF_PRINCIPLED":
+        _n.inputs["Coat Weight"].default_value = 0.0
+        _n.inputs["Specular IOR Level"].default_value = 0.28
+# video card fans: the rotor empty is tilted 90 deg, so spinning its Z euler tumbled the fan. Spin a child instead.
+_spins = []
+for _re in gpu_rots:
+    _sp = empty(_re.name.replace("rotor", "spin"), (0, 0, 0), _re)
+    for _ch in list(_re.children):
+        if _ch is not _sp:
+            _ch.parent = _sp
+    _spins.append(_sp)
+gpu_rots = _spins
 
-END = 4290
+END = 4380            # v4 voice: 145.4 s
 bpy.context.preferences.edit.keyframe_new_interpolation_type = "BEZIER"
 
 
@@ -57,7 +70,7 @@ def fr(t):
 
 
 # ------------------------------------------------------------------ shots: (name, first frame)
-CUTS = [
+CUTS3 = [
     ("S01", 1), ("S03", 173),
     ("S04", 279), ("S05", 348), ("S06", 473),
     ("S07", 565), ("S08", 675), ("S09", 832), ("S10", 906), ("S11", 979), ("S12", 1108),
@@ -70,6 +83,29 @@ CUTS = [
     ("S37", 3485), ("S38", 3616), ("S39", 3681), ("S40", 3782),
     ("S41", 3862), ("S42", 3979), ("S43", 4084),
 ]
+
+# v3 voice sentence starts (s) -> v4 voice sentence starts (s); cuts are remapped piecewise-linearly so every
+# shot still lands on its sentence without stretching anything by more than a few frames.
+ANCH = [(0.0, 0.0), (9.38, 8.91), (11.69, 11.13), (15.89, 15.02), (18.87, 18.04), (22.60, 21.65), (27.83, 26.78), (32.69, 31.64),
+        (37.04, 35.86), (38.85, 37.47), (40.40, 38.93), (43.28, 41.79), (47.96, 46.38), (50.74, 48.99), (53.40, 51.63),
+        (55.19, 53.31), (58.38, 56.60), (64.77, 63.01), (68.92, 67.06), (71.06, 69.20), (75.62, 73.86), (80.40, 78.65),
+        (83.00, 81.20), (85.40, 83.48), (91.96, 90.21), (94.28, 92.45), (97.18, 95.42), (103.73, 101.92), (106.01, 104.17),
+        (108.64, 106.79), (113.69, 111.77), (116.20, 114.14), (117.44, 115.39), (120.59, 118.52), (122.79, 120.74),
+        (126.13, 124.04), (128.76, 126.72), (129.83, 127.85), (132.72, 130.64), (133.78, 131.70), (135.07, 133.02),
+        (136.21, 134.09), (143.0, 140.9)]
+
+
+def remap(f3):
+    t = (f3 - 1) / 30.0
+    for (a0, b0), (a1, b1) in zip(ANCH, ANCH[1:]):
+        if a0 <= t <= a1:
+            return fr(b0 + (t - a0) / (a1 - a0) * (b1 - b0))
+    return f3
+
+
+CUTS = [(n, remap(f)) for n, f in CUTS3]
+CUTS = [(n, {"S01": 1, "S03": fr(7.55)}.get(n, f)) for n, f in CUTS] + [("S44", fr(139.8))]
+I1 = dict(CUTS)["S04"] - 1                         # last intro frame
 C = dict(CUTS)
 NEXT = {CUTS[i][0]: (CUTS[i + 1][1] if i + 1 < len(CUTS) else END + 1) for i in range(len(CUTS))}
 
@@ -145,9 +181,68 @@ M["film"] = mat("film", (0.10, 0.42, 1.0), 0.12, 0.0, coat=1.0)
 M["pea"] = mat("pea", (0.22, 0.52, 0.10), 0.45)
 M["gum_foil"] = mat("gum_foil", (0.78, 0.80, 0.82), 0.28, 1.0)
 M["gum_wrap"] = mat("gum_wrap", (0.10, 0.62, 0.36), 0.5)
-M["sleeve_pink"] = mat("sleeve_pink", (0.55, 0.06, 0.12), 0.55)
-M["sleeve_orange"] = mat("sleeve_orange", (0.75, 0.28, 0.03), 0.55)
-M["sleeve_green"] = mat("sleeve_green", (0.03, 0.42, 0.20), 0.55)
+M["sleeve_pink"] = M["sleeve"]
+M["sleeve_orange"] = M["sleeve"]
+M["sleeve_green"] = M["sleeve"]
+_sb = M["sleeve"].node_tree.nodes["Principled BSDF"]
+_sb.inputs["Base Color"].default_value = (0.035, 0.035, 0.038, 1)
+M["sticker"] = mat("sticker", (0.80, 0.80, 0.78), 0.5)
+M["usb_blue"] = mat("usb_blue", (0.02, 0.10, 0.55), 0.4)
+M["jack_green"] = mat("jack_green", (0.10, 0.55, 0.15), 0.4)
+M["jack_pink"] = mat("jack_pink", (0.80, 0.25, 0.35), 0.4)
+M["jack_blue"] = mat("jack_blue", (0.15, 0.35, 0.80), 0.4)
+RZ = (0, 0, -math.pi / 2)
+
+
+def pin_grid(name, parent, cx, cy, ztop, nx, ny, pitch):
+    """Connector face: square pin cavities with a gold pin in each."""
+    holes, pins = [], []
+    for i in range(nx):
+        for j in range(ny):
+            x, y = cx + (i - (nx - 1) / 2) * pitch, cy + (j - (ny - 1) / 2) * pitch
+            holes.append((x, y, ztop + 0.00005, pitch * 0.74, pitch * 0.74, 0.0003))
+            pins.append((x, y, ztop + 0.0001, pitch * 0.22, pitch * 0.22, 0.0006))
+    merged_boxes(name + "_holes", holes, M["ink"], parent)
+    merged_boxes(name + "_pins", pins, M["gold"], parent)
+
+
+# board power sockets with real pin faces and latch ridges; silkscreen names as on a real board
+pin_grid("atx24_face", mb, ATX24[0], ATX24[1], TOP + 0.0135, 12, 2, 0.0042)
+box("atx24_latch", (0.006, 0.0016, 0.006), (ATX24[0], ATX24[1] + 0.0066, TOP + 0.0095), M["black_plastic"], 0.0004, parent=mb)
+pin_grid("eps_face", mb, EPS[0], EPS[1], TOP + 0.0125, 2, 4, 0.0042)
+box("eps_latch", (0.0016, 0.006, 0.006), (EPS[0] + 0.0054, EPS[1], TOP + 0.0085), M["black_plastic"], 0.0004, parent=mb)
+pin_grid("gpu16_face", gpu, 0.0, -0.15, Hh + 0.012, 2, 6, 0.003)
+for _t, _u, _v, _sz in (("ATX_PWR1", ATX24[0], ATX24[1] + 0.012, 0.0024), ("CPU_PWR1", EPS[0] - 0.011, EPS[1], 0.0022),
+                        ("M2_1", M2[0] + 0.016, M2[1] - 0.04, 0.0022), ("PCIEX16_1", PCIE_U + 0.008, 0.02, 0.0022),
+                        ("CPU_FAN1", SOCK[0] + 0.045, SOCK[1] - 0.045, 0.002)):
+    text(_t, (_u, _v, TOP + 0.00006), _sz, M["silk"], rot=RZ, extrude=0, parent=mb, font=FONT_MED)
+for _i, _nm in enumerate(("DIMM_A1", "DIMM_A2", "DIMM_B1", "DIMM_B2")):
+    text(_nm, (DIMM_U - DIMM_LEN / 2 - 0.009, DIMM_V[_i], TOP + 0.00006), 0.0018, M["silk"], rot=RZ, extrude=0, parent=mb, font=FONT_MED)
+# rear I/O ports on the board edge: real port faces (video, USB, network, audio)
+for _i in range(6):
+    _u, _v, _z = 0.012 + _i * 0.022, 0.1302, TOP + 0.009
+    if _i == 0:
+        box("io_face_hdmi", (0.011, 0.0005, 0.0045), (_u, _v, _z), M["ink"], 0.0008, parent=mb)
+    elif _i in (1, 2, 3):
+        for _dz in (-0.003, 0.003):
+            box("io_face_usb", (0.011, 0.0005, 0.0042), (_u, _v, _z + _dz), M["ink"], 0.0003, parent=mb)
+            box("io_face_usbt", (0.0095, 0.0007, 0.0014), (_u, _v, _z + _dz - 0.0006), M["usb_blue"], 0.0002, parent=mb)
+    elif _i == 4:
+        box("io_face_lan", (0.0105, 0.0005, 0.0085), (_u, _v, _z + 0.0005), M["ink"], 0.0004, parent=mb)
+        box("io_face_lan_c", (0.008, 0.0007, 0.001), (_u, _v, _z + 0.0038), M["gold"], 0.0001, parent=mb)
+    else:
+        for _k, _m in enumerate(("jack_blue", "jack_green", "jack_pink")):
+            cyl("io_face_jack", 0.0019, 0.0007, (_u + (_k - 1) * 0.0045, _v, _z), M[_m], rot=(math.pi / 2, 0, 0), verts=24, bev=0, parent=mb)
+            cyl("io_face_jack_h", 0.0009, 0.0009, (_u + (_k - 1) * 0.0045, _v, _z), M["ink"], rot=(math.pi / 2, 0, 0), verts=16, bev=0, parent=mb)
+# SSD: black board with a white product sticker, as sold
+for _ch in ssd.children:
+    if _ch.type == "FONT":
+        _ch.data.materials.clear(); _ch.data.materials.append(M["ink"]); _ch.location.z = 0.00214
+box("ssd_sticker", (0.0195, 0.052, 0.00006), (0, -0.045, 0.00206), M["sticker"], 0.0002, parent=ssd)
+text("M.2 2280  NVMe  PCIe 5.0", (0, -0.066, 0.00214), 0.0013, M["ink"], extrude=0, parent=ssd, font=FONT_MED)
+# PSU: spec lines on the label
+for _t, _x, _sz in (("AC 100-240V ~ 50-60Hz", -0.021, 0.0030), ("+12V  70.8A  850W", -0.027, 0.0030)):
+    text(_t, (_x, 0.0, 0.0754), _sz, M["ink"], rot=RZ, extrude=0, parent=psu, font=FONT_MED)
 
 film = empty("film", (0, 0, -0.0003), cooler)
 box("film_sheet", (0.040, 0.042, 0.0004), (0, 0, 0), M["film"], 0.0001, parent=film)
@@ -170,6 +265,17 @@ cab16 = cable_bundle("cable16", [(-0.123, g16.y, 0.15), (-0.10, g16.y, 0.19), (g
                                  (g16.x, g16.y, g16.z + 0.03), (g16.x, g16.y, g16.z + 0.006)], 2, 6, 0.003, root, 0.0014)
 plug16 = empty("plug16", (g16.x, g16.y, g16.z + 0.004), root)
 box("plug16_body", (0.0065, 0.0205, 0.011), (0, 0, 0), M["black_plastic"], 0.0006, parent=plug16)
+box("plug16_clip", (0.0022, 0.006, 0.008), (-0.0042, 0, 0.001), M["black_plastic"], 0.0004, parent=plug16)
+for _o in list(bpy.data.objects["cable24"].children) + [bpy.data.objects["cable24"], bpy.data.objects["cable24_plug"]]:
+    bpy.data.objects.remove(_o, do_unlink=True)
+h24 = W(ATX24[0], ATX24[1], TOP)
+cable_bundle("cable24", [(0.16, -0.145, -0.02), (0.16, -0.145, 0.02), (0.155, -0.12, 0.06), (h24.x + 0.01, h24.y - 0.04, h24.z + 0.085),
+                         (h24.x, h24.y, h24.z + 0.06), (h24.x, h24.y, h24.z + 0.0195)], 2, 12, 0.0042, root, 0.0017)
+_p24 = empty("cable24_plug", (h24.x, h24.y, h24.z + 0.0125), root)
+box("plug24_body", (0.0515, 0.0095, 0.014), (0, 0, 0), M["black_plastic"], 0.0006, parent=_p24)
+box("plug24_clip", (0.007, 0.0022, 0.011), (0, 0.0056, 0.0025), M["black_plastic"], 0.0005, parent=_p24)
+_pe = bpy.data.objects["eps_plug"]
+box("plugeps_clip", (0.0022, 0.007, 0.010), (0.0064, 0, 0.002), M["black_plastic"], 0.0005, parent=_pe)
 cab24, cabeps = bpy.data.objects["cable24"], bpy.data.objects["cable_eps"]
 plug24, plugeps = bpy.data.objects["cable24_plug"], bpy.data.objects["eps_plug"]
 for cab, mname in ((cab24, "sleeve_pink"), (cabeps, "sleeve_orange"), (cab16, "sleeve_green")):
@@ -192,7 +298,24 @@ HV = CW_V / 2
 # rear exterior: board I/O plate and the video card's bracket with its ports
 box("rear_io_plate", (0.158, 0.0012, 0.046), (0.13, HV + 0.0012, 0.03), M["steel"], 0.0004, parent=case)
 for k_ in range(7):
-    box("rear_io_port", (0.013, 0.0016, 0.007 + 0.004 * (k_ % 2)), (0.065 + k_ * 0.02, HV + 0.0016, 0.03), M["ink"], 0.0005, parent=case)
+    u_, y_, z_ = 0.065 + k_ * 0.02, HV + 0.0018, 0.03
+    if k_ == 0:
+        for d_ in (-0.004, 0.004):
+            cyl("rear_ant", 0.0028, 0.006, (u_ + d_, HV + 0.004, z_), M["gold"], rot=(math.pi / 2, 0, 0), verts=24, parent=case)
+    elif k_ == 1:
+        box("rear_hdmi", (0.006, 0.001, 0.0145), (u_, y_, z_), M["ink"], 0.001, parent=case)
+    elif k_ in (2, 3, 4):
+        for d_ in (-0.0085, 0.0085):
+            box("rear_usb", (0.0055, 0.001, 0.0135), (u_, y_, z_ + d_), M["ink"], 0.0004, parent=case)
+            box("rear_usbt", (0.0018, 0.0013, 0.0115), (u_ - 0.001, y_, z_ + d_), M["usb_blue"], 0.0002, parent=case)
+    elif k_ == 5:
+        box("rear_lan", (0.012, 0.001, 0.015), (u_, y_, z_ + 0.008), M["ink"], 0.0005, parent=case)
+        box("rear_usb", (0.0055, 0.001, 0.0135), (u_, y_, z_ - 0.011), M["ink"], 0.0004, parent=case)
+        box("rear_usbt", (0.0018, 0.0013, 0.0115), (u_ - 0.001, y_, z_ - 0.011), M["usb_blue"], 0.0002, parent=case)
+    else:
+        for j_, m_ in enumerate(("jack_blue", "jack_green", "jack_pink")):
+            cyl("rear_jack", 0.003, 0.0016, (u_, y_, z_ + (j_ - 1) * 0.011), M[m_], rot=(math.pi / 2, 0, 0), verts=24, bev=0, parent=case)
+            cyl("rear_jack_h", 0.0016, 0.002, (u_, y_, z_ + (j_ - 1) * 0.011), M["ink"], rot=(math.pi / 2, 0, 0), verts=16, bev=0, parent=case)
 box("rear_gpu_plate", (0.038, 0.0012, 0.105), (0.012, HV + 0.0012, 0.075), M["steel"], 0.0004, parent=gpu)
 bpy.data.objects["rear_gpu_plate"].location = Vector((0.012, HV + 0.0012, 0.075)) - GPU_SEAT
 for k_ in range(4):
@@ -384,26 +507,45 @@ P(gscrew, C["S36"], GSCREW + Vector((0, 0, 0.05)), (0, 0, 0), cut=True)
 P(gscrew, C["S36"] + 26, GSCREW + Vector((0, 0, 0.004)), (0, 0, 0))
 P(gscrew, C["S36"] + 62, GSCREW, (0, 0, rad(-900)))
 
-# ---- step 9: cables grow in (S37-S40)
-def grow(cab, f0, f1):
+# ---- step 9: cables are plugged in from above (S37-S40)
+LIFT = 0.06
+
+
+def lift_key(cab):
+    """Shape key 'out': the plug end of every wire is lifted LIFT along +z, bending smoothly from the fixed far end."""
+    kbs = []
     for w in cab.children:
-        cu = w.data
-        cu.bevel_factor_end = 1.0; cu.keyframe_insert("bevel_factor_end", frame=1)
-        cu.keyframe_insert("bevel_factor_end", frame=f0 - 2)
-        cu.bevel_factor_end = 0.0; cu.keyframe_insert("bevel_factor_end", frame=f0 - 1)
-        cu.keyframe_insert("bevel_factor_end", frame=f0)
-        cu.bevel_factor_end = 1.0; cu.keyframe_insert("bevel_factor_end", frame=f1)
+        w.shape_key_add(name="Basis")
+        kb = w.shape_key_add(name="out")
+        n = len(kb.data)
+        for i in range(n):
+            t = min(1.0, max(0.0, (i / (n - 1) - 0.2) / 0.55))
+            kb.data[i].co = kb.data[i].co + Vector((0, 0, LIFT)) * (t * t * (3 - 2 * t))
+        kb.value = 0.0; kb.keyframe_insert("value", frame=1)
+        kbs.append(kb)
+    return kbs
 
 
-for cab, plug, sn, d in ((cab24, plug24, "S37", 70), (cabeps, plugeps, "S38", 46), (cab16, plug16, "S39", 78)):
-    P(cab, C[sn], CABHOME[cab.name], cut=True)
-    grow(cab, C[sn] + 4, C[sn] + d)
-    P(plug, C[sn] + d - 6, CABHOME[plug.name], cut=True)
-# 16-pin stops 5 mm short in S39, pushed fully home in S40
-GAP = Vector((0, 0, 0.005))
-P(cab16, C["S39"], CABHOME[cab16.name] + GAP); P(plug16, C["S39"] + 72, CABHOME[plug16.name] + GAP)
-P(cab16, C["S40"] + 24, CABHOME[cab16.name] + GAP); P(plug16, C["S40"] + 24, CABHOME[plug16.name] + GAP)
-P(cab16, C["S40"] + 44, CABHOME[cab16.name]); P(plug16, C["S40"] + 44, CABHOME[plug16.name])
+def plug_keys(cab, plug, kbs, keys):
+    """keys: [(frame, value)] with value 1 = fully lifted, 0 = seated."""
+    for f, v in keys:
+        for kb in kbs:
+            kb.value = v; kb.keyframe_insert("value", frame=f)
+        P(plug, f, CABHOME[plug.name] + Vector((0, 0, LIFT * v)))
+
+
+for cab, plug, sn, d in ((cab24, plug24, "S37", 80), (cabeps, plugeps, "S38", 50), (cab16, plug16, "S39", 70)):
+    c = C[sn]
+    kbs = lift_key(cab)
+    P(cab, c, CABHOME[cab.name], cut=True)
+    P(plug, c, CABHOME[plug.name] + Vector((0, 0, LIFT)), cut=True)
+    last = 0.085 if sn == "S39" else 0.0      # 16-pin first stops 5 mm short
+    for kb in kbs:                                 # seated in the hook, lifted while parked (not visible)
+        kb.value = 0.0; kb.keyframe_insert("value", frame=C["S04"] - 1)
+        kb.value = 1.0; kb.keyframe_insert("value", frame=C["S04"])
+    plug_keys(cab, plug, kbs, [(c, 1.0), (c + 8, 1.0), (c + d - 22, 0.22), (c + d - 8, 0.22), (c + d, last)])
+    if sn == "S39":
+        plug_keys(cab, plug, kbs, [(C["S40"] + 24, last), (C["S40"] + 40, 0.0)])
 
 # ---- step 10: monitor cable wrong -> right, power on (S41-S43)
 c = C["S41"]
@@ -419,7 +561,7 @@ for nm, fr_ in JUMPS.items():
     set_const(bpy.data.objects[nm], fr_)
 
 # ------------------------------------------------------------------ fans, LEDs, lights
-T_ON = 4012
+T_ON = remap(4012)
 
 
 def spin(o, intervals, idx=2):
@@ -435,23 +577,23 @@ def spin(o, intervals, idx=2):
         o.keyframe_insert("rotation_euler", index=idx, frame=f)
 
 
-spin(cooler_rot, [(176, 278, 900), (T_ON, END, 900)])
+spin(cooler_rot, [(176, I1, 900), (T_ON, END, 900)])
 for k, gr in enumerate(gpu_rots):
-    spin(gr, [(178 + k * 3, 278, 700), (T_ON + 6 + k * 3, END, 700)])
-spin(rear_rot, [(176, 278, 700), (T_ON + 2, END, 700)])
+    spin(gr, [(178 + k * 3, I1, 700), (T_ON + 6 + k * 3, END, 700)])
+spin(rear_rot, [(176, I1, 700), (T_ON + 2, END, 700)])
 for fr_ in front_rots:
-    spin(fr_, [(176, 278, 650), (T_ON, END, 650)])
-spin(psu_rot, [(180, 278, 500), (T_ON + 4, END, 500)])
+    spin(fr_, [(176, I1, 650), (T_ON, END, 650)])
+spin(psu_rot, [(180, I1, 500), (T_ON + 4, END, 500)])
 
 led_in = M["led_white"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-for f_, v in ((1, 0.0), (170, 0.0), (190, 6.0), (278, 6.0), (279, 0.0), (4050, 0.0), (4078, 6.0)):
+for f_, v in ((1, 0.0), (170, 0.0), (190, 6.0), (I1, 6.0), (I1 + 1, 0.0), (T_ON + 38, 0.0), (T_ON + 66, 6.0)):
     led_in.default_value = v; led_in.keyframe_insert("default_value", frame=f_)
 
 # per-step colour of the background glow and the cool rim (base stays black/graphite)
 TINT = [(1, (0.70, 0.80, 1.00)), (C["S04"], (1.00, 0.90, 0.78)), (C["S07"], (0.25, 0.45, 1.00)), (C["S13"], (0.20, 0.90, 0.80)),
         (C["S17"], (0.60, 0.35, 1.00)), (C["S21"], (0.55, 0.85, 1.00)), (C["S27"], (0.80, 0.82, 0.88)), (C["S30"], (1.00, 0.62, 0.18)),
         (C["S33"], (0.20, 0.90, 0.50)), (C["S37"], (1.00, 0.32, 0.45)), (C["S41"], (0.70, 0.85, 1.00))]
-for lname, mix in (("bg_glow", 1.0), ("rim_left", 0.7)):
+for lname, mix in (("bg_glow", 1.0), ("rim_left", 0.22)):
     ld = bpy.data.objects[lname].data
     base = tuple(ld.color)
     prev = None
@@ -463,14 +605,21 @@ for lname, mix in (("bg_glow", 1.0), ("rim_left", 0.7)):
         prev = colm
 
 glow = area("power_glow", L2W((0.10, -0.05, 0.30)), L2W((0.02, 0.0, 0.0)), 0.30, 0.0, (0.40, 0.78, 1.0), sy=0.30)
-for f_, e_ in ((1, 0), (4050, 0), (4078, 1.4), (4110, 0.9), (END, 1.1)):
+for f_, e_ in ((1, 0), (T_ON + 38, 0), (T_ON + 66, 1.4), (T_ON + 98, 0.9), (END, 1.1)):
     glow.data.energy = e_ * LK; glow.data.keyframe_insert("energy", frame=f_)
+_rr = bpy.data.objects["rim_right"].data
+_rc, _re = tuple(_rr.color), _rr.energy
+for f_, col_, e_ in ((1, _rc, _re), (C["S41"] - 1, _rc, _re), (C["S41"], (0.8, 0.86, 1.0), _re * 0.25), (C["S42"] - 1, (0.8, 0.86, 1.0), _re * 0.25), (C["S42"], _rc, _re)):
+    _rr.color = col_; _rr.energy = e_; _rr.keyframe_insert("color", frame=f_); _rr.keyframe_insert("energy", frame=f_)
+_f28 = area("s28_fill", L2W((MB_U - 0.12, MB_V - 0.18, 0.42)), L2W((MB_U, MB_V, 0.0)), 0.40, 0.0, (1.0, 0.96, 0.90), sy=0.40)
+for f_, e_ in ((1, 0), (C["S28"] - 1, 0), (C["S28"], 2.6), (C["S29"] - 1, 2.6), (C["S29"], 0)):
+    _f28.data.energy = e_ * LK; _f28.data.keyframe_insert("energy", frame=f_)
 heat = area("heat", wb(SU - 0.03, SV - 0.03, 0.09), wb(SU, SV, 0.005), 0.05, 0.0, (1.0, 0.28, 0.06), sy=0.05)
 for f_, e_ in ((1, 0), (C["S21"] - 1, 0), (C["S21"] + 14, 0.8), (C["S21"] + 30, 0.4), (C["S21"] + 46, 0.9), (C["S22"] - 1, 0.6), (C["S22"], 0)):
     heat.data.energy = e_ * LK; heat.data.keyframe_insert("energy", frame=f_)
 
 # case walls: camera-visible only in wide shots
-WIDE = [(1, 278), (C["S27"], C["S36"] - 1), (C["S41"], END)]
+WIDE = [(1, I1), (C["S27"], C["S36"] - 1), (C["S41"], END)]
 walls = [o for o in bpy.data.objects["case_walls"].children_recursive if o.type in ("MESH", "CURVE", "FONT")]
 keys = []
 for a, b in WIDE:
@@ -497,6 +646,11 @@ def V(x, y, z):
 
 
 def shot(name, pos, look, focus=None, lens=50, fstop=5.6, roll=(0.0, 0.0), k=0.5, lens2=None, fstops=None):
+    lf = LENSF.get(name, LENSF[""]) if PORTRAIT else 1.0
+    lens = lens * lf
+    lens2 = lens2 * lf if lens2 else None
+    fstop = max(fstop * 2.4, 13.0)                 # owner: macro shots must stay sharp
+    fstops = tuple(max(x * 2.4, 13.0) for x in fstops) if fstops else None
     cam = camera("CAM_" + name, (0, 0, 0), (0, 0, 1), lens=lens, fstop=fstop)
     path_keys(cam, C[name], NEXT[name] - 1, pos=pos, look=look, focus=focus, roll=roll, k=k,
               lens=(lens, lens2) if lens2 else None, fstops=fstops)
@@ -504,6 +658,7 @@ def shot(name, pos, look, focus=None, lens=50, fstop=5.6, roll=(0.0, 0.0), k=0.5
     mk.camera = cam
 
 
+LENSF = {"": 0.80, "S01": 0.95, "S27": 1.0, "S43": 1.0, "S44": 1.1}
 HX = HC + V(0, 0.10, 0.0)
 shot("S01", [orb(97, 1.22, -0.04), orb(105, 1.15, 0.05), orb(113, 1.02, 0.12)], [HX, HC + V(0, 0.03, 0.02)], lens=35, fstop=7.1, k=0.6)
 shot("S03", [orb(113, 1.02, 0.12), orb(108, 0.84, 0.10)], [HC + V(0, 0.03, 0.02)], lens=38, fstop=7.1, k=0.4)
@@ -550,20 +705,29 @@ _s = L2W(GPU_SEAT + Vector((-0.02, -0.12, 0.06)))
 shot("S35", [_s + V(-0.24, 0.48, 0.12), _s + V(-0.10, 0.44, 0.04)], [_s], lens=45, fstop=7.1, k=0.5)
 _w = L2W(GSCREW)
 shot("S36", [_w + V(-0.14, 0.20, 0.07), _w + V(-0.08, 0.17, 0.04)], [_w], lens=70, fstop=9.0, k=0.4)
-shot("S37", [wb(ATX24[0] - 0.10, ATX24[1] - 0.14, 0.13), wb(ATX24[0] - 0.06, ATX24[1] - 0.12, 0.10)], [wb(ATX24[0] + 0.01, ATX24[1] - 0.02, 0.012)], lens=50, fstop=5.6, k=0.3)
-shot("S38", [wb(0.21, 0.25, 0.17), wb(0.20, 0.22, 0.14)], [wb(EPS[0], EPS[1], 0.02)], lens=60, fstop=5.6, k=0.3)
+shot("S37", [wb(ATX24[0] - 0.08, ATX24[1] + 0.04, 0.26), wb(ATX24[0] - 0.06, ATX24[1] + 0.06, 0.21)], [wb(ATX24[0], ATX24[1] - 0.025, 0.04)], lens=50, fstop=5.6, k=0.3)
+shot("S38", [wb(EPS[0] + 0.12, EPS[1] + 0.04, 0.22), wb(EPS[0] + 0.09, EPS[1] + 0.01, 0.18)], [wb(EPS[0], EPS[1], 0.03)], lens=60, fstop=5.6, k=0.3)
 shot("S39", [wb(PCIE_U - 0.22, -0.19, 0.32), wb(PCIE_U - 0.16, -0.15, 0.30)], [wb(PCIE_U - 0.03, -0.03, 0.15)], lens=50, fstop=5.6, k=0.4)
 shot("S40", [wb(PCIE_U + 0.075, -0.125, 0.20), wb(PCIE_U + 0.06, -0.10, 0.19)], [wb(PCIE_U, -0.029, 0.145)], lens=85, fstop=5.6, k=0.4)
 shot("S41", [rl(0.16, 0.80, 0.20), rl(0.10, 0.62, 0.15)], [rl(0.06, 0.22, 0.07)], lens=40, fstop=6.3, k=0.4)
 shot("S42", [orb(100, 0.72, 0.02), orb(106, 0.64, 0.06)], [HC + V(0, 0.03, 0.0)], lens=40, fstop=7.1, k=0.4)
 shot("S43", [orb(106, 0.64, 0.06), orb(112, 0.90, 0.12), orb(118, 1.05, 0.16)], [HC + V(0, 0.03, 0.02)], lens=36, fstop=7.1, k=0.5)
+shot("S44", [orb(74, 1.02, 0.30), orb(86, 1.12, 0.16), orb(96, 1.22, 0.06)], [HC + V(0, 0.03, 0.02)], lens=35, fstop=7.1, k=0.5)
 
-exec(compile(SRC[iR:], "pilot002_render", "exec"), g)
+_R = SRC[iR:]
+if PORTRAIT:
+    _k = 'sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W_, H_, 100'
+    assert _k in _R
+    _R = _R.replace(_k, 'W_, H_ = H_, W_\n' + _k)
+exec(compile(_R, "pilot002_render", "exec"), g)
 
 if MODE == "sheet":      # QC: one still per listed frame, cameras follow the timeline markers
     sc.render.image_settings.file_format = "JPEG"
     sc.render.image_settings.quality = 88
-    for f in (int(x) for x in os.environ["SHEET"].split(",")):
+    _sh = os.environ["SHEET"]
+    _fl = {"mid": [(C[n] + NEXT[n]) // 2 for n, _ in CUTS], "ends": [NEXT[n] - 2 for n, _ in CUTS], "starts": [C[n] + 1 for n, _ in CUTS]}.get(_sh) or [int(x) for x in _sh.split(",")]
+    print("CUTS", CUTS, "T_ON", T_ON, flush=True)
+    for f in _fl:
         sc.frame_set(f)
         sc.render.filepath = os.path.join(OUT, f"q_{f:04d}.jpg")
         bpy.ops.render.render(write_still=True)
