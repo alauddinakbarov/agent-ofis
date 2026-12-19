@@ -1,11 +1,11 @@
 # Mac navbati (python): NS03 popkorn kadrlarini Blender Cycles (Metal GPU) bilan 1080x1920 render qiladi.
 # Ishga tushirish (navbat skripti): git fetch + `git show FETCH_HEAD:<path>` bilan shu faylni o'qib exec qiladi.
-# Ish papkasi ~/AgentOfis/nega/ns03 (holding klonining ishchi daraxtiga tegmaydi). Fayl o'chirmaydi.
+# Ish papkasi ~/AgentOfis/nega/ns03v2 (holding klonining ishchi daraxtiga tegmaydi). Fayl o'chirmaydi.
 # env: NS_SHOTS="S1,S3" (bo'sh = hammasi), NS_TEST=1 (faqat sinov kadrlari), NS_SAMPLES (standart 16 (OIDN denoise)).
 import subprocess, os, json, time, shutil
 try: subprocess.Popen(['caffeinate', '-ims', '-w', str(os.getpid())])  # uzun render paytida Mac uxlamasin
 except Exception as ex: print('caffeinate', ex)
-H = os.path.expanduser('~'); D = H + '/AgentOfis/holding'; W = H + '/AgentOfis/nega/ns03'
+H = os.path.expanduser('~'); D = H + '/AgentOfis/holding'; W = H + '/AgentOfis/nega/ns03v2'
 BR = 'FETCH_HEAD';  # Mac klonida origin/<branch> kuzatuvchi ref yo'q
 P = 'ALAUDDIN_AI_HOLDING/05_NEGA_SHUNDAY/production/ns-03-popkorn/'
 B = '/Applications/Blender.app/Contents/MacOS/Blender'

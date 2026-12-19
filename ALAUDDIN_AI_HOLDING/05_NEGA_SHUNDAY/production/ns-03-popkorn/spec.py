@@ -24,8 +24,8 @@ def anc(k, key):
     return [a[min(i, len(a) - 1)] for i in range(f1 - f0)]
 
 DISPLAY = {"yigirma": "20", "Yuz": "100", "sakson": "180", "o'n": "10", "ikki": "2", "sakkiz": "8", "olti": "6"}  # aytilgan son -> raqam (so'z soni o'zgarmaydi)
-KEYW = {"portlaydi.", "bosimli", "qozon.", "20", "suv", "qobiq", "100", "180", "10", "yoriladi.", "kraxmal", "2", "8",
-        "raketa", "oyoq", "bug'", "6", "millisekund", "bosimi", "yorilmaydi?"}
+KEYW = {"yoriladi?", "paq!", "bosimli", "qozon.", "20", "suv", "qobiq", "100", "180", "10", "yoriladi.", "kraxmal", "2", "8",
+        "oyoq", "bug'", "Klapeyron-Klauzius", "qonuni:", "bosimi", "yorilmaydi?"}
 
 # ---- subtitr bo'laklari: gap oxiri, vergul/ikki nuqta/tire yoki 6 so'z ----
 chunks, cur = [], []
@@ -65,7 +65,7 @@ for ci, ch in enumerate(chunks):
 # ---- yorliqlar: (kadr, anchor, raqam, matn, label nuqtasi, kechikish kadr, rang) ----
 LABELS = [
     ("S4", "k", "01", "makkajo'xori doni", (300, 560), 6, INK),
-    ("S5", "water", "01", "suv · ~20 mg", (820, 560), 14, RED),
+    ("S5b", "water", "01", "suv · ~20 mg", (820, 560), 10, RED),
     ("S6", "hull", "02", "qattiq qobiq · ~0,16 mm", (560, 560), 10, RED),
     ("S7", "k", "01", "don", (260, 600), 4, INK),
     ("S8a", "water", "01", "suv qaynaydi", (820, 560), 6, RED),
@@ -77,14 +77,9 @@ LABELS = [
     ("S13", "fl", "02", "popkorn · R ≈ 6,5 mm", (850, 680), 12, RED),
     ("S14a", "k", "01", "don: zich", (300, 1160), 4, INK),
     ("S14a", "fl", "02", "ko'pik: 8× siyrak", (840, 1060), 12, RED),
-    ("S14b", "k", "01", "don · ~172 mg", (280, 1160), 4, INK),
-    ("S14b", "fl", "02", "popkorn · ~165 mg", (820, 1060), 10, RED),
-    ("S16", "fl", "01", "bug' chiqadi", (800, 600), 6, INK),
     ("S17", "leg", "01", "kraxmal «oyog'i»", (820, 1180), 6, RED),
     ("S18", "leg", "02", "tovaga bosiladi", (820, 1180), 6, RED),
     ("S19", "top", "↑", "~1 sm", (840, 600), 10, RED),
-    ("S20", "c", "01", "yoriq", (820, 600), 6, INK),
-    ("S22", "c", "01", "yoriq", (240, 600), 2, INK),
     ("S25b", "k", "?", "yorilmagan don", (780, 560), 6, RED),
 ]
 labels = []
@@ -106,34 +101,31 @@ counter("S9a", 2, [330, 1120], 150, RED, 100, 180, 0, "°C", 30)
 counter("S9b", 2, [540, 640], 150, RED, 1, 10, 0, " bar", 30); text("S9b", 6, "DON ICHIDAGI BOSIM", "S", 46, INK, [540, 700])
 text("S10", 30, "10× ko'p", "B", 80, RED, [540, 1200], box=RED)
 text("S13", 30, "2× katta", "B", 80, RED, [540, 1160], box=RED)
-text("S14b", 26, "massa deyarli bir xil", "S", 50, INK, [540, 600], box=INK)
-text("S15", 4, "?", "B", 260, RED, [540, 720])
-text("S16", 20, "✕  raketa effekti yo'q", "B", 64, RED, [540, 1180], box=RED)
 for k, ms in (("S17", "6,9 ms"), ("S18", "13,8 ms"), ("S19", "20,7 ms")):
     text(k, 2, ms, "M", 88, RED, [540, 620]); text(k, 2, "yorilgandan keyin", "I", 32, INK2, [540, 670])
-# ovoz to'lqini (sxema): S20 tekis (yoriq ovozsiz), S21 bug' chiqqanda «pop», S22 vaqt chizig'i
+text("S2", 4, "oppoq, yumshoq popkorn", "S", 50, INK, [540, 1180], box=INK)
+text("S21b", 10, "kichkina bosimli qozon", "B", 70, RED, [540, 1180], box=RED)
+# Klapeyron–Klauzius: to'yingan suv bug'i bosimi p(T) = 1,013·exp(L/R·(1/373,15 − 1/T)), L = 40,65 kJ/mol — hisob
 import math as _m
-X0, X1, YB = 140, 940, 1150
-flat = [[X0 + (X1 - X0) * i / 60, YB + 3 * _m.sin(i * 1.7)] for i in range(61)]
-wave("S20", 8, flat, INK2, n=20); text("S20", 10, "ovoz yo'q", "S", 44, INK2, [540, 1230])
-def popwave(xs):
-    pts = []
-    for i in range(121):
-        x = X0 + (X1 - X0) * i / 120; t = (x - xs) / 60.0
-        a = 0 if x < xs else 85 * _m.exp(-max(t, 0) * 1.1) * abs(_m.sin(i * 1.9))
-        pts.append([x, YB - a * (1 if i % 2 else -1)])
-    return pts
-wave("S21a", 4, flat, INK2, n=10); wave("S21b", 2, popwave(440), RED, n=24); text("S21b", 20, "«pop»", "B", 72, RED, [690, 960])
-wave("S22", 2, popwave(620), RED, n=30)
-text("S22", 2, "0 ms · yoriq", "M", 34, INK, [260, 1020], just="C"); text("S22", 30, "6 ms · «pop»", "M", 34, RED, [700, 1020], just="C")
+def p_bar(Tc): return 1.01325 * _m.exp(40650.0 / 8.314 * (1 / 373.15 - 1 / (Tc + 273.15)))
+text("SLAW", 4, "KLAPEYRON–KLAUZIUS QONUNI", "B", 72, RED, [540, 600], box=RED)
+text("SLAW", 16, "harorat ↑  →  bug' bosimi keskin ↑", "S", 46, INK, [540, 680])
+X0, X1, Y0, Y1 = 170, 910, 840, 540   # grafik: T 100..180 °C (x), p 0..11 bar (y)
+curve = [[X0 + (X1 - X0) * i / 80, Y0 - (Y0 - Y1) * p_bar(100 + 80 * i / 80) / 11.0] for i in range(81)]
+axes = [[X0, Y1 - 20], [X0, Y0], [X1 + 20, Y0]]
+wave("SLAW2", 2, axes, INK, n=6, width=3); wave("SLAW2", 6, curve, RED, n=40, width=6)
+text("SLAW2", 6, "100 °C · 1 bar", "M", 32, INK, [X0 + 30, Y0 - 50], just="L")
+text("SLAW2", 30, "180 °C · ~%d bar" % round(p_bar(180)), "M", 32, RED, [X1, Y1 - 40], just="R")
+text("SLAW2", 2, "p (bar)", "I", 28, INK2, [X0 - 10, Y1 - 50], just="L")
 text("S25b", 8, "?", "B", 220, RED, [540, 760])
 text("S26", 12, "NEGA SHUNDAY?", "B", 120, INK, [540, 1520])
 text("S26", 18, "Javobingizni izohda yozing", "S", 48, RED, [540, 1590])
 SRC = "Manba: Virot & Ponomarenko 2015, J. R. Soc. Interface"
-SOURCES = {k: SRC for k in ("S5", "S6", "S9a", "S9b", "S10", "S13", "S14a", "S14b", "S16", "S17", "S18", "S19", "S21b", "S22")}
-SOURCES.update({"S1": "sekinlashtirilgan", "S2": "sekinlashtirilgan", "S12a": "sekinlashtirilgan", "S10": SRC + " · 1 bar ≈ havo bosimi",
-                "S14b": "Hisob: Table 1 (172 ± 30 mg / 165 ± 26 mg) · " + SRC.replace("Manba: ", ""),
-                "S21b": "Olimlar taxmini (hypothesis) · " + SRC.replace("Manba: ", ""), "S5": SRC + " · sxema"})
+SOURCES = {k: SRC for k in ("S5", "S5b", "S6", "S9a", "S9b", "S10", "S13", "S14a", "S17", "S18", "S19", "S21b")}
+SOURCES.update({"S1": "sekinlashtirilgan", "S1b": "sekinlashtirilgan", "S12a": "sekinlashtirilgan", "SDROP": "sekinlashtirilgan",
+                "S10": SRC + " · 1 bar ≈ havo bosimi", "S5": SRC + " · sxema",
+                "SLAW": "Clausius–Clapeyron relation · " + SRC.replace("Manba: ", ""),
+                "SLAW2": "Hisob: p = 1,013·e^(L/R·(1/373 − 1/T)), L = 40,65 kJ/mol"})
 for k, s in SOURCES.items(): text(k, 0, s, "I", 26, INK2, [W - SAFE_S, SAFE_B + 50], just="R")
 
 spec = dict(W=W, H=H, FPS=FPS, TOTAL=TOTAL, shots=[dict(k=k, f0=span(k)[0], f1=span(k)[1]) for k in SH], subs=subs, labels=labels,

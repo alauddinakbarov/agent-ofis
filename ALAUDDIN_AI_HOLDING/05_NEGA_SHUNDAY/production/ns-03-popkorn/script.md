@@ -1,33 +1,28 @@
-# 03 «Nega popkorn yoriladi?» — ssenariy v1 (egasi ko'rigi uchun)
+# 03 «Nega popkorn yoriladi?» — ssenariy v2 (egasi izohlari bo'yicha)
 
-Soha: Kundalik · Davomiylik: ~50 s · Diktor: ElevenLabs "Davronbek" · Chiqish: 20-dek, 19:00 (Toshkent)
-Asosiy manba: Virot & Ponomarenko, "Popcorn: critical temperature, jump and sound", J. R. Soc. Interface, 2015 — https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489
+Tuzilish (egasi qoidasi): savol → sekin oddiy kirish → tushuntirish → qonun nomi bilan xulosa → tomoshabinga savol.
+Diktor: ElevenLabs agoC45V78njTIxYzwmSb (siz tanlagan ovoz), muz videosidagidek ovoz — tezlashtirishsiz.
+Ko'rinish: haqiqiy don va popkorn — to'yingan oltin-sariq qobiq, oppoq-krem ko'pik, makro detal (qobiq teksturasi, yoriq, bug'), har kadrda real fizika.
+Manba: Virot & Ponomarenko, J. R. Soc. Interface, 2015 — https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489
 
-## Matn (diktor) va kadrlar
-| # | Diktor matni | Kadr (Blender 3D → AE) | Manba (so'zma-so'z) |
+| Qism | Diktor matni | Kadr | Manba |
 |---|---|---|---|
-| 1 HOOK | Popkorn soniyaning yuzdan bir necha ulushida portlaydi. Nega? | Birinchi soniyada — matn emas: don sekin harakatda (speed-ramp) yorilib oppoq bulutga aylanadi | Abstract: "in some hundredths of a second" |
-| 2 | Har bir makkajo'xori doni — kichkina bosimli qozon. | Tovadagi bitta don, keyin don kesimi (cutaway) | §1: "as in a pressure cooker" |
-| 3 | Donning ichida taxminan 20 milligramm suv bor, uni qattiq qobiq o'rab turadi. | Kesimda suv tomchilari qizil yorliq bilan: 01 suv ~20 mg, 02 qobiq | §2: "around 20 mg of water" |
-| 4 | Don qiziydi. 100 gradusdan oshganda suv qaynaydi va ichida bosim ko'tariladi. | Termometr 20→100 °C, ichida pufakchalar, bosim strelkasi | §1: "exceeds 100°C … boils … as in a pressure cooker" |
-| 5 | Taxminan 180 gradusda bosim 10 barga yetadi — havo bosimidan 10 marta ko'p. | Termometr 180 °C qizil, bosim shkalasi 10 bar | Abstract: "180°C"; §2: "pc ∼ 10 bar" (10× — hisob: 1 bar ≈ atmosfera) |
-| 6 | Shunda qobiq chidolmay yoriladi. | Makro: qobiqda yoriq chizig'i yuguradi | §1: "Above a critical vapour pressure, the hull breaks." |
-| 7 | Ichidagi kraxmal ko'pikka aylanib, bir zumda shishadi. | Kraxmal oq ko'pik bo'lib tashqariga bo'rtadi (sekin) | §1–2 (starch expansion) |
-| 8 | Natijada popkorn 2 marta kattalashadi, zichligi esa 8 marta kamayadi — og'irligi deyarli o'zgarmaydi. | Don va popkorn yonma-yon, o'lchov chizig'i 3,1 mm → 6,5 mm | Fig.2: "two times larger and eight times less dense"; Table 1: massa 172 → 165 mg |
-| 9 | Xo'sh, u nega sakraydi? Bug' uni raketa kabi itarmaydi. | Bug' oqimi + qizil "X" | §3: "no rocket effect" |
-| 10 | Kraxmaldan kichik «oyoq» o'sib chiqadi, | 6,9 ms vaqt belgisi, oyoq paydo bo'ladi | §3: "6.9 ms … formation of a 'leg'" |
-| 11 | u tovaga bosiladi, prujinadek qaytadi — va popkorn otilib ketadi. | 13,8 ms → 20,7 ms, sakrash traektoriyasi, ~1 sm | §3: "13.8 ms … 20.7 ms"; "h … ∼ 1 cm" |
-| 12 | «Pop» ovozi esa qobiq yorilishidan emas. | Ovoz to'lqini grafigi, yoriq bilan solishtirish | §4 |
-| 13 | Olimlar fikricha, bu ichidan otilib chiqqan bug' ovozi — yorilishdan 6 millisekund keyin. | Bug' chiqishi + to'lqin, "6 ms" belgisi | §4: "hypothesize … vapour release"; "6 ms" |
-| 14 XULOSA | Demak, popkorn — kichkina bosimli qozon: suv bug'ga aylanadi, bug' bosimi qobiqni yorib yuboradi. | Butun jarayon bitta kadrda: don → bug' → yoriq → popkorn | Abstract: "pressure vessel scenario" |
-| 15 SAVOL | Sizningcha, nega ba'zi donlar umuman yorilmaydi? Izohda yozing. | Tova tagida yorilmagan don, logo | — (savol, da'vo yo'q) |
+| 1 SAVOL | Nega popkorn yoriladi? | Sekin harakatda don yorilib oppoq popkornga aylanadi | — |
+| 2 KIRISH | Mana oddiy makkajo'xori doni. Qattiq, silliq, sarg'ish. Uni qizigan tovaga tashlaymiz. Bir necha daqiqadan so'ng — paq! — oppoq, yumshoq popkorn. Ichida nima bo'ldi? | Makro: don aylanadi; tovaga tushadi; yorilib popkorn | Fig.1: kernels → flakes |
+| 3 | Har bir donning ichida ozgina suv bor — taxminan 20 milligramm. Uni qattiq qobiq o'rab turadi. | Don kesimi: suv tomchilari, qobiq | §2: "around 20 mg of water" |
+| 4 | Don qiziydi. 100 gradusdan oshganda suv qaynab, bug'ga aylanadi. Bug' chiqolmaydi — bosim oshadi, xuddi bosimli qozondagidek. | Termometr 20→100 °C, pufakchalar, bosim strelkasi | §1: "boils … as in a pressure cooker" |
+| 5 | Taxminan 180 gradusda bosim 10 barga yetadi — havo bosimidan 10 marta ko'p. Qobiq chidolmay yoriladi. | 180 °C, 10 bar; makro yoriq | Abstract "180°C"; §2 "pc ∼ 10 bar" |
+| 6 | Ichidagi kraxmal bir zumda ko'pikka aylanib shishadi. Popkorn 2 marta kattalashadi, zichligi esa 8 marta kamayadi. | Ko'pik bo'rtadi; 3,1 mm → 6,5 mm | Fig.2 "two times larger and eight times less dense" |
+| 7 | Keyin kraxmaldan kichik «oyoq» chiqadi, tovaga urilib prujinadek qaytadi — popkorn sakraydi. | "Oyoq", sakrash traektoriyasi | §3 "formation of a 'leg'" |
+| 8 XULOSA | Demak, popkorn — kichkina bosimli qozon. Bu Klapeyron–Klauzius qonuni: harorat oshgan sari suv bug'ining bosimi keskin ko'tariladi. Bosim qobiqdan kuchli bo'lganda — paq! | Butun jarayon bitta kadrda + qonun nomi yozuvi | §2: "given by the Clausius–Clapeyron relation" |
+| 9 SAVOL | Sizningcha, nega ba'zi donlar umuman yorilmaydi? Izohda yozing. | Tova tagida yorilmagan don, logo | — (savol) |
 
-## Nimasi muzdan yaxshiroq
-- Hook harakat bilan boshlanadi (yorilish sekin harakatda), savol keyin.
-- Bitta kadr — bitta raqam; jami 6 raqam, hammasi bitta maqoladan.
-- "Wow" kadr: millisekundlar bilan sakrash (10–11-kadrlar), o'rtada.
-- Yakuniy savol har kimning tajribasidan (yorilmagan donlar).
+v1 dan farqi: kirish qismi qo'shildi; xulosada qonun nomi bor; «pop» ovozi haqidagi taxmin olib tashlandi (vaqt va aniqlik uchun).
 
-## Ehtiyot
-- "Pop" ovozi bug'dan ekani — olimlarning taxmini (maqola: "hypothesize"), shuning uchun "olimlar fikricha" deymiz.
-- Nega ba'zi donlar yorilmaydi — bu maqolada javob yo'q, shuning uchun faqat savol qilib qoldiramiz.
+## Qonun va hisob (v2)
+- Maqola: "considering the water vapour as an ideal gas in this range of pressure, the corresponding temperature Tc is given by the Clausius–Clapeyron relation" — https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489
+- Hisob: p(T) = 1,013 bar · exp(L/R · (1/373,15 − 1/T)), L = 40,65 kJ/mol (suvning 100 °C dagi bug'lanish issiqligi — https://en.wikipedia.org/wiki/Enthalpy_of_vaporization), R = 8,314. T = 180 °C → p ≈ 10,2 bar — maqoladagi "pc ∼ 10 bar" bilan mos.
+- Kadrlar: SLAW (termometr + manometr, strelka shu formuladan), SLAW2 (p–T egri chizig'i, AE).
+
+## Diktor
+- ElevenLabs agoC45V78njTIxYzwmSb, eleven_v3, A varianti (egasi tanlovi 19-dek), tezlashtirishsiz, 57,4 s. So'z vaqtlari: diktor_words_raw.json.

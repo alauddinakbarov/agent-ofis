@@ -71,7 +71,7 @@ def T(sec):  # soniya -> kadr
 DUR = FR / FPS
 
 world = bpy.data.worlds.new("W"); sc.world = world; world.use_nodes = True
-bg = world.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*srgb(PAPER), 1); bg.inputs[1].default_value = float(os.environ.get("NS_WORLD", 0.45))
+bg = world.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*srgb(PAPER), 1); bg.inputs[1].default_value = float(os.environ.get("NS_WORLD", 0.32))
 
 COLS = {}
 def col(name):
@@ -88,7 +88,7 @@ def light(kind, loc, rot, energy, size=1.0, color=(1, 1, 1)):
 
 def studio(key_az=-35, sun=3.2):
     k = float(os.environ.get("NS_LIGHT", 0.45))
-    light("SUN", (0, 0, 10), (42, 8, key_az), sun * k)
+    light("SUN", (0, 0, 10), (42, 8, key_az), sun * k * 1.25)
     light("AREA", (-6, -6, 7), (50, 0, -45), 300 * k * 0.4, size=6)          # yumshoq to'ldiruvchi
     light("AREA", (4, 3, 6), (-35, 0, 150), 260 * k * 0.25, size=3, color=(0.9, 0.96, 1.0))  # orqa kontur (rim)
 
@@ -357,15 +357,33 @@ def kernel_mat(name="kernel", glow=None, offset=None):
     add_ = nt.nodes.new("ShaderNodeMath"); add_.operation = "MULTIPLY_ADD"; add_.inputs[1].default_value = 0.25
     nt.links.new(nz.outputs["Fac"], add_.inputs[0]); nt.links.new(sp.outputs[2], add_.inputs[2])
     ramp = nt.nodes.new("ShaderNodeValToRGB"); cr = ramp.color_ramp
-    cr.elements[0].position = 0.0; cr.elements[0].color = (*srgb("A9500C"), 1)
-    cr.elements[1].position = 0.5; cr.elements[1].color = (*srgb("DC8A17"), 1)
-    e = cr.elements.new(0.92); e.color = (*srgb("EFB52E"), 1)
-    e = cr.elements.new(0.1); e.color = (*srgb("CDB088"), 1)   # uchidagi och "tip cap"
+    cr.elements[0].position = 0.0; cr.elements[0].color = (*srgb("5C2A08"), 1)   # uchi (tip cap) — to'q jigarrang
+    cr.elements[1].position = 0.55; cr.elements[1].color = (*srgb("E07C00"), 1)  # to'yingan to'q sariq
+    e = cr.elements.new(0.14); e.color = (*srgb("B85407"), 1)
+    e = cr.elements.new(0.9); e.color = (*srgb("F5A800"), 1)                     # toj — oltin sariq
     mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -1.25; mr.inputs["From Max"].default_value = 1.25
     nt.links.new(add_.outputs[0], mr.inputs["Value"]); nt.links.new(mr.outputs[0], ramp.inputs[0])
-    nt.links.new(ramp.outputs[0], p.inputs["Base Color"])
-    setp(p, "Roughness", 0.22); setp(p, "Coat Weight", 0.7); setp(p, "Coat Roughness", 0.08)
-    setp(p, "Subsurface Weight", 0.18); setp(p, "Subsurface Radius", (1.0, 0.4, 0.12)); setp(p, "Subsurface Scale", 0.06)
+    # murtak maskasi: −y yuzadagi oval -> och krem-sariq
+    gx = nt.nodes.new("ShaderNodeMath"); gx.operation = "MULTIPLY"; gx.inputs[1].default_value = 1 / 0.42
+    nt.links.new(sp.outputs[0], gx.inputs[0])
+    gz0 = nt.nodes.new("ShaderNodeMath"); gz0.operation = "ADD"; gz0.inputs[1].default_value = 0.12
+    nt.links.new(sp.outputs[2], gz0.inputs[0])
+    gz = nt.nodes.new("ShaderNodeMath"); gz.operation = "MULTIPLY"; gz.inputs[1].default_value = 1 / 0.6
+    nt.links.new(gz0.outputs[0], gz.inputs[0])
+    cmb = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(gx.outputs[0], cmb.inputs[0]); nt.links.new(gz.outputs[0], cmb.inputs[1])
+    ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"; nt.links.new(cmb.outputs[0], ln.inputs[0])
+    gm = nt.nodes.new("ShaderNodeMapRange"); gm.inputs["From Min"].default_value = 1.05; gm.inputs["From Max"].default_value = 0.35
+    nt.links.new(ln.outputs["Value"], gm.inputs["Value"])
+    side = nt.nodes.new("ShaderNodeMath"); side.operation = "LESS_THAN"; side.inputs[1].default_value = -0.05
+    nt.links.new(sp.outputs[1], side.inputs[0])
+    gmask = nt.nodes.new("ShaderNodeMath"); gmask.operation = "MULTIPLY"
+    nt.links.new(gm.outputs[0], gmask.inputs[0]); nt.links.new(side.outputs[0], gmask.inputs[1])
+    gmix = nt.nodes.new("ShaderNodeMix"); gmix.data_type = "RGBA"
+    nt.links.new(gmask.outputs[0], gmix.inputs[0]); nt.links.new(ramp.outputs[0], gmix.inputs[6])
+    gmix.inputs[7].default_value = (*srgb("F2C25A"), 1)
+    nt.links.new(gmix.outputs[2], p.inputs["Base Color"])
+    setp(p, "Roughness", 0.2); setp(p, "Coat Weight", 0.6); setp(p, "Coat Roughness", 0.06)
+    setp(p, "Subsurface Weight", 0.12); setp(p, "Subsurface Radius", (1.0, 0.45, 0.1)); setp(p, "Subsurface Scale", 0.08)
     if glow:  # qizil urg'u (qobiq ta'kidlanadi)
         setp(p, "Emission Color", (*srgb(RED), 1)); setp(p, "Emission Strength", 0.0)
     add_bump(m, 18.0, 0.05, detail=3.0)
@@ -377,19 +395,30 @@ def endo_mat(name="endo", hexc="E7B865", sss=0.5, rough=0.45):
     add_bump(m, 40.0, 0.08, detail=4.0); return m
 
 def flake_mat(name="flake"):
-    """Popkorn ko'pigi: oq-krem, mayda hujayrali (voronoi), yumshoq SSS, xira."""
+    """Popkorn ko'pigi: ochiq joylari oppoq, botiqlari krem-sariq (AO), mayda hujayrali (voronoi), SSS."""
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; p = P(m)
-    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.2
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion"); ao.inputs["Distance"].default_value = 0.35
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0
+    mx = nt.nodes.new("ShaderNodeMath"); mx.operation = "MULTIPLY_ADD"; mx.inputs[2].default_value = -0.1
+    nt.links.new(ao.outputs["AO"], mx.inputs[0]); mx.inputs[1].default_value = 1.0
+    ad = nt.nodes.new("ShaderNodeMath"); ad.operation = "ADD"
+    nt.links.new(mx.outputs[0], ad.inputs[0]); nt.links.new(nz.outputs["Fac"], ad.inputs[1])
+    sc_ = nt.nodes.new("ShaderNodeMath"); sc_.operation = "MULTIPLY"; sc_.inputs[1].default_value = 0.7
+    nt.links.new(ad.outputs[0], sc_.inputs[0])
     ramp = nt.nodes.new("ShaderNodeValToRGB"); cr = ramp.color_ramp
-    cr.elements[0].position = 0.35; cr.elements[0].color = (*srgb("F7F1E1"), 1)
-    cr.elements[1].position = 0.75; cr.elements[1].color = (*srgb("EAD7A6"), 1)
-    nt.links.new(nz.outputs["Fac"], ramp.inputs[0]); nt.links.new(ramp.outputs[0], p.inputs["Base Color"])
-    setp(p, "Roughness", 0.8); setp(p, "Subsurface Weight", 0.45); setp(p, "Subsurface Radius", (1.0, 0.9, 0.7)); setp(p, "Subsurface Scale", 0.2)
-    vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 14.0
+    cr.elements[0].position = 0.25; cr.elements[0].color = (*srgb("E3B85A"), 1)   # botiq — krem-sariq
+    cr.elements[1].position = 0.7; cr.elements[1].color = (*srgb("FFFCF4"), 1)    # bo'rtiq — oppoq
+    e = cr.elements.new(0.5); e.color = (*srgb("F6EBCB"), 1)
+    nt.links.new(sc_.outputs[0], ramp.inputs[0]); nt.links.new(ramp.outputs[0], p.inputs["Base Color"])
+    setp(p, "Roughness", 0.75); setp(p, "Subsurface Weight", 0.5); setp(p, "Subsurface Radius", (1.0, 0.9, 0.7)); setp(p, "Subsurface Scale", 0.15)
+    vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 22.0
     try: vo.feature = "DISTANCE_TO_EDGE"
     except Exception: pass
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.35; bp.invert = True
-    nt.links.new(vo.outputs["Distance"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], p.inputs["Normal"])
+    vo2 = nt.nodes.new("ShaderNodeTexNoise"); vo2.inputs["Scale"].default_value = 60.0; vo2.inputs["Detail"].default_value = 6.0
+    hm = nt.nodes.new("ShaderNodeMath"); hm.operation = "MULTIPLY_ADD"; hm.inputs[1].default_value = 0.25
+    nt.links.new(vo2.outputs["Fac"], hm.inputs[0]); nt.links.new(vo.outputs["Distance"], hm.inputs[2])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.55; bp.invert = True
+    nt.links.new(hm.outputs[0], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], p.inputs["Normal"])
     return m
 
 def foam_cut_mat():
@@ -449,10 +478,13 @@ def kernel_bm(seed=1, r=KR):
         x, y, z = v.co
         t = (z + 1) / 2                                   # 0 pastda .. 1 tepada
         taper = 0.5 + 0.5 * smooth01(t * 1.45)            # pastda ingichka, tepasi keng (tish shakli)
-        pinch = 1.0 - 0.45 * smooth01((0.16 - t) / 0.16)  # uchi (tip cap) o'tkir
+        pinch = 1.0 - 0.6 * smooth01((0.22 - t) / 0.22)  # uchi (tip cap) o'tkir
         zs = 1.05 - 0.22 * smooth01((t - 0.72) / 0.28)    # tepasi (toj) yassiroq
         nn = 1 + 0.03 * noise.noise(v.co * 3.0 + off)
-        v.co = Vector((x * 1.0 * taper * pinch, y * 0.70 * taper * pinch, z * zs)) * r * nn
+        # murtak (germ): bir yuzida (−y) cho'ziq oval botiq — haqiqiy donda och sariq dog'
+        g = ((x / 0.42) ** 2 + ((z + 0.12) / 0.62) ** 2) if y < 0 else 9.0
+        dent = 1.0 - 0.12 * smooth01((1.0 - g) * 1.5) if y < 0 else 1.0
+        v.co = Vector((x * 1.0 * taper * pinch, y * 0.56 * taper * pinch * dent, z * zs)) * r * nn
     return bm
 
 def kernel(loc=(0, 0, 0), seed=1, m=None, cname="obj", rot=(0, 0, 0), name="kernel"):
@@ -517,7 +549,7 @@ def cutaway_kernel(seed=1, cname="obj", glow_hull=False, droplets=34, dseed=5):
 def metaball_flake(seed=3, r=FLR, cname="obj", name="flake", center=(0, 0, 0)):
     """Popkorn 'kapalak' shakli: markaz + 9-13 ta bo'rtiq + 20-30 mayda 'gulkaram' pufak (metaball)."""
     random.seed(seed)
-    mb = bpy.data.metaballs.new(name); mb.resolution = 0.06; mb.render_resolution = 0.045; mb.threshold = 0.6
+    mb = bpy.data.metaballs.new(name); mb.resolution = 0.05; mb.render_resolution = 0.035; mb.threshold = 0.6
     o = bpy.data.objects.new(name, mb); col(cname).objects.link(o); o.location = center
     k = r / 2.1
     els = [((0, 0, 0), 0.85), ((0.22, 0.1, 0.12), 0.7), ((-0.2, -0.12, -0.1), 0.7)]
@@ -545,6 +577,8 @@ def flake_mesh(seed=3, cname="obj", loc=(0, 0, 0), name="flakem", cut=False, gro
         d1 = tmp.modifiers.new("d1", "DISPLACE"); d1.texture = tx; d1.strength = -0.09; d1.mid_level = 0.5
         tx2 = bpy.data.textures.new("lump%d" % seed, "CLOUDS"); tx2.noise_scale = 0.45
         d2 = tmp.modifiers.new("d2", "DISPLACE"); d2.texture = tx2; d2.strength = 0.16
+        tx3 = bpy.data.textures.new("fine%d" % seed, "VORONOI"); tx3.noise_scale = 0.07; tx3.distance_metric = "DISTANCE"
+        d3 = tmp.modifiers.new("d3", "DISPLACE"); d3.texture = tx3; d3.strength = -0.05; d3.mid_level = 0.5
         bpy.context.view_layer.update()
         me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
         bpy.data.objects.remove(tmp)
@@ -786,9 +820,10 @@ def S3():  # tovada ko'p don, sekin aylanish
 
 def S4():  # bitta don makro, yaltiroq qobiq, rack focus
     paper_set(cell=0.5); studio(key_az=-50, sun=3.2)
-    k = kernel((0, 0, 0.72), seed=1, rot=(math.radians(90), 0, 0.4))
-    ANCH["k"] = Vector((0, 0, 1.5))
-    camera(Vector((0, 0, 1.1)), 6.0, 14, 20, 40, lens=58, dof=(2.0, [(1, 9.0), (18, 6.0)]))
+    k = kernel((0, 0, 0.62), seed=1, rot=(math.radians(-90), 0, 0.4))  # murtak (och dog') tepaga qaragan, uchi yon tomonda
+    bpy.context.view_layer.update(); k.location.z -= min((k.matrix_world @ v.co).z for v in k.data.vertices) - 0.004
+    ANCH["k"] = Vector((0, 0, 1.3))
+    camera(Vector((0, 0, 0.7)), 6.0, 30, 20, 40, lens=58, dof=(2.0, [(1, 9.0), (18, 6.0)]))
 
 def S5():  # kesim: ichida suv tomchilari
     paper_set(cell=0.5); studio(key_az=-20, sun=3.2)
@@ -797,7 +832,10 @@ def S5():  # kesim: ichida suv tomchilari
     for i, d in enumerate(drops):
         s0 = d.scale.copy(); key(d, "scale", 1, (0, 0, 0)); key(d, "scale", 6 + i, (0, 0, 0)); key(d, "scale", 12 + i, s0)
     ANCH["water"] = ("cutaway", Vector((0.03, 0.15, 0.45)))
-    camera(Vector((0, 0, 1.25)), 6.2, 10, 72, 86, lens=54, dist1=5.6)
+    if SHOT == "S5b":  # yaqinroq: tomchilar (suv ~20 mg)
+        camera(Vector((0, 0.1, 1.5)), 4.2, 14, 84, 94, lens=58, dist1=3.8)
+    else:
+        camera(Vector((0, 0, 1.25)), 6.2, 10, 72, 86, lens=54, dist1=5.6)
 
 def S6():  # qobiq ta'kidlanadi (qizil), qalinligi 0,16 mm
     paper_set(cell=0.5); studio(key_az=-20, sun=3.2)
@@ -1042,6 +1080,34 @@ def S25b():  # yorilmagan don (qizil yorliq AE'da)
     k = ks[0]; ANCH["k"] = (k.name, Vector((0, 0, 0)))
     camera(k.location.copy(), 7.5, 30, 20, 28, lens=60, dist1=6.5, dof=(3.0, [(1, 7.5)]))
 
+def SDROP():  # kirish: don qizigan tovaga tushadi va sakraydi (hisoblangan: erkin tushish + urilish, tiklanish koeff. 0,35)
+    paper_set(cell=0.5); studio(key_az=-40, sun=3.0); pan(r=3.6)
+    k = kernel((0, 0, 4.5), seed=1, rot=(math.radians(-90), 0, 0.4)); k["ease"] = 0
+    g = 9.81 * U / FPS / FPS * 0.35   # sekinlashtirilgan (1/1,7 tezlik), birlik/kadr^2
+    bpy.context.view_layer.update(); zmin = min((k.matrix_world @ v.co).z for v in k.data.vertices)
+    z, v, zr, e = 4.5, 0.0, 4.5 - zmin + 0.004, 0.35   # zr: don tovaga tegib turadigan balandlik (mesh pastki nuqtasidan)
+    for f in range(1, FR + 1):
+        key(k, "location", f, (0.08 * (f / FR), 0, z)); key(k, "rotation_euler", f, (math.radians(-90) + 0.004 * min(f, 30), 0, 0.4 + 0.006 * f))
+        v -= g; z += v
+        if z < zr: z = zr; v = -v * e
+        if abs(v) < g * 1.5 and z <= zr + 0.01: v = 0.0; z = zr
+    ANCH["k"] = ("kernel", Vector((0, 0, 0)))
+    camera(Vector((0, 0, 1.0)), 9.0, 14, -24, -14, lens=55)
+
+def SLAW():  # Klapeyron–Klauzius: harorat 100->180 °C, to'yingan bug' bosimi hisoblangan (L = 40,65 kJ/mol)
+    paper_set(cell=0.5); studio(key_az=-30, sun=3.2)
+    def p_bar(Tc): return 1.01325 * math.exp(40650.0 / 8.314 * (1 / 373.15 - 1 / (Tc + 273.15)))
+    f_end = int(FR * 0.85); tk, pk = [], []
+    for f in range(1, FR + 1, 3):
+        x = min(1.0, (f - 1) / max(1, f_end - 1)); Tc = 100 + 80 * x
+        tk.append((f, Tc)); pk.append((f, p_bar(Tc)))
+    thermometer((-1.15, 0, 0.0), h=4.0, t_keys=tuple(tk))
+    gauge((0.95, 0, 2.1), keys=tuple(pk), vmax=12, r=0.95, name="gl")
+    if SHOT == "SLAW2":
+        camera(Vector((-0.1, 0, 3.6)), 10.5, 8, 4, 10, lens=50)  # obyektlar pastda, tepada p–T grafigi (AE)
+    else:
+        camera(Vector((-0.1, 0, 2.0)), 12.5, 6, -6, 2, lens=50)
+
 def S26():  # logo: shesterna + qizil nuqta
     paper_set(cell=0.5); studio()
     teeth = 12; r0, r1 = 0.9, 1.15
@@ -1060,14 +1126,15 @@ def S26():  # logo: shesterna + qizil nuqta
     ANCH["logo"] = Vector((0, 0, 2.0))
     camera(Vector((0, 0, 2.0)), 9.0, 4, -6, 6, lens=50)
 
-globals()[SHOT]()
+ALIAS = {"S5b": "S5", "S1b": "S1", "SLAW2": "SLAW"}
+globals()[ALIAS.get(SHOT, SHOT)]()
 finalize_interp()
 
 # ---------- Freestyle: faqat "obj" kolleksiyasi (qog'oz fonda chiziq yo'q) ----------
 vl = sc.view_layers[0]; vl.use_freestyle = True
 fs = vl.freestyle_settings; fs.crease_angle = math.radians(130)
 ls = fs.linesets[0] if fs.linesets else fs.linesets.new("L")
-ls.select_by_visibility = True; ls.select_silhouette = True; ls.select_border = True; ls.select_crease = True
+ls.select_by_visibility = True; ls.select_silhouette = True; ls.select_border = True; ls.select_crease = False
 ls.select_by_collection = True; ls.collection = col("obj"); ls.collection_negation = "INCLUSIVE"
 if ls.linestyle is None: ls.linestyle = bpy.data.linestyles.new("LS")
 ls.linestyle.color = srgb(GRAPH); ls.linestyle.thickness = LT; ls.linestyle.alpha = 0.85
