@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | 1 | Blender render tugagan, lekin «xato» (#195, 235, 236, 248–250, 260) | Kadrlar loyiha papkasiga yozilgan, AGENT_OUT bo'sh → worker xato deydi | `scripts/mac_lib/mac_job_helpers.py` `finish()`: hisobot + kontakt-varaq AGENT_OUT ga; linter blender `-a` render'da `finish(` talab qiladi | ✅ repo (test PASS) |
 | 2 | Drive yuklash yiqiladi (n8n ijro 3824/3827/3830, #254 atrofi) | AGENT_OUT da 0 baytli `ns03_render_log.txt` → Google Drive node «Invalid identifier» | `finish()` 0 baytli fayllarni olib tashlaydi; qoidaga yozildi | ✅ repo; ✅ workflow «Fayllarni ajratish» 0 baytni o'tkazadi (publish 19.12) |
-| 3 | `ffprobe` topilmadi (#179, 181, 183, 185) | worker PATH'ida ffprobe yo'q | probe v5 `~/AgentOfis/tools/bin/ffprobe` symlink (faqat yo'q bo'lsa) | ⏳ navbatda |
+| 3 | `ffprobe` topilmadi (#179, 181, 183, 185) | worker PATH'ida ffprobe yo'q | probe v5 (#266): ffprobe worker PATH'ida bor (n4.4.1), symlink kerak bo'lmadi; disk 364.6 GB bo'sh | ✅ |
 | 4 | 12 qator `navbatda` (#220, 221, 225–234) hech qachon ishlanmagan | Worker faqat `kutilmoqda` ni oladi | Qoida yozildi; bu qatorlar keyinroq qayta yuborilgan (#256–259), eskirgan | ✅ qoida; ✅ 12 qator `bekor` (19.12, vaqtinchalik workflow arxivlandi) |
 | 5 | 3 soatda to'xtatildi (#202) | worker TIMEOUT 3 soat | Qoida: ≤2.5 soatlik bo'laklar | ✅ qoida |
 | 6 | Mac'dan `git push` (#259) rc 128 | Mac'da GitHub login yo'q | Linter ogohlantiradi; natija Drive orqali | ✅ |
@@ -23,7 +23,7 @@
 - ✅ Muddati o'tgan 3 ta joylash workflow'i nofaol qilindi (19.12): UuS3doUaYcZfc5u8, nV8MwVDRJd5zMWVC, LCHFCwuuzIPyjWpA.
 
 ## Production o'zgarishlar (egasi 19.12 ruxsat berdi)
-1. ⏳ `worker.py`: «skript ishladi, fayl yo'q» → `tayyor` + ogohlantirish; 0 baytli faylni yubormaslik.
+1. ⏳ (sec2 bilan) `worker.py`: «skript ishladi, fayl yo'q» → `tayyor` + ogohlantirish; 0 baytli faylni yubormaslik.
 2. ✅ `Mac navbat — API` workflow: Drive'ga yuklashdan oldin 0 baytli binary'ni o'tkazib yuborish.
-3. ⏳ Token rotatsiyasi (job #267 navbatda).
+3. ⏳ Token rotatsiyasi: #267 tahlili — worker tokenni `~/AgentOfis/.agent_token` dan o'qiydi (kodda yo'q), launchd har daqiqa ishga tushiradi. `sec_rotate_step2.py` (lab-20261219-sec2, navbatda NS03 v2 renderlaridan keyin): yangi token `.agent_token.next` (600), worker yamog'i, n8n yangi xeshni qabul qilgach worker o'zi almashtiradi → keyin n8n faqat yangi xesh.
 4. ✅ 3 ta muddati o'tgan joylash workflow'ini nofaol qilish; 12 ta `navbatda` qatorni `bekor` qilish.
