@@ -128,7 +128,8 @@ try {
 log.close();
 ''' % dict(LOG=LOG, SEQ=SEQ, AEP=AEP, MP4=MP4, DATA=DATA)
 open(jsx, 'w', encoding='utf-8').write(J)
-p = subprocess.run(['osascript', '-e', 'with timeout of 3000 seconds', '-e', 'tell application "%s/Adobe After Effects 2027.app" to DoScriptFile "%s"' % (APP, jsx), '-e', 'end timeout'], capture_output=True, text=True, timeout=3100)
+osa = 'with timeout of 3000 seconds\ntell application "Adobe After Effects 2027" to DoScript "$.evalFile(' + "'" + jsx + "'" + ')"\nend timeout'
+p = subprocess.run(['osascript', '-e', osa], capture_output=True, text=True, timeout=3100)
 print('osascript', p.returncode, p.stdout[-500:], p.stderr[-800:])
 print(open(LOG).read()[-3000:] if os.path.exists(LOG) else 'NO LOG')
 if not os.path.exists(MP4): raise SystemExit('mp4 yo`q')
