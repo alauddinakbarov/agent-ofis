@@ -66,8 +66,9 @@ try {
     fade(t, t0, t1); return t;
   }
   // ---- hook (0.3 - 3.9 s) ----
-  var hk0 = txt("HOOK_TAG", "NEYRO BUDS", 30, 600, ION, 540, 300, F3, 0.3, 3.9);
-  var hk1 = txt("HOOK", "Ichida nima bor?", 78, 0, WHITE, 540, 400, F1, 0.5, 3.9);
+  var hk0 = txt("HOOK_TAG", "NEYRO BUDS", 30, 600, ION, 540, 1450, F3, 0.3, 3.9);
+  var hk1 = txt("HOOK", "Ichida nima bor?", 78, 0, WHITE, 540, 1550, F1, 0.5, 3.9);
+  var hds = [hk0, hk1]; for (var q=0;q<2;q++){ var dsh = hds[q].property("ADBE Effect Parade").addProperty("ADBE Drop Shadow"); setp(dsh, "ADBE Drop Shadow-0001", DEEP); setp(dsh, "ADBE Drop Shadow-0002", 160); setp(dsh, "ADBE Drop Shadow-0004", 3); setp(dsh, "ADBE Drop Shadow-0005", 18); }
   // ---- section tag during exploded view ----
   txt("SEC", "ICHKI TUZILISH \u00B7 12 DETAL", 26, 300, WHITE, 540, 1700, F3, 7.4, 15.4);
   // ---- part labels ----
