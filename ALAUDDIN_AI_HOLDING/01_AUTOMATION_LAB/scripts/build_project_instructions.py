@@ -23,6 +23,15 @@ Bu chatda faqat reja, matn va tekshiruv qilinadi. Fayl yaratish, render va nashr
 4. Natijani tekshir: `mac_navbat`/`holding_topshiriqlar` qatorini run_id bo'yicha o'qi (butun skriptni chatga chiqarma), Drive faylini och, sifat mezonlari bilan solishtir va `natija` ustunini yangila.
 """
 
+MAC_RULES = """### Mac navbat qoidalari (2026-12-19 tahlilidan, majburiy)
+- Yangi qator faqat holat=`kutilmoqda` bilan yoziladi (`navbatda` va boshqa so'z yozilsa, worker uni hech qachon olmaydi).
+- Render/montaj natijasi loyiha papkasiga yozilsa ham, oxirida `mac_job_helpers.finish(sarlavha, log=..., frames_dir=..., files=[...])` chaqir (`~/AgentOfis/holding/ALAUDDIN_AI_HOLDING/01_AUTOMATION_LAB/scripts/mac_lib/mac_job_helpers.py`, `exec(open(...).read())`). Aks holda AGENT_OUT bo'sh qoladi va ish soxta «xato» bo'ladi.
+- AGENT_OUT da 0 baytli fayl qoldirma: n8n Drive yuklashi butunlay yiqiladi. 40 MB dan katta faylni Drive'ga yuborma, Mac'da qoldirib yo'lini yoz.
+- Bitta job 3 soatdan oshsa worker uni to'xtatadi: renderni ≤2.5 soatlik bo'laklarga bo'l.
+- Mac'dan `git push` ishlamaydi (GitHub login yo'q). Kod olish: `git -C ~/AgentOfis/holding fetch origin <branch>` keyin `git show FETCH_HEAD:<yo'l>`.
+- ffmpeg/ffprobe: to'liq yo'l `~/AgentOfis/tools/bin/` yoki `~/AgentOfis/keyframes/.keyframes/bin/`.
+"""
+
 QC = """## Sifat nazorati (har natijadan oldin, majburiy)
 - Umumiy QC skill: `quality-control` (`SHARED_SKILLS/quality-control`). Rasm: `qc_check.py image <fayl> --profile {img}`; video: `qc_check.py video <fayl> --profile {vid}`. Verdict PASS bo'lmasa, natija «tayyor» deyilmaydi.
 - Bu skriptlar chatda ishlamaydi: QC `claude_code` ijrochisi (mac_navbat + holding_run.py) yoki `mac_navbat` python job orqali Mac'dagi `~/AgentOfis/holding/ALAUDDIN_AI_HOLDING/SHARED_SKILLS/quality-control/scripts/` dan ishga tushiriladi; natija JSON'i Drive'ga tushadi va sen uni o'qib verdiktni aytasan.
@@ -101,6 +110,7 @@ def build():
         txt += "Vosita tanlash qoidasi: eng kuchli BEPUL vosita birinchi. Pullik vosita faqat egasi tasdig'i bilan. Holati «missing» bo'lgan vosita va'da qilinmaydi.\n"
         txt += "\n## Ish ketma-ketligi\n" + "".join(f"{i}. {a}\n" for i, a in enumerate(s["flow"], 1))
         txt += "\n" + ROUTING.format(pid=pid, short=short[pid], skill=p["skill"], dir=p["dir"])
+        txt += "\n" + MAC_RULES
         txt += "\n" + QC.format(img=s["img"], vid=s["vid"], extra_qc=s["extra_qc"])
         txt += "\n" + RULES
         f = OUT / f"{p['dir']}.md"

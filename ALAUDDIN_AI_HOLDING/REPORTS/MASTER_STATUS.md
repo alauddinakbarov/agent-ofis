@@ -17,6 +17,7 @@ Sana: 2026-12-15 · Tayyorladi: Claude (TEMUR rolida) · Repo: `alauddinakbarov/
 | Umumiy skill'lar Mac Claude Code'da | ✅ 10 ta symlink `~/.claude/skills` | install_v1 job (15-dek) |
 | Claude Project → Mac Claude Code (skill/QC) | ✅ `holding_run.py`, test #142 rc 0 | `REPORTS/2026-12-15_holding_integration.md` (2-bosqich) |
 | Tashqi video/motion/three.js skill'lar (Mac) | ✅ 33 skill + yt-dlp, audit → o'rnatish | `INTEGRATIONS/skills_inventory.md` |
+| Tizim tekshiruvi 19-dek | ✅ 7 xato turi topildi, repo tomonda tuzatildi; 4 ta production o'zgarish ruxsat kutmoqda | `REPORTS/2026-12-19_tizim_tekshiruvi.md` |
 | Egasi qo'li kerak: Full Disk Access, ElevenLabs kirish, Twinmotion | ⏳ | `INTEGRATIONS/claude_projects_bridge.md` → Cheklovlar |
 | 8 ta Claude Project Instructions | ✅ tayyor | `INTEGRATIONS/claude_projects/*.md` |
 

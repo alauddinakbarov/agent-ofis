@@ -22,6 +22,10 @@ if re.search(r"(shutil\.rmtree|os\.remove|rm -rf)", src):
     errs.append("o'chirish buyrug'i bor — qo'lda tekshir")
 if re.search(r"(token|api[_-]?key|password)\s*=\s*['\"][^'\"]{8,}", src, re.I):
     errs.append("maxfiy kalitga o'xshash qiymat bor")
+if re.search(r"git[\"', ]+push|git push", src):
+    errs.append("Mac'dan git push ishlamaydi (GitHub login yo'q): natijani AGENT_OUT orqali Drive'ga ber")
+if a.dastur == "blender" and re.search(r"-a['\"]|render\(animation", src) and "finish(" not in src:
+    errs.append("render natijasi AGENT_OUT ga tushmaydi: oxirida mac_job_helpers.finish(..., frames_dir=...) chaqir")
 if len(src) > 60000:
     errs.append("skript juda katta: faylni Mac'ga commit qilib, qisqa exec() qatori yubor")
 if errs:
