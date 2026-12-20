@@ -16,7 +16,9 @@ Sana: 2026-12-15 · Tayyorladi: Claude (TEMUR rolida) · Repo: `alauddinakbarov/
 | Mac ijro: Blender / FreeCAD / Remotion | ✅ real ishga tushirildi | mac_navbat probe v3 (15-dek) |
 | Umumiy skill'lar Mac Claude Code'da | ✅ 10 ta symlink `~/.claude/skills` | install_v1 job (15-dek) |
 | Claude Project → Mac Claude Code (skill/QC) | ✅ `holding_run.py`, test #142 rc 0 | `REPORTS/2026-12-15_holding_integration.md` (2-bosqich) |
-| Egasi qo'li kerak: Full Disk Access, ElevenLabs kirish, Twinmotion/DaVinci | ⏳ | `INTEGRATIONS/claude_projects_bridge.md` → Cheklovlar |
+| Tashqi video/motion/three.js skill'lar (Mac) | ✅ 33 skill + yt-dlp, audit → o'rnatish | `INTEGRATIONS/skills_inventory.md` |
+| Tizim tekshiruvi 19-dek | ✅ 7 xato turi topildi, repo tomonda tuzatildi; 4 ta production o'zgarish ruxsat kutmoqda | `REPORTS/2026-12-19_tizim_tekshiruvi.md` |
+| Egasi qo'li kerak: Full Disk Access, ElevenLabs kirish, Twinmotion | ⏳ | `INTEGRATIONS/claude_projects_bridge.md` → Cheklovlar |
 | 8 ta Claude Project Instructions | ✅ tayyor | `INTEGRATIONS/claude_projects/*.md` |
 
 ## 2. Audit natijasi
@@ -58,7 +60,7 @@ Pastdagi "Keyingi qadam" bo'limiga qarang.
 - Qayta ishlatiladigan vosita: `hero_scene.py` — keyingi PC qadamlari uchun shablon.
 
 ## 7. Yagona tizim integratsiyasi (2026-12-15, 2-bosqich)
-- **Inventar:** 67 sinxron skill + 10 holding skill; Mac: Blender 5.3.0, FreeCAD 1.1.4, Remotion 4.0.548, Keyframes 0.2.14, Claude Code 2.1.345, CapCut, Shapr3D, Figma, Canva, Cursor. Twinmotion va DaVinci Resolve o'rnatilmagan. Tafsilot: `INTEGRATIONS/skills_inventory.md` va `integrations_status.md`.
+- **Inventar:** 67 sinxron skill + 10 holding skill; Mac: Blender 5.3.0, FreeCAD 1.1.4, Remotion 4.0.548, Keyframes 0.2.14, Claude Code 2.1.345, CapCut, Shapr3D, Figma, Canva, Cursor. Twinmotion o'rnatilmagan; DaVinci Resolve 21.2.1 ✅ bor (`~/Desktop/DaVinci Resolve.app`, probe #148); After Effects 2027 ✅ (aerender, #146). Tafsilot: `INTEGRATIONS/skills_inventory.md` va `integrations_status.md`.
 - **Umumiy skill'lar:** `SHARED_SKILLS/install_shared_skills.sh` (faqat symlink, ustidan yozmaydi). Mac'da repo `~/AgentOfis/holding` ga klonlandi va 10 skill `~/.claude/skills` ga ulandi, ya'ni ular Mac'dagi barcha Claude Code loyihalarida ko'rinadi.
 - **Loyiha xotirasi:** har loyihada `MEMORY.md`, CLAUDE.md'da `@MEMORY.md` + `@brand/brand-card.md` importi.
 - **Izolyatsiya:** `quality-control/scripts/isolation_check.py` boshqa loyihaning brend belgilarini (HEX, shrift, nom) topadi. Birinchi ishga tushirishda mening xatoyimni ushladi: MEMORY.md boshqa brendlarni sanab o'tgan edi, tuzatildi.

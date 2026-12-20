@@ -37,5 +37,20 @@ for p in reg:
     bad+=not ok; print(("PASS" if ok else "FAIL"),f.name,miss,leak,len(sec))
 sys.exit(1 if bad else 0)
 PY
+echo "== mac_job_helpers + mac_job lint"
+TJ=$(mktemp -d); mkdir -p "$TJ/fr" "$TJ/out"; python3 - "$TJ" <<'PY' || fail=1
+import os,sys; t=sys.argv[1]
+from PIL import Image
+for i in range(10): Image.new("RGB",(64,96),(i*20,90,200)).save(f"{t}/fr/f{i:04d}.png")
+os.environ["AGENT_OUT"]=t+"/out"; open(t+"/out/zero.bin","w").close()
+exec(open("01_AUTOMATION_LAB/scripts/mac_lib/mac_job_helpers.py").read())
+finish("t",log="x",frames_dir=t+"/fr",files=[t+"/fr/f0001.png"])
+o=sorted(os.listdir(t+"/out")); ok="hisobot.txt" in o and "zero.bin" not in o and all(os.path.getsize(t+"/out/"+f)>0 for f in o)
+print("PASS helpers" if ok else "FAIL helpers", o); sys.exit(0 if ok else 1)
+PY
+printf 'import subprocess\nsubprocess.run(["git","push"])\n' > "$TJ/bad.py"
+python3 01_AUTOMATION_LAB/.claude/skills/automation-lab-engineer/scripts/mac_job.py --dastur python --script "$TJ/bad.py" --fayl x --run-id t 2>&1 | grep -q "git push" && echo "PASS lint git push" || { echo "FAIL lint git push"; fail=1; }
+grep -q "kutilmoqda" INTEGRATIONS/claude_projects/04_BU_NIMADAN_YASALGAN.md && echo "PASS mac rules in instructions" || { echo "FAIL mac rules"; fail=1; }
+rm -rf "$TJ"
 echo "== RESULT: $([ $fail -eq 0 ] && echo ALL PASS || echo FAILURES)"
 } 2>&1 | tee "$LOG"; grep -q "ALL PASS" "$LOG"

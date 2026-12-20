@@ -14,6 +14,7 @@ Har topshiriq oxirida yangilanadi (xato → sabab → yangi qoida/test → saboq
 
 ## Saboqlar (xato → qoida)
 - 2026-12-15: mac_navbat job skripti repodagi faylni `exec(open(...))` bilan chaqirgan, fayl hali pull qilinmagan → FileNotFoundError (#141). Qoida: yangi skript job ichiga to'liq matn bilan beriladi yoki avval pull qilinadi.
+- 2026-12-19: render kadrlari loyiha papkasiga yozilib AGENT_OUT bo'sh qolsa worker «xato» deydi; 0 baytli fayl n8n Drive yuklashini yiqitadi. Qoida: har Mac job oxirida `mac_job_helpers.finish()`; holat faqat `kutilmoqda`.
 
 ## Izolyatsiya
 Bu loyihada faqat `brand/brand-card.md` ishlatiladi. Boshqa loyihalarning brend belgilari (ro'yxati: `../00_TEMUR/registry/projects.json` → brand_tokens) bu papkada uchramasligi kerak.
