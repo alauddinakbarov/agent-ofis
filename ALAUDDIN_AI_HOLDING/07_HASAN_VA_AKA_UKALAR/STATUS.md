@@ -10,6 +10,7 @@ Yangilandi: 2026-12-15 (run_id `hasan-20261215-0645-route-test`).
 | 2026-12-15 | init | done | Workspace yaratildi (bootstrap) |
 | 2026-12-15 | skill-v1 | done | Skill `hasan-aka-ukalar-studio`: validator PASS, tests PASS |
 | 2026-12-15 | hasan-20261215-0645-route-test | done | Doimiy fayllar yangilandi, integratsiyalar sinaldi (pastda) |
+| 2026-12-20 | — | kutilmoqda | AE real render sinovi qoldirildi: mac_navbat navbati to'xtagan (#284–#288 19-dekdan beri `kutilmoqda`, worker token almashuvi Automation Lab'da). Worker tiklangach bajariladi |
 
 ## Integratsiyalar (2026-12-15, faqat bepul o'qish/dry-run)
 | Bo'g'in | Natija | Dalil |
