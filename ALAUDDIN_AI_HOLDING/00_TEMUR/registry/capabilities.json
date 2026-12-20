@@ -131,10 +131,17 @@
     "claude_code_cloud"
    ],
    "skills": [
+    "animated-infographic",
+    "chart-animation",
+    "explainer-video",
+    "hyperframes",
+    "lower-thirds",
+    "motion-broll",
+    "motion-video-director",
     "remotion-best-practices",
-    "remotion-render",
     "remotion-captions",
-    "hyperframes"
+    "remotion-render",
+    "sound-effects"
    ],
    "cost": "free",
    "status": "verified",
@@ -175,8 +182,11 @@
     "mac_navbat"
    ],
    "skills": [
-    "video-use",
-    "auto-editor"
+    "auto-editor",
+    "claude-shorts",
+    "ffmpeg-skill",
+    "ghost-editor",
+    "video-use"
    ],
    "cost": "free",
    "status": "verified"
@@ -331,6 +341,25 @@
    ],
    "cost": "free",
    "status": "verified"
+  },
+  {
+   "id": "video_download",
+   "keywords": [
+    "yuklab ol",
+    "download",
+    "yt-dlp",
+    "havola",
+    "referens video"
+   ],
+   "tool": "yt-dlp 2026.12.12 (~/.local/bin/yt-dlp)",
+   "where": [
+    "claude_code_mac",
+    "mac_navbat"
+   ],
+   "skills": [],
+   "cost": "free",
+   "status": "verified",
+   "evidence": "#155: uv tool install, --version rc 0 (2026-12-15). Mualliflik huquqi: faqat referens/tahlil uchun."
   }
  ]
 }
