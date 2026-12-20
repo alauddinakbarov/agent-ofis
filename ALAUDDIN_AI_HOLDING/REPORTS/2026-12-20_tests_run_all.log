@@ -1,0 +1,110 @@
+== validate_skill (all)
+PASS quality-control
+PASS temur-holding-ceo
+PASS automation-lab-engineer
+PASS sxf-house-studio
+PASS ai-architecture-studio
+PASS bu-nimadan-yasalgan-production
+PASS nega-shunday-physics
+PASS frames-1618-art
+PASS hasan-aka-ukalar-studio
+== external skills (frontmatter + references only)
+PASS external 03_AI_ARCHITECTURE/.claude/skills/archivision-studio/
+== SHARED_SKILLS/quality-control/tests/run_tests.sh
+PASS good image
+PASS bad image rejected
+PASS missing file -> exit 2
+PASS video pilot
+PASS quality-control
+== 00_TEMUR/tests/run_tests.sh
+PASS route PC video
+PASS route Hasan
+PASS route n8n
+PASS unknown project rejected
+PASS no criteria rejected
+PASS schema valid
+PASS done without evidence rejected
+PASS done with pending approval rejected
+PASS done after evidence+approval
+PASS QC FAIL blocks gate
+PASS report written
+PASS TASKS.md appended
+PASS plan: pullik ovoz tasdiq talab qiladi
+PASS plan: nashr tasdiq talab qiladi
+PASS plan: yo'q vosita yashirilmaydi
+PASS plan: loyiha skill'i
+PASS intake: jadval ustunlari
+== 00_TEMUR/.claude/skills/temur-holding-ceo/tests/run_tests.sh
+PASS route PC video
+PASS route Hasan
+PASS route n8n
+PASS unknown project rejected
+PASS no criteria rejected
+PASS schema valid
+PASS done without evidence rejected
+PASS done with pending approval rejected
+PASS done after evidence+approval
+PASS QC FAIL blocks gate
+PASS report written
+PASS TASKS.md appended
+PASS plan: pullik ovoz tasdiq talab qiladi
+PASS plan: nashr tasdiq talab qiladi
+PASS plan: yo'q vosita yashirilmaydi
+PASS plan: loyiha skill'i
+PASS intake: jadval ustunlari
+== 01_AUTOMATION_LAB/.claude/skills/automation-lab-engineer/tests/run_tests.sh
+PASS bootstrap creates structure
+PASS bootstrap idempotent
+PASS existing file preserved
+PASS mac_job good script -> JSON
+PASS mac_job rejects no AGENT_OUT
+PASS mac_job rejects secret
+PASS check_stack runs
+== 02_SXF_HOUSE/.claude/skills/sxf-house-studio/tests/run_tests.sh
+PASS compare_sheet layout and content
+== 03_AI_ARCHITECTURE/.claude/skills/ai-architecture-studio/tests/run_tests.sh
+PASS good plan passes, area 80 m2
+PASS bad plan: >=5 problems found (5)
+== 04_BU_NIMADAN_YASALGAN/.claude/skills/bu-nimadan-yasalgan-production/tests/run_tests.sh
+PASS silence_timing finds 2 segments
+PASS contact_sheet created
+== 05_NEGA_SHUNDAY/.claude/skills/nega-shunday-physics/tests/run_tests.sh
+PASS paper_grid size/colour/guides
+== 06_1618_FRAMES/.claude/skills/frames-1618-art/tests/run_tests.sh
+PASS phi intersections correct (1080/phi^2=412.5)
+PASS overlay written
+PASS caption has AI disclosure
+PASS REELS without model rejected
+PASS http + naive time rejected
+== 07_HASAN_VA_AKA_UKALAR/.claude/skills/hasan-aka-ukalar-studio/tests/run_tests.sh
+PASS brand palette frame passes
+PASS off-brand magenta fails
+PASS storyboard timing (>=2s, covers song)
+PASS shot <2s rejected
+== isolation (brendlar aralashmasligi)
+ISOLATION PASS (0 ta)
+== project memory + CLAUDE.md imports
+PASS memory/imports
+== install_shared_skills (temp HOME, 2 marta: idempotent)
+PASS install idempotent
+PASS shared skill resolves
+== Claude Project instructions (bo'limlar, izolyatsiya, maxfiy kalit yo'q)
+PASS 00_TEMUR.md [] [] 0
+PASS 01_AUTOMATION_LAB.md [] [] 0
+PASS 02_SXF_HOUSE.md [] [] 0
+PASS 03_AI_ARCHITECTURE.md [] [] 0
+PASS 04_BU_NIMADAN_YASALGAN.md [] [] 0
+PASS 05_NEGA_SHUNDAY.md [] [] 0
+PASS 06_1618_FRAMES.md [] [] 0
+PASS 07_HASAN_VA_AKA_UKALAR.md [] [] 0
+== mac_job_helpers + mac_job lint
+t
+kadrlar: 10 ta (/tmp/tmp.4W9k2LsreS/fr); kontakt-varaq: bor
+yuklandi: f0001.png
+
+LOG:
+x
+PASS helpers ['f0001.png', 'hisobot.txt', 'kadrlar_sheet.jpg']
+PASS lint git push
+PASS mac rules in instructions
+== RESULT: ALL PASS
