@@ -79,12 +79,12 @@
    "dir": "04_BU_NIMADAN_YASALGAN",
    "name": "Bu nimadan yasalgan?",
    "skill": "bu-nimadan-yasalgan-production",
-   "mission": "O'zbekcha (va EN 'What Is It Made Of?') qurilma ichini ochib ko'rsatuvchi premium 3D explainer va PC yig'ish videolari.",
+   "mission": "Buyumlar, texnologiya, avtomobil, elektronika va mexanik qurilmalarning ichki tuzilishi, ishlab chiqarilishi va yig'ilishini premium fotorealistik CGI videolar bilan ko'rsatish (UZ «Bu nimadan yasalgan?» va EN «What Is It Made Of?» alohida).",
    "channels": [
-    "YouTube: Bu nimadan yasalgan?",
-    "YouTube: What Is It Made Of?",
-    "Instagram: nimadanyasalgan",
-    "Instagram: whatsinside"
+    "YouTube UZ: Bu nimadan yasalgan? @nimadanyasalgan",
+    "YouTube EN: What Is It Made Of? @whatsinside.explained",
+    "Instagram UZ: nimadanyasalgan",
+    "Instagram EN: whatsinside_explained"
    ],
    "n8n": [
     "CY4n4skYO6i3tkjL",

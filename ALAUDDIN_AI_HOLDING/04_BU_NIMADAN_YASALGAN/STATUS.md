@@ -1,6 +1,6 @@
 # Bu nimadan yasalgan? — holat
 
-Yangilandi: 2026-12-15 (run_id `bny-20261215-0705-route-test`).
+Yangilandi: 2026-12-20 (run_id `bny-20261215-0705-route-test`; Claude Project ko'rsatmasi generator orqali qayta yaratildi).
 
 ## Jurnal
 | Sana | run_id | Holat | Izoh |
@@ -31,7 +31,7 @@ Yangilandi: 2026-12-15 (run_id `bny-20261215-0705-route-test`).
 | TikTok | ❌ yo'q | n8n credential va hisob topilmadi |
 | Facebook sahifa | ❓ tekshirilmadi | n8n'da Instagram/Facebook Graph credential bor; alohida FB sahifa nashri sinalmagan |
 | n8n Temur (0KuWuNEMdH802MVz) va bo'limlar | ◻️ chaqirilmadi | LLM tokeni sarflaydi; faqat egasi so'rasa |
-| n8n PC01 jadvalli nashr (nV8M…, LCHF…) | ⚠️ hali aktiv | 14-dek bajarildi. Sana qo'riqchisi (`toISODate()==='2026-12-14'` + staticData) qayta nashrni to'xtatadi, lekin keraksiz aktiv triggerlar. O'chirish — egasi qarori |
+| n8n PC01 jadvalli nashr (nV8M…, LCHF…) | ✅ nofaol | 14-dek bajarildi; 19-dek Automation Lab nofaol qildi (`REPORTS/2026-12-19_tizim_tekshiruvi.md`) |
 | n8n agentlari (first-class) | — | n8n'da Agent artefakti yo'q; agentlar = `Bo'lim: …` sub-workflowlari |
 | Drive natija fayllarini bulutdan o'qish | ⚠️ | Drive havolasi bor; mazmuni `mac_navbat.log` dan o'qildi |
 
@@ -40,4 +40,4 @@ Yangilandi: 2026-12-15 (run_id `bny-20261215-0705-route-test`).
 2. DaVinci Resolve o'rnatilsinmi (bepul versiya)?
 3. TikTok va Facebook profillari bormi? Bo'lsa nomlari.
 4. EN diktor ovozi (ElevenLabs) — qaysi?
-5. PC01 jadvalli nashr workflowlari (nV8MwVDRJd5zMWVC, LCHFCwuuzIPyjWpA) o'chirib qo'yilsinmi?
+5. ~~PC01 jadvalli nashr workflowlari~~ — hal qilindi 2026-12-19: nofaol qilingan.
