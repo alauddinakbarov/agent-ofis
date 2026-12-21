@@ -27,3 +27,8 @@
 2. ✅ `Mac navbat — API` workflow: Drive'ga yuklashdan oldin 0 baytli binary'ni o'tkazib yuborish.
 3. ⏳ Token rotatsiyasi: #267 tahlili — worker tokenni `~/AgentOfis/.agent_token` dan o'qiydi (kodda yo'q), launchd har daqiqa ishga tushiradi. `sec_rotate_step2.py` (lab-20261219-sec2, navbatda NS03 v2 renderlaridan keyin): yangi token `.agent_token.next` (600), worker yamog'i, n8n yangi xeshni qabul qilgach worker o'zi almashtiradi → keyin n8n faqat yangi xesh.
 4. ✅ 3 ta muddati o'tgan joylash workflow'ini nofaol qilish; 12 ta `navbatda` qatorni `bekor` qilish.
+
+## Qo'shimcha (2026-12-20/21)
+- ✅ `Mac navbat — API`: «Fayllarni ajratish» 0 baytni o'tkazadi (publish); 3 ta eski workflow nofaol; 12 qator `bekor`.
+- ⏳ Token rotatsiyasi `lab-20261219-sec2` (#285) navbatda. Mac navbati 19.12 14:07–20.12 06:29 UTC va 20.12 09:16 UTC dan beri to'xtagan/juda sekin (#277 19+ soat «ishlanmoqda»). Ehtimoliy sabab: Mac uyqusi (macOS monotonic soat uyquda yurmaydi → worker 3 soatlik TIMEOUT ham ishlamaydi). Egasi: uyquni o'chirish / Mac'ni tekshirish.
+- #276: render tayyor, lekin Drive yuklash `read operation timed out` (Mac → n8n /fayl, 300 s). Kuzatish kerak.
