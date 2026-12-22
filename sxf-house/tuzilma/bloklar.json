@@ -1,0 +1,3916 @@
+{
+ "manba": "Downloads/SXF TATU rejalari; 4-5 blok podval va 1-qavat 2-3 blokdan moslangan (egasi 22-dek)",
+ "balandlik_m": {
+  "podval": 4.5,
+  "q1_magazin": 4.5,
+  "q2_12": 3.2,
+  "texnik_13": 2.8
+ },
+ "raqamlash": "har blokda 2-qavatdan 1..99; qavatda tamburdan kirganda o'ng tomondan boshlab aylana",
+ "bloklar": [
+  {
+   "blok": 1,
+   "oq": "35,4 × 23,8",
+   "podval": {
+    "sklad": [
+     118.1,
+     50.6,
+     62.5,
+     50.6,
+     159.6
+    ],
+    "texnik": {
+     "tex_pomeshenie": 114.6,
+     "tex_xona": 34.8,
+     "nasosnaya": 16.7
+    }
+   },
+   "mag": [
+    127.4,
+    119.0,
+    70.8,
+    134.7,
+    127.4
+   ],
+   "moslangan": false,
+   "juft": [
+    [
+     "2K",
+     54.8
+    ],
+    [
+     "3K",
+     86.9
+    ],
+    [
+     "2K",
+     73.2
+    ],
+    [
+     "2K",
+     63.5
+    ],
+    [
+     "2K",
+     64.9
+    ],
+    [
+     "2K",
+     63.5
+    ],
+    [
+     "2K",
+     73.2
+    ],
+    [
+     "3K",
+     86.9
+    ],
+    [
+     "2K",
+     62.7
+    ]
+   ],
+   "toq": null,
+   "kvartiralar": [
+    {
+     "raqam": 1,
+     "qavat": 2,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 2,
+     "qavat": 2,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 3,
+     "qavat": 2,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 4,
+     "qavat": 2,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 5,
+     "qavat": 2,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 6,
+     "qavat": 2,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 7,
+     "qavat": 2,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 8,
+     "qavat": 2,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 9,
+     "qavat": 2,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.7
+    },
+    {
+     "raqam": 10,
+     "qavat": 3,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 11,
+     "qavat": 3,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 12,
+     "qavat": 3,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 13,
+     "qavat": 3,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 14,
+     "qavat": 3,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 15,
+     "qavat": 3,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 16,
+     "qavat": 3,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 17,
+     "qavat": 3,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 18,
+     "qavat": 3,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.7
+    },
+    {
+     "raqam": 19,
+     "qavat": 4,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 20,
+     "qavat": 4,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 21,
+     "qavat": 4,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 22,
+     "qavat": 4,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 23,
+     "qavat": 4,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 24,
+     "qavat": 4,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 25,
+     "qavat": 4,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 26,
+     "qavat": 4,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 27,
+     "qavat": 4,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.7
+    },
+    {
+     "raqam": 28,
+     "qavat": 5,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 29,
+     "qavat": 5,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 30,
+     "qavat": 5,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 31,
+     "qavat": 5,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 32,
+     "qavat": 5,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 33,
+     "qavat": 5,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 34,
+     "qavat": 5,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 35,
+     "qavat": 5,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 36,
+     "qavat": 5,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.7
+    },
+    {
+     "raqam": 37,
+     "qavat": 6,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 38,
+     "qavat": 6,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 39,
+     "qavat": 6,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 40,
+     "qavat": 6,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 41,
+     "qavat": 6,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 42,
+     "qavat": 6,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 43,
+     "qavat": 6,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 44,
+     "qavat": 6,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 45,
+     "qavat": 6,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.7
+    },
+    {
+     "raqam": 46,
+     "qavat": 7,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 47,
+     "qavat": 7,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 48,
+     "qavat": 7,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 49,
+     "qavat": 7,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 50,
+     "qavat": 7,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 51,
+     "qavat": 7,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 52,
+     "qavat": 7,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 53,
+     "qavat": 7,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 54,
+     "qavat": 7,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.7
+    },
+    {
+     "raqam": 55,
+     "qavat": 8,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 56,
+     "qavat": 8,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 57,
+     "qavat": 8,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 58,
+     "qavat": 8,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 59,
+     "qavat": 8,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 60,
+     "qavat": 8,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 61,
+     "qavat": 8,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 62,
+     "qavat": 8,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 63,
+     "qavat": 8,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.7
+    },
+    {
+     "raqam": 64,
+     "qavat": 9,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 65,
+     "qavat": 9,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 66,
+     "qavat": 9,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 67,
+     "qavat": 9,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 68,
+     "qavat": 9,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 69,
+     "qavat": 9,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 70,
+     "qavat": 9,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 71,
+     "qavat": 9,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 72,
+     "qavat": 9,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.7
+    },
+    {
+     "raqam": 73,
+     "qavat": 10,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 74,
+     "qavat": 10,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 75,
+     "qavat": 10,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 76,
+     "qavat": 10,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 77,
+     "qavat": 10,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 78,
+     "qavat": 10,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 79,
+     "qavat": 10,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 80,
+     "qavat": 10,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 81,
+     "qavat": 10,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.7
+    },
+    {
+     "raqam": 82,
+     "qavat": 11,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 83,
+     "qavat": 11,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 84,
+     "qavat": 11,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 85,
+     "qavat": 11,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 86,
+     "qavat": 11,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 87,
+     "qavat": 11,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 88,
+     "qavat": 11,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 89,
+     "qavat": 11,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 90,
+     "qavat": 11,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.7
+    },
+    {
+     "raqam": 91,
+     "qavat": 12,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 92,
+     "qavat": 12,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 93,
+     "qavat": 12,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 94,
+     "qavat": 12,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 95,
+     "qavat": 12,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 96,
+     "qavat": 12,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 97,
+     "qavat": 12,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.2
+    },
+    {
+     "raqam": 98,
+     "qavat": 12,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 86.9
+    },
+    {
+     "raqam": 99,
+     "qavat": 12,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.7
+    }
+   ],
+   "jami": {
+    "kv": 99,
+    "k2": 77,
+    "k3": 22,
+    "m2": 6925.6
+   }
+  },
+  {
+   "blok": 2,
+   "oq": "34,2 × 23,4",
+   "podval": {
+    "sklad": [
+     118.1,
+     50.6,
+     62.3,
+     50.6,
+     161.8
+    ],
+    "texnik": {
+     "tex_pomeshenie": 106.0,
+     "tex_xona": 34.8,
+     "nasosnaya": 16.7
+    }
+   },
+   "mag": [
+    127.4,
+    119.0,
+    70.8,
+    134.7,
+    121.3
+   ],
+   "moslangan": false,
+   "juft": [
+    [
+     "2K",
+     63.6
+    ],
+    [
+     "2K",
+     66.5
+    ],
+    [
+     "2K",
+     54.7
+    ],
+    [
+     "2K",
+     64.2
+    ],
+    [
+     "2K",
+     64.9
+    ],
+    [
+     "2K",
+     63.5
+    ],
+    [
+     "2K",
+     73.8
+    ],
+    [
+     "3K",
+     87.5
+    ],
+    [
+     "2K",
+     54.8
+    ]
+   ],
+   "toq": [
+    [
+     "2K",
+     63.2
+    ],
+    [
+     "2K",
+     66.5
+    ],
+    [
+     "2K",
+     54.7
+    ],
+    [
+     "2K",
+     64.0
+    ],
+    [
+     "2K",
+     64.9
+    ],
+    [
+     "2K",
+     63.5
+    ],
+    [
+     "2K",
+     73.8
+    ],
+    [
+     "3K",
+     87.5
+    ],
+    [
+     "2K",
+     54.8
+    ]
+   ],
+   "kvartiralar": [
+    {
+     "raqam": 1,
+     "qavat": 2,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 63.6
+    },
+    {
+     "raqam": 2,
+     "qavat": 2,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 3,
+     "qavat": 2,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 4,
+     "qavat": 2,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 5,
+     "qavat": 2,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 6,
+     "qavat": 2,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 7,
+     "qavat": 2,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 8,
+     "qavat": 2,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 9,
+     "qavat": 2,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 10,
+     "qavat": 3,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 63.2
+    },
+    {
+     "raqam": 11,
+     "qavat": 3,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 12,
+     "qavat": 3,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 13,
+     "qavat": 3,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 14,
+     "qavat": 3,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 15,
+     "qavat": 3,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 16,
+     "qavat": 3,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 17,
+     "qavat": 3,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 18,
+     "qavat": 3,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 19,
+     "qavat": 4,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 63.6
+    },
+    {
+     "raqam": 20,
+     "qavat": 4,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 21,
+     "qavat": 4,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 22,
+     "qavat": 4,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 23,
+     "qavat": 4,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 24,
+     "qavat": 4,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 25,
+     "qavat": 4,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 26,
+     "qavat": 4,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 27,
+     "qavat": 4,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 28,
+     "qavat": 5,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 63.2
+    },
+    {
+     "raqam": 29,
+     "qavat": 5,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 30,
+     "qavat": 5,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 31,
+     "qavat": 5,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 32,
+     "qavat": 5,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 33,
+     "qavat": 5,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 34,
+     "qavat": 5,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 35,
+     "qavat": 5,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 36,
+     "qavat": 5,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 37,
+     "qavat": 6,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 63.6
+    },
+    {
+     "raqam": 38,
+     "qavat": 6,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 39,
+     "qavat": 6,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 40,
+     "qavat": 6,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 41,
+     "qavat": 6,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 42,
+     "qavat": 6,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 43,
+     "qavat": 6,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 44,
+     "qavat": 6,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 45,
+     "qavat": 6,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 46,
+     "qavat": 7,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 63.2
+    },
+    {
+     "raqam": 47,
+     "qavat": 7,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 48,
+     "qavat": 7,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 49,
+     "qavat": 7,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 50,
+     "qavat": 7,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 51,
+     "qavat": 7,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 52,
+     "qavat": 7,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 53,
+     "qavat": 7,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 54,
+     "qavat": 7,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 55,
+     "qavat": 8,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 63.6
+    },
+    {
+     "raqam": 56,
+     "qavat": 8,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 57,
+     "qavat": 8,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 58,
+     "qavat": 8,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 59,
+     "qavat": 8,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 60,
+     "qavat": 8,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 61,
+     "qavat": 8,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 62,
+     "qavat": 8,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 63,
+     "qavat": 8,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 64,
+     "qavat": 9,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 63.2
+    },
+    {
+     "raqam": 65,
+     "qavat": 9,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 66,
+     "qavat": 9,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 67,
+     "qavat": 9,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 68,
+     "qavat": 9,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 69,
+     "qavat": 9,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 70,
+     "qavat": 9,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 71,
+     "qavat": 9,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 72,
+     "qavat": 9,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 73,
+     "qavat": 10,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 63.6
+    },
+    {
+     "raqam": 74,
+     "qavat": 10,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 75,
+     "qavat": 10,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 76,
+     "qavat": 10,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 77,
+     "qavat": 10,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 78,
+     "qavat": 10,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 79,
+     "qavat": 10,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 80,
+     "qavat": 10,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 81,
+     "qavat": 10,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 82,
+     "qavat": 11,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 63.2
+    },
+    {
+     "raqam": 83,
+     "qavat": 11,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 84,
+     "qavat": 11,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 85,
+     "qavat": 11,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 86,
+     "qavat": 11,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 87,
+     "qavat": 11,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 88,
+     "qavat": 11,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 89,
+     "qavat": 11,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 90,
+     "qavat": 11,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 91,
+     "qavat": 12,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 63.6
+    },
+    {
+     "raqam": 92,
+     "qavat": 12,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 93,
+     "qavat": 12,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 94,
+     "qavat": 12,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 95,
+     "qavat": 12,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 96,
+     "qavat": 12,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 97,
+     "qavat": 12,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 98,
+     "qavat": 12,
+     "tartib": 8,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 99,
+     "qavat": 12,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 54.8
+    }
+   ],
+   "jami": {
+    "kv": 99,
+    "k2": 88,
+    "k3": 11,
+    "m2": 6525.5
+   }
+  },
+  {
+   "blok": 3,
+   "oq": "34,2 × 23,8",
+   "podval": {
+    "sklad": [
+     118.1,
+     50.6,
+     62.3,
+     50.6,
+     161.8
+    ],
+    "texnik": {
+     "tex_pomeshenie": 106.0,
+     "tex_xona": 34.8,
+     "nasosnaya": 16.7
+    }
+   },
+   "mag": [
+    127.4,
+    119.0,
+    70.8,
+    134.7,
+    121.3
+   ],
+   "moslangan": false,
+   "juft": [
+    [
+     "2K",
+     54.8
+    ],
+    [
+     "3K",
+     87.5
+    ],
+    [
+     "2K",
+     59.5
+    ],
+    [
+     "2K",
+     63.5
+    ],
+    [
+     "2K",
+     64.9
+    ],
+    [
+     "2K",
+     64.2
+    ],
+    [
+     "2K",
+     54.7
+    ],
+    [
+     "2K",
+     66.5
+    ],
+    [
+     "2K",
+     63.6
+    ]
+   ],
+   "toq": [
+    [
+     "2K",
+     54.8
+    ],
+    [
+     "3K",
+     87.5
+    ],
+    [
+     "2K",
+     59.5
+    ],
+    [
+     "2K",
+     63.5
+    ],
+    [
+     "2K",
+     64.9
+    ],
+    [
+     "2K",
+     64.0
+    ],
+    [
+     "2K",
+     54.7
+    ],
+    [
+     "2K",
+     66.5
+    ],
+    [
+     "2K",
+     63.2
+    ]
+   ],
+   "kvartiralar": [
+    {
+     "raqam": 1,
+     "qavat": 2,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 2,
+     "qavat": 2,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 3,
+     "qavat": 2,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 59.5
+    },
+    {
+     "raqam": 4,
+     "qavat": 2,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 5,
+     "qavat": 2,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 6,
+     "qavat": 2,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 7,
+     "qavat": 2,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 8,
+     "qavat": 2,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 9,
+     "qavat": 2,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 63.6
+    },
+    {
+     "raqam": 10,
+     "qavat": 3,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 11,
+     "qavat": 3,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 12,
+     "qavat": 3,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 59.5
+    },
+    {
+     "raqam": 13,
+     "qavat": 3,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 14,
+     "qavat": 3,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 15,
+     "qavat": 3,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 16,
+     "qavat": 3,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 17,
+     "qavat": 3,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 18,
+     "qavat": 3,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 63.2
+    },
+    {
+     "raqam": 19,
+     "qavat": 4,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 20,
+     "qavat": 4,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 21,
+     "qavat": 4,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 59.5
+    },
+    {
+     "raqam": 22,
+     "qavat": 4,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 23,
+     "qavat": 4,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 24,
+     "qavat": 4,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 25,
+     "qavat": 4,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 26,
+     "qavat": 4,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 27,
+     "qavat": 4,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 63.6
+    },
+    {
+     "raqam": 28,
+     "qavat": 5,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 29,
+     "qavat": 5,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 30,
+     "qavat": 5,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 59.5
+    },
+    {
+     "raqam": 31,
+     "qavat": 5,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 32,
+     "qavat": 5,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 33,
+     "qavat": 5,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 34,
+     "qavat": 5,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 35,
+     "qavat": 5,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 36,
+     "qavat": 5,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 63.2
+    },
+    {
+     "raqam": 37,
+     "qavat": 6,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 38,
+     "qavat": 6,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 39,
+     "qavat": 6,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 59.5
+    },
+    {
+     "raqam": 40,
+     "qavat": 6,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 41,
+     "qavat": 6,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 42,
+     "qavat": 6,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 43,
+     "qavat": 6,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 44,
+     "qavat": 6,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 45,
+     "qavat": 6,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 63.6
+    },
+    {
+     "raqam": 46,
+     "qavat": 7,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 47,
+     "qavat": 7,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 48,
+     "qavat": 7,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 59.5
+    },
+    {
+     "raqam": 49,
+     "qavat": 7,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 50,
+     "qavat": 7,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 51,
+     "qavat": 7,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 52,
+     "qavat": 7,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 53,
+     "qavat": 7,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 54,
+     "qavat": 7,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 63.2
+    },
+    {
+     "raqam": 55,
+     "qavat": 8,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 56,
+     "qavat": 8,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 57,
+     "qavat": 8,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 59.5
+    },
+    {
+     "raqam": 58,
+     "qavat": 8,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 59,
+     "qavat": 8,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 60,
+     "qavat": 8,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 61,
+     "qavat": 8,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 62,
+     "qavat": 8,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 63,
+     "qavat": 8,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 63.6
+    },
+    {
+     "raqam": 64,
+     "qavat": 9,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 65,
+     "qavat": 9,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 66,
+     "qavat": 9,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 59.5
+    },
+    {
+     "raqam": 67,
+     "qavat": 9,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 68,
+     "qavat": 9,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 69,
+     "qavat": 9,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 70,
+     "qavat": 9,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 71,
+     "qavat": 9,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 72,
+     "qavat": 9,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 63.2
+    },
+    {
+     "raqam": 73,
+     "qavat": 10,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 74,
+     "qavat": 10,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 75,
+     "qavat": 10,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 59.5
+    },
+    {
+     "raqam": 76,
+     "qavat": 10,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 77,
+     "qavat": 10,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 78,
+     "qavat": 10,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 79,
+     "qavat": 10,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 80,
+     "qavat": 10,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 81,
+     "qavat": 10,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 63.6
+    },
+    {
+     "raqam": 82,
+     "qavat": 11,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 83,
+     "qavat": 11,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 84,
+     "qavat": 11,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 59.5
+    },
+    {
+     "raqam": 85,
+     "qavat": 11,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 86,
+     "qavat": 11,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 87,
+     "qavat": 11,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 88,
+     "qavat": 11,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 89,
+     "qavat": 11,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 90,
+     "qavat": 11,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 63.2
+    },
+    {
+     "raqam": 91,
+     "qavat": 12,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 54.8
+    },
+    {
+     "raqam": 92,
+     "qavat": 12,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 87.5
+    },
+    {
+     "raqam": 93,
+     "qavat": 12,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 59.5
+    },
+    {
+     "raqam": 94,
+     "qavat": 12,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 63.5
+    },
+    {
+     "raqam": 95,
+     "qavat": 12,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 64.9
+    },
+    {
+     "raqam": 96,
+     "qavat": 12,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 97,
+     "qavat": 12,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 54.7
+    },
+    {
+     "raqam": 98,
+     "qavat": 12,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 66.5
+    },
+    {
+     "raqam": 99,
+     "qavat": 12,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 63.6
+    }
+   ],
+   "jami": {
+    "kv": 99,
+    "k2": 88,
+    "k3": 11,
+    "m2": 6368.2
+   }
+  },
+  {
+   "blok": 4,
+   "oq": "34,2 × 23,0",
+   "podval": {
+    "sklad": [
+     118.1,
+     50.6,
+     62.3,
+     50.6,
+     161.8
+    ],
+    "texnik": {
+     "tex_pomeshenie": 106.0,
+     "tex_xona": 34.8,
+     "nasosnaya": 16.7
+    }
+   },
+   "mag": [
+    127.4,
+    119.0,
+    70.8,
+    134.7,
+    121.3
+   ],
+   "moslangan": true,
+   "juft": [
+    [
+     "2K",
+     62.9
+    ],
+    [
+     "2K",
+     67.5
+    ],
+    [
+     "2K",
+     55.4
+    ],
+    [
+     "2K",
+     64.2
+    ],
+    [
+     "2K",
+     65.0
+    ],
+    [
+     "2K",
+     64.0
+    ],
+    [
+     "2K",
+     74.4
+    ],
+    [
+     "2K",
+     73.8
+    ],
+    [
+     "2K",
+     55.4
+    ]
+   ],
+   "toq": null,
+   "kvartiralar": [
+    {
+     "raqam": 1,
+     "qavat": 2,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 2,
+     "qavat": 2,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 3,
+     "qavat": 2,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 4,
+     "qavat": 2,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 5,
+     "qavat": 2,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 6,
+     "qavat": 2,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 7,
+     "qavat": 2,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 8,
+     "qavat": 2,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 9,
+     "qavat": 2,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 10,
+     "qavat": 3,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 11,
+     "qavat": 3,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 12,
+     "qavat": 3,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 13,
+     "qavat": 3,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 14,
+     "qavat": 3,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 15,
+     "qavat": 3,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 16,
+     "qavat": 3,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 17,
+     "qavat": 3,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 18,
+     "qavat": 3,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 19,
+     "qavat": 4,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 20,
+     "qavat": 4,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 21,
+     "qavat": 4,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 22,
+     "qavat": 4,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 23,
+     "qavat": 4,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 24,
+     "qavat": 4,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 25,
+     "qavat": 4,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 26,
+     "qavat": 4,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 27,
+     "qavat": 4,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 28,
+     "qavat": 5,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 29,
+     "qavat": 5,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 30,
+     "qavat": 5,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 31,
+     "qavat": 5,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 32,
+     "qavat": 5,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 33,
+     "qavat": 5,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 34,
+     "qavat": 5,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 35,
+     "qavat": 5,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 36,
+     "qavat": 5,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 37,
+     "qavat": 6,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 38,
+     "qavat": 6,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 39,
+     "qavat": 6,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 40,
+     "qavat": 6,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 41,
+     "qavat": 6,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 42,
+     "qavat": 6,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 43,
+     "qavat": 6,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 44,
+     "qavat": 6,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 45,
+     "qavat": 6,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 46,
+     "qavat": 7,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 47,
+     "qavat": 7,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 48,
+     "qavat": 7,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 49,
+     "qavat": 7,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 50,
+     "qavat": 7,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 51,
+     "qavat": 7,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 52,
+     "qavat": 7,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 53,
+     "qavat": 7,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 54,
+     "qavat": 7,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 55,
+     "qavat": 8,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 56,
+     "qavat": 8,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 57,
+     "qavat": 8,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 58,
+     "qavat": 8,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 59,
+     "qavat": 8,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 60,
+     "qavat": 8,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 61,
+     "qavat": 8,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 62,
+     "qavat": 8,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 63,
+     "qavat": 8,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 64,
+     "qavat": 9,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 65,
+     "qavat": 9,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 66,
+     "qavat": 9,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 67,
+     "qavat": 9,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 68,
+     "qavat": 9,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 69,
+     "qavat": 9,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 70,
+     "qavat": 9,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 71,
+     "qavat": 9,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 72,
+     "qavat": 9,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 73,
+     "qavat": 10,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 74,
+     "qavat": 10,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 75,
+     "qavat": 10,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 76,
+     "qavat": 10,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 77,
+     "qavat": 10,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 78,
+     "qavat": 10,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 79,
+     "qavat": 10,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 80,
+     "qavat": 10,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 81,
+     "qavat": 10,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 82,
+     "qavat": 11,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 83,
+     "qavat": 11,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 84,
+     "qavat": 11,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 85,
+     "qavat": 11,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 86,
+     "qavat": 11,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 87,
+     "qavat": 11,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 88,
+     "qavat": 11,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 89,
+     "qavat": 11,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 90,
+     "qavat": 11,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 91,
+     "qavat": 12,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 92,
+     "qavat": 12,
+     "tartib": 2,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 93,
+     "qavat": 12,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 94,
+     "qavat": 12,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 95,
+     "qavat": 12,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 96,
+     "qavat": 12,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 97,
+     "qavat": 12,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 98,
+     "qavat": 12,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 73.8
+    },
+    {
+     "raqam": 99,
+     "qavat": 12,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 55.4
+    }
+   ],
+   "jami": {
+    "kv": 99,
+    "k2": 99,
+    "k3": 0,
+    "m2": 6408.6
+   }
+  },
+  {
+   "blok": 5,
+   "oq": "34,2 × 22,2",
+   "podval": {
+    "sklad": [
+     118.1,
+     50.6,
+     62.3,
+     50.6,
+     161.8
+    ],
+    "texnik": {
+     "tex_pomeshenie": 106.0,
+     "tex_xona": 34.8,
+     "nasosnaya": 16.7
+    }
+   },
+   "mag": [
+    127.4,
+    119.0,
+    70.8,
+    134.7,
+    121.3
+   ],
+   "moslangan": true,
+   "juft": [
+    [
+     "2K",
+     55.4
+    ],
+    [
+     "3K",
+     88.2
+    ],
+    [
+     "2K",
+     74.4
+    ],
+    [
+     "2K",
+     64.0
+    ],
+    [
+     "2K",
+     65.0
+    ],
+    [
+     "2K",
+     64.2
+    ],
+    [
+     "2K",
+     55.4
+    ],
+    [
+     "2K",
+     67.5
+    ],
+    [
+     "2K",
+     62.9
+    ]
+   ],
+   "toq": null,
+   "kvartiralar": [
+    {
+     "raqam": 1,
+     "qavat": 2,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 2,
+     "qavat": 2,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 88.2
+    },
+    {
+     "raqam": 3,
+     "qavat": 2,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 4,
+     "qavat": 2,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 5,
+     "qavat": 2,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 6,
+     "qavat": 2,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 7,
+     "qavat": 2,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 8,
+     "qavat": 2,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 9,
+     "qavat": 2,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 10,
+     "qavat": 3,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 11,
+     "qavat": 3,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 88.2
+    },
+    {
+     "raqam": 12,
+     "qavat": 3,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 13,
+     "qavat": 3,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 14,
+     "qavat": 3,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 15,
+     "qavat": 3,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 16,
+     "qavat": 3,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 17,
+     "qavat": 3,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 18,
+     "qavat": 3,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 19,
+     "qavat": 4,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 20,
+     "qavat": 4,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 88.2
+    },
+    {
+     "raqam": 21,
+     "qavat": 4,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 22,
+     "qavat": 4,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 23,
+     "qavat": 4,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 24,
+     "qavat": 4,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 25,
+     "qavat": 4,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 26,
+     "qavat": 4,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 27,
+     "qavat": 4,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 28,
+     "qavat": 5,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 29,
+     "qavat": 5,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 88.2
+    },
+    {
+     "raqam": 30,
+     "qavat": 5,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 31,
+     "qavat": 5,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 32,
+     "qavat": 5,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 33,
+     "qavat": 5,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 34,
+     "qavat": 5,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 35,
+     "qavat": 5,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 36,
+     "qavat": 5,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 37,
+     "qavat": 6,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 38,
+     "qavat": 6,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 88.2
+    },
+    {
+     "raqam": 39,
+     "qavat": 6,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 40,
+     "qavat": 6,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 41,
+     "qavat": 6,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 42,
+     "qavat": 6,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 43,
+     "qavat": 6,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 44,
+     "qavat": 6,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 45,
+     "qavat": 6,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 46,
+     "qavat": 7,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 47,
+     "qavat": 7,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 88.2
+    },
+    {
+     "raqam": 48,
+     "qavat": 7,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 49,
+     "qavat": 7,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 50,
+     "qavat": 7,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 51,
+     "qavat": 7,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 52,
+     "qavat": 7,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 53,
+     "qavat": 7,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 54,
+     "qavat": 7,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 55,
+     "qavat": 8,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 56,
+     "qavat": 8,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 88.2
+    },
+    {
+     "raqam": 57,
+     "qavat": 8,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 58,
+     "qavat": 8,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 59,
+     "qavat": 8,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 60,
+     "qavat": 8,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 61,
+     "qavat": 8,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 62,
+     "qavat": 8,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 63,
+     "qavat": 8,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 64,
+     "qavat": 9,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 65,
+     "qavat": 9,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 88.2
+    },
+    {
+     "raqam": 66,
+     "qavat": 9,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 67,
+     "qavat": 9,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 68,
+     "qavat": 9,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 69,
+     "qavat": 9,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 70,
+     "qavat": 9,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 71,
+     "qavat": 9,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 72,
+     "qavat": 9,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 73,
+     "qavat": 10,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 74,
+     "qavat": 10,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 88.2
+    },
+    {
+     "raqam": 75,
+     "qavat": 10,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 76,
+     "qavat": 10,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 77,
+     "qavat": 10,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 78,
+     "qavat": 10,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 79,
+     "qavat": 10,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 80,
+     "qavat": 10,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 81,
+     "qavat": 10,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 82,
+     "qavat": 11,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 83,
+     "qavat": 11,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 88.2
+    },
+    {
+     "raqam": 84,
+     "qavat": 11,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 85,
+     "qavat": 11,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 86,
+     "qavat": 11,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 87,
+     "qavat": 11,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 88,
+     "qavat": 11,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 89,
+     "qavat": 11,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 90,
+     "qavat": 11,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.9
+    },
+    {
+     "raqam": 91,
+     "qavat": 12,
+     "tartib": 1,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 92,
+     "qavat": 12,
+     "tartib": 2,
+     "tur": "3K",
+     "maydon": 88.2
+    },
+    {
+     "raqam": 93,
+     "qavat": 12,
+     "tartib": 3,
+     "tur": "2K",
+     "maydon": 74.4
+    },
+    {
+     "raqam": 94,
+     "qavat": 12,
+     "tartib": 4,
+     "tur": "2K",
+     "maydon": 64.0
+    },
+    {
+     "raqam": 95,
+     "qavat": 12,
+     "tartib": 5,
+     "tur": "2K",
+     "maydon": 65.0
+    },
+    {
+     "raqam": 96,
+     "qavat": 12,
+     "tartib": 6,
+     "tur": "2K",
+     "maydon": 64.2
+    },
+    {
+     "raqam": 97,
+     "qavat": 12,
+     "tartib": 7,
+     "tur": "2K",
+     "maydon": 55.4
+    },
+    {
+     "raqam": 98,
+     "qavat": 12,
+     "tartib": 8,
+     "tur": "2K",
+     "maydon": 67.5
+    },
+    {
+     "raqam": 99,
+     "qavat": 12,
+     "tartib": 9,
+     "tur": "2K",
+     "maydon": 62.9
+    }
+   ],
+   "jami": {
+    "kv": 99,
+    "k2": 88,
+    "k3": 11,
+    "m2": 6567.0
+   }
+  }
+ ]
+}

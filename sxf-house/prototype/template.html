@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SXF House CRM prototipi</title>
+<meta name="claude:search" content="Qurilish kompaniyasi uchun CRM prototipi: kvartiralar shaxmatkasi, mijozlar voronkasi, bo'lib to'lash jadvali, qarzdorlik nazorati va moliyaviy dashboard. Barcha raqamlar test ma'lumotlari. Real estate sales CRM, apartment inventory grid, installment and debt tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f2,#2a201c);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#6b5f5a,#b6a69f);--teal:light-dark(#0d7680,#4fb7c0);--red:light-dark(#990f3d,#e9628f);--line:light-dark(#e9c7bd,#45352f);--amb:light-dark(#b25d00,#f0a54a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+header{padding:20px 16px 0;max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;font-weight:800;margin:0 0 6px}
+h2{font-size:22px;margin:0 0 12px;font-weight:800}
+h3{font-size:16px;margin:0 0 8px}
+.note{font-size:13px;color:var(--mut)}
+nav{display:flex;gap:4px;overflow-x:auto;padding:14px 16px 0;max-width:1240px;margin:auto;border-bottom:2px solid var(--ink)}
+nav button{flex:none;font:600 15px inherit;font-family:inherit;padding:12px 16px;border:0;background:none;color:var(--mut);cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px;min-height:44px}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+main{max-width:1240px;margin:auto;padding:20px 16px 60px}
+section[hidden]{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--card);padding:14px;border-radius:6px}
+.kpi b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.kpi span{font-size:13px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.card{background:var(--card);padding:16px;border-radius:6px}
+.bar{display:grid;grid-template-columns:8em minmax(0,1fr) 7em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:16px;background:var(--teal);border-radius:2px}
+.bar i.r{background:var(--red)}.bar i.a{background:var(--amb)}
+.bar em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:start;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+tr.sel td{background:color-mix(in srgb,var(--teal) 14%,transparent)}
+tbody tr[data-id]{cursor:pointer}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;color:#fff;background:var(--mut)}
+.pill.ok{background:var(--teal)}.pill.late{background:var(--amb)}.pill.bad{background:var(--red)}
+.chess{display:flex;gap:18px;overflow-x:auto;padding-bottom:6px}
+.chess table{width:auto}
+.chess td{padding:2px;border:0}
+.u{width:54px;height:40px;border:0;border-radius:3px;font:600 12px inherit;font-family:inherit;cursor:pointer;color:#fff;line-height:1.1}
+.u small{display:block;font-weight:400;font-size:10px}
+.s-bosh{background:var(--teal)}.s-band{background:var(--amb)}.s-sotilgan{background:var(--red)}.s-emas{background:var(--mut)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:8px 0 14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px;background:var(--c)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end}
+label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+input,select{font:16px inherit;font-family:inherit;padding:9px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+button.go{font:600 15px inherit;font-family:inherit;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--card);border-radius:6px;padding:10px}
+.col h3{display:flex;justify-content:space-between}
+.lead{background:var(--bg);border-radius:4px;padding:8px;margin:6px 0;font-size:14px}
+.lead select{min-height:36px;padding:4px;font-size:14px;margin-top:4px}
+.err{color:var(--red);font-size:14px;min-height:1.2em}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:6em minmax(0,1fr) 6em}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <h1 id="headline">SXF House: sotuv, to'lov va moliya bir joyda</h1>
+  <p class="note">Prototip. Barcha obyektlar, mijozlar va summalar <b>test ma'lumoti</b>: haqiqiy narx, mijoz yoki shartnoma emas. Hisob sanasi: <span id="asof"></span>.</p>
+</header>
+<nav role="tablist">
+  <button role="tab" data-t="dash" aria-selected="true">Dashboard</button>
+  <button role="tab" data-t="units">Kvartiralar</button>
+  <button role="tab" data-t="crm">CRM</button>
+  <button role="tab" data-t="pay">To'lov nazorati</button>
+  <button role="tab" data-t="fin">Moliya va smeta</button>
+</nav>
+<main>
+<section id="dash">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="card"><h2>Kvartiralar holati</h2><div id="invBars"></div></div>
+    <div class="card"><h2>Muddati o'tgan qarz (aging)</h2><div id="agingBars"></div></div>
+    <div class="card"><h2>Eng katta qarzdorlar</h2><div class="scroll"><table class="stack" id="topDebt"></table></div></div>
+    <div class="card"><h2>Smeta: reja va fakt</h2><div id="budBars"></div></div>
+  </div>
+</section>
+
+<section id="units" hidden>
+  <h2>Kvartiralar shaxmatkasi</h2>
+  <div class="legend"><span style="--c:var(--teal)">bo'sh</span><span style="--c:var(--amb)">band</span><span style="--c:var(--red)">sotilgan</span><span style="--c:var(--mut)">sotuvda emas</span></div>
+  <div class="chess" id="chess"></div>
+  <div class="card" id="unitCard" style="margin-top:16px"><p class="note">Kvartirani bosing: narx, holat va to'lov jadvali chiqadi.</p></div>
+  <div class="card" style="margin-top:16px">
+    <h2>Narx va jadval kalkulyatori</h2>
+    <form id="calc">
+      <label>Maydon, m²<input id="cArea" type="number" step="0.01" value="65.4"></label>
+      <label>Narx, $/m²<input id="cPrice" type="number" step="1" value="1000"></label>
+      <label>Chegirma, %<input id="cDisc" type="number" step="0.5" value="0"></label>
+      <label>Boshlang'ich, %<input id="cDown" type="number" step="1" value="30"></label>
+      <label>Oylar<input id="cMonths" type="number" step="1" value="12"></label>
+      <label>Shartnoma sanasi<input id="cStart" type="date"></label>
+    </form>
+    <p class="err" id="cErr"></p>
+    <div id="cOut"></div>
+  </div>
+</section>
+
+<section id="crm" hidden>
+  <h2>Mijozlar voronkasi</h2>
+  <form id="leadForm" class="card" style="margin-bottom:16px">
+    <label>Mijoz (test)<input id="lName" required placeholder="Mijoz 999"></label>
+    <label>Manba<select id="lSrc"><option>Instagram</option><option>Telegram</option><option>Tavsiya</option><option>Ofis</option></select></label>
+    <label>Qiziqish<select id="lRooms"><option>1 xona</option><option>2 xona</option><option>3 xona</option></select></label>
+    <button class="go">Murojaat qo'shish</button>
+  </form>
+  <div class="kan" id="kan"></div>
+</section>
+
+<section id="pay" hidden>
+  <h2>Shartnomalar va qarzdorlik</h2>
+  <label style="max-width:280px;margin-bottom:12px">Holat bo'yicha<select id="fStat"><option value="">Hammasi</option><option>jiddiy qarz</option><option>kechikkan</option><option>o'z vaqtida</option><option>yopilgan</option></select></label>
+  <div class="scroll"><table class="stack" id="ctab"></table></div>
+  <div class="card" id="cDetail" style="margin-top:16px"><p class="note">Shartnomani bosing: jadval, to'langan va qoldiq chiqadi.</p></div>
+</section>
+
+<section id="fin" hidden>
+  <div class="kpis" id="finK"></div>
+  <div class="grid2">
+    <div class="card"><h2>Chiqim kategoriyalari</h2><div id="expBars"></div></div>
+    <div class="card"><h2>Kirim manbalari</h2><div id="incBars"></div></div>
+    <div class="card"><h2>Smeta bosqichlari</h2><div class="scroll"><table class="stack" id="budTab"></table></div></div>
+    <div class="card"><h2>Yetkazib beruvchilarga qarz</h2><div class="scroll"><table class="stack" id="supTab"></table></div></div>
+  </div>
+  <p class="note" style="margin-top:14px">Moliya UZS'da, sotuv USD'da yuritiladi; prototip ularni bir-biriga aylantirmaydi (kurs qoidasi tasdiqlanmagan).</p>
+</section>
+</main>
+<script>/*CALC*/</script>
+<script>
+{
+const S = window.SXF;
+const pad = n => String(n).padStart(2, '0');
+const d = new Date(), TODAY = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const usd = v => '$' + Math.round(v).toLocaleString('en-US');
+const uzs = v => Math.abs(v) >= 1e9 ? (v / 1e9).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' mlrd so\'m' : (v / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' mln so\'m';
+const $ = id => document.getElementById(id);
+
+// ---------- Test ma'lumotlari (deterministik) ----------
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const BLOCKS = [{ name: 'A-blok', floors: 9, price: 1000 }, { name: 'B-blok', floors: 12, price: 1100 }];
+const PLAN = [{ r: 1, a: 42.3 }, { r: 2, a: 61.8 }, { r: 3, a: 84.5 }, { r: 2, a: 58.2 }];
+const units = [];
+BLOCKS.forEach(b => { for (let f = 2; f <= b.floors; f++) PLAN.forEach((p, i) => {
+  const x = rnd(); const status = x < 0.5 ? 'sotilgan' : x < 0.6 ? 'band' : x < 0.95 ? "bo'sh" : 'sotuvda_emas';
+  units.push({ id: `${b.name[0]}-${f}${i + 1}`, block: b.name, floor: f, no: `${f}${pad(i + 1)}`, rooms: p.r, area: p.a, ppm: b.price, status });
+}); });
+
+const contracts = [], clients = [];
+units.filter(u => u.status === 'sotilgan').forEach((u, k) => {
+  const cl = { id: k + 1, name: `Mijoz ${String(k + 1).padStart(3, '0')}`, phone: `+998 ** *** ** ${pad(k % 100)}` };
+  clients.push(cl);
+  const disc = rnd() < 0.3 ? 5 : 0, total = S.unitPrice({ area: u.area, pricePerM2: u.ppm, discountPct: disc });
+  const months = [0, 12, 18, 24][Math.floor(rnd() * 4)], downPct = months ? [30, 40, 50][Math.floor(rnd() * 3)] : 100;
+  const start = S.addMonths('2025-06-10', Math.floor(rnd() * 16)) ;
+  const schedule = S.buildSchedule({ total, downPct, months, start, roundTo: 10 });
+  const behave = rnd(); // 0.7 intizomli, 0.2 kechikadi, 0.1 jiddiy
+  const payments = [];
+  schedule.forEach(r => {
+    if (S.daysBetween(r.due, TODAY) < 0) return;
+    if (r.no === 0 || behave < 0.7) payments.push({ date: r.due, amount: r.amount });
+    else if (behave < 0.9 && S.daysBetween(r.due, TODAY) > 25) payments.push({ date: S.addMonths(r.due, 1), amount: r.amount });
+    else if (behave >= 0.9 && S.daysBetween(r.due, TODAY) > 100) payments.push({ date: r.due, amount: r.amount });
+  });
+  contracts.push({ id: `T-${1001 + k}`, client: cl, unit: u, total, disc, months, downPct, start, schedule, payments: payments.filter(p => S.daysBetween(p.date, TODAY) >= 0) });
+});
+
+const STAGES = ['yangi', 'aloqa', "ko'rish", 'band', 'shartnoma', "yo'qotildi"];
+const SRC = ['Instagram', 'Telegram', 'Tavsiya', 'Ofis'];
+const leads = Array.from({ length: 26 }, (_, i) => ({ name: `Mijoz ${500 + i}`, src: SRC[Math.floor(rnd() * 4)], rooms: `${1 + Math.floor(rnd() * 3)} xona`, stage: STAGES[Math.min(5, Math.floor(rnd() * rnd() * 7))] }));
+
+const ledgerRows = [];
+const addL = (kind, category, n, mean) => { for (let i = 0; i < n; i++) ledgerRows.push({ kind, category, amount: Math.round(mean * (0.6 + rnd() * 0.8)) * 1e5 }); };
+addL('kirim', 'Mijozlardan', 40, 3500); addL('kirim', 'Investitsiya', 4, 25000); addL('kirim', 'Qarz olindi', 2, 6000);
+addL('chiqim', 'Material', 50, 2600); addL('chiqim', 'Ustalar (hajm)', 30, 2400); addL('chiqim', 'Texnika ijarasi', 12, 900);
+addL('chiqim', "Ish haqi", 12, 700); addL('chiqim', "Yoqilg'i", 12, 300); addL('chiqim', 'Loyiha va geologiya', 3, 4000); addL('chiqim', 'Boshqa', 20, 150);
+const budget = [['Loyiha va geologiya', 12000, 12000], ['Poydevor', 48000, 51600], ['Karkas', 96000, 88400], ['Devor va tom', 54000, 31000], ['Muhandislik tarmoqlari', 38000, 9500], ['Pardozlash', 42000, 0]]
+  .map(([item, p, f]) => ({ item, plan: p * 1e6, fact: f * 1e6 }));
+const suppliers = [['Beton yetkazuvchi (test)', 2300, 990], ['Armatura (test)', 870, 510], ['Yog\'och-fanera (test)', 200, 200], ['Inert material (test)', 250, 0]]
+  .map(([n, a, p]) => ({ n, a: a * 1e6, p: p * 1e6 }));
+
+// ---------- Hisoblar ----------
+const status = c => S.debtStatus(c.schedule, c.payments, TODAY);
+function bars(el, rows, max, fmt, cls = '') {
+  $(el).innerHTML = rows.map(r => `<div class="bar"><span>${esc(r[0])}</span><i class="${r[2] || cls}" style="width:${max ? Math.max(1, r[1] / max * 100) : 0}%"></i><em>${fmt(r[1])}</em></div>`).join('');
+}
+
+function renderDash() {
+  const st = contracts.map(c => ({ c, s: status(c) }));
+  const sum = f => st.reduce((a, x) => a + f(x), 0);
+  const inv = S.inventory(units);
+  const contracted = sum(x => x.s.total), paid = sum(x => Math.min(x.s.paid, x.s.total)), overdue = sum(x => x.s.overdue);
+  const L = S.ledger(ledgerRows);
+  $('headline').textContent = overdue > 0 ? `Muddati o'tgan qarz ${usd(overdue)}: ${st.filter(x => x.s.overdue > 0).length} ta shartnoma nazoratda` : 'Muddati o\'tgan qarz yo\'q';
+  $('kpis').innerHTML = [
+    [usd(contracted), 'shartnomalar summasi'], [usd(paid), `yig'ilgan (${Math.round(paid / contracted * 100)}%)`],
+    [usd(overdue), "muddati o'tgan qarz"], [`${(inv.sotilgan?.m2 || 0).toLocaleString('en-US')} m²`, `sotilgan, ${inv.total.m2.toLocaleString('en-US')} m² dan`],
+    [uzs(L.net), 'kassa natijasi (kirim − chiqim)'],
+  ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+  const ir = [['sotilgan', 'r'], ['band', 'a'], ["bo'sh", ''], ['sotuvda_emas', '']].map(([k, c]) => [`${k.replace('_', ' ')} (${inv[k]?.n || 0})`, inv[k]?.m2 || 0, c]);
+  bars('invBars', ir, inv.total.m2, v => v.toLocaleString('en-US') + ' m²');
+  const ag = { '1-30': 0, '31-60': 0, '61-90': 0, '90+': 0 }; st.forEach(x => { for (const k in ag) ag[k] += x.s.buckets[k]; });
+  bars('agingBars', Object.entries(ag).map(([k, v]) => [k + ' kun', v, k === '1-30' ? 'a' : 'r']), Math.max(...Object.values(ag)), usd);
+  const top = st.filter(x => x.s.overdue > 0).sort((a, b) => b.s.overdue - a.s.overdue).slice(0, 6);
+  $('topDebt').innerHTML = '<thead><tr><th>Shartnoma</th><th>Mijoz</th><th class="n">Qarz</th><th class="n">Kun</th></tr></thead><tbody>' +
+    (top.map(x => `<tr><td>${esc(x.c.id)}</td><td>${esc(x.c.client.name)}</td><td class="n">${usd(x.s.overdue)}</td><td class="n">${x.s.maxDaysLate}</td></tr>`).join('') || '<tr><td colspan="4">Qarzdor yo\'q</td></tr>') + '</tbody>';
+  const v = S.budgetVariance(budget);
+  bars('budBars', v.map(r => [r.item, r.fact, r.diff > 0 ? 'r' : '']), Math.max(...v.map(r => Math.max(r.plan, r.fact))), x => uzs(x));
+}
+
+function renderUnits() {
+  $('chess').innerHTML = BLOCKS.map(b => {
+    let h = `<div><h3>${b.name}</h3><table>`;
+    for (let f = b.floors; f >= 2; f--) h += `<tr><td class="note">${f}</td>` + units.filter(u => u.block === b.name && u.floor === f).map(u =>
+      `<td><button class="u s-${u.status === "bo'sh" ? 'bosh' : u.status === 'sotuvda_emas' ? 'emas' : u.status}" data-u="${u.id}" aria-label="${u.no}, ${u.status}">${u.no}<small>${u.area}</small></button></td>`).join('') + '</tr>';
+    return h + '</table></div>';
+  }).join('');
+}
+function showUnit(id) {
+  const u = units.find(x => x.id === id), c = contracts.find(x => x.unit === u);
+  let h = `<h2>${esc(u.block)}, ${u.no}-xonadon</h2><p>${u.rooms} xona · ${u.area} m² · ${u.floor}-qavat · ${usd(u.ppm)}/m² · ro'yxat narxi <b>${usd(S.unitPrice({ area: u.area, pricePerM2: u.ppm }))}</b> · holat: ${esc(u.status.replace('_', ' '))}</p>`;
+  if (c) { const s = status(c); h += `<p>Shartnoma ${esc(c.id)} · ${esc(c.client.name)} · ${usd(s.total)} · to'langan ${usd(s.paid)} · <span class="pill ${pc(s.status)}">${s.status}</span></p>`; }
+  $('unitCard').innerHTML = h;
+}
+const pc = s => ({ 'yopilgan': 'ok', "o'z vaqtida": 'ok', 'kechikkan': 'late', 'jiddiy qarz': 'bad' }[s]);
+
+function calc() {
+  try {
+    const price = S.unitPrice({ area: +$('cArea').value, pricePerM2: +$('cPrice').value, discountPct: +$('cDisc').value || 0 });
+    const rows = S.buildSchedule({ total: price, downPct: +$('cDown').value, months: +$('cMonths').value, start: $('cStart').value || TODAY, roundTo: 10 });
+    $('cErr').textContent = '';
+    $('cOut').innerHTML = `<p>Narx: <b>${usd(price)}</b> · jadval yig'indisi ${usd(rows.reduce((a, r) => a + r.amount, 0))}</p><div class="scroll"><table class="stack"><thead><tr><th>№</th><th>Turi</th><th>Muddat</th><th class="n">Summa</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td>${r.no}</td><td>${r.type}</td><td>${r.due}</td><td class="n">${r.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td></tr>`).join('') + '</tbody></table></div>';
+  } catch (e) { $('cErr').textContent = e.message; $('cOut').innerHTML = ''; }
+}
+
+function renderCRM() {
+  $('kan').innerHTML = STAGES.map(st => {
+    const ls = leads.map((l, i) => ({ l, i })).filter(x => x.l.stage === st);
+    return `<div class="col"><h3><span>${st}</span><span>${ls.length}</span></h3>` + ls.map(({ l, i }) =>
+      `<div class="lead"><b>${esc(l.name)}</b><br><span class="note">${esc(l.src)} · ${esc(l.rooms)}</span><select data-l="${i}" aria-label="Bosqich">${STAGES.map(s => `<option${s === st ? ' selected' : ''}>${s}</option>`).join('')}</select></div>`).join('') + '</div>';
+  }).join('');
+}
+
+let selC = null;
+function renderPay() {
+  const f = $('fStat').value;
+  const rows = contracts.map(c => ({ c, s: status(c) })).filter(x => !f || x.s.status === f).sort((a, b) => b.s.overdue - a.s.overdue);
+  $('ctab').innerHTML = '<thead><tr><th>Shartnoma</th><th>Mijoz</th><th>Kvartira</th><th class="n">Summa</th><th class="n">To\'langan</th><th class="n">Qoldiq</th><th class="n">Muddati o\'tgan</th><th>Holat</th></tr></thead><tbody>' +
+    rows.map(({ c, s }) => `<tr data-id="${c.id}"${c.id === selC ? ' class="sel"' : ''}><td>${c.id}</td><td>${esc(c.client.name)}</td><td>${esc(c.unit.block)} ${c.unit.no}</td><td class="n">${usd(s.total)}</td><td class="n">${usd(s.paid)}</td><td class="n">${usd(s.balance)}</td><td class="n">${usd(s.overdue)}</td><td><span class="pill ${pc(s.status)}">${s.status}</span></td></tr>`).join('') + '</tbody>';
+}
+function showContract(id) {
+  selC = id; renderPay();
+  const c = contracts.find(x => x.id === id), s = status(c);
+  $('cDetail').innerHTML = `<h2>${c.id} · ${esc(c.client.name)} · ${esc(c.client.phone)}</h2>
+  <p>${esc(c.unit.block)} ${c.unit.no} · ${c.unit.area} m² · chegirma ${c.disc}% · boshlang'ich ${c.downPct}% · ${c.months} oy · imzolangan ${c.start}</p>
+  <form id="payForm"><label>To'lov sanasi<input id="pDate" type="date" value="${TODAY}"></label><label>Summa, $<input id="pAmt" type="number" step="0.01" min="0.01" value="${s.overdue || (s.next ? s.next.remaining : '')}"></label><button class="go">Test to'lovini kiritish</button></form><p class="err" id="pErr"></p>
+  <div class="scroll"><table class="stack"><thead><tr><th>№</th><th>Muddat</th><th class="n">Summa</th><th class="n">To'langan</th><th class="n">Qoldiq</th><th>Holat</th></tr></thead><tbody>` +
+    s.rows.map(r => { const late = r.remaining > 0 && S.daysBetween(r.due, TODAY) > 0;
+      return `<tr><td>${r.no}</td><td>${r.due}</td><td class="n">${usd(r.amount)}</td><td class="n">${usd(r.paid)}</td><td class="n">${usd(r.remaining)}</td><td>${r.remaining === 0 ? '<span class="pill ok">to\'langan</span>' : late ? `<span class="pill bad">${S.daysBetween(r.due, TODAY)} kun kechikdi</span>` : 'kutilmoqda'}</td></tr>`; }).join('') + '</tbody></table></div>';
+}
+
+function renderFin() {
+  const L = S.ledger(ledgerRows);
+  $('finK').innerHTML = [[uzs(L.income), 'kirim'], [uzs(L.expense), 'chiqim'], [uzs(L.net), 'sof natija']].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+  const ex = L.cats.filter(c => c.kind === 'chiqim'), inc = L.cats.filter(c => c.kind === 'kirim');
+  bars('expBars', ex.map(c => [c.category, c.amount]), ex[0].amount, uzs, 'r');
+  bars('incBars', inc.map(c => [c.category, c.amount]), inc[0].amount, uzs);
+  $('budTab').innerHTML = '<thead><tr><th>Bosqich</th><th class="n">Reja</th><th class="n">Fakt</th><th class="n">Farq</th></tr></thead><tbody>' +
+    S.budgetVariance(budget).map(r => `<tr><td>${r.item}</td><td class="n">${uzs(r.plan)}</td><td class="n">${uzs(r.fact)}</td><td class="n" style="color:${r.diff > 0 ? 'var(--red)' : 'inherit'}">${r.pct == null ? '—' : (r.pct > 0 ? '+' : '') + r.pct + '%'}</td></tr>`).join('') + '</tbody>';
+  $('supTab').innerHTML = '<thead><tr><th>Yetkazib beruvchi</th><th class="n">Olindi</th><th class="n">To\'landi</th><th class="n">Qarz</th></tr></thead><tbody>' +
+    suppliers.map(r => `<tr><td>${r.n}</td><td class="n">${uzs(r.a)}</td><td class="n">${uzs(r.p)}</td><td class="n">${uzs(r.a - r.p)}</td></tr>`).join('') + '</tbody>';
+}
+
+// ---------- Hodisalar ----------
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== b.dataset.t);
+  location.hash = b.dataset.t;
+});
+$('chess').onclick = e => { const b = e.target.closest('[data-u]'); if (b) showUnit(b.dataset.u); };
+$('calc').oninput = calc;
+$('leadForm').onsubmit = e => { e.preventDefault(); leads.unshift({ name: $('lName').value.trim() || 'Mijoz', src: $('lSrc').value, rooms: $('lRooms').value, stage: 'yangi' }); $('lName').value = ''; renderCRM(); };
+$('kan').onchange = e => { const i = e.target.dataset.l; if (i != null) { leads[i].stage = e.target.value; renderCRM(); } };
+$('fStat').onchange = renderPay;
+$('ctab').onclick = e => { const r = e.target.closest('tr[data-id]'); if (r) showContract(r.dataset.id); };
+$('cDetail').onsubmit = e => {
+  e.preventDefault();
+  const amt = +$('pAmt').value, date = $('pDate').value;
+  if (!(amt > 0) || !date) { $('pErr').textContent = 'Summa va sanani kiriting'; return; }
+  contracts.find(x => x.id === selC).payments.push({ date, amount: amt });
+  showContract(selC); renderDash();
+};
+
+$('asof').textContent = TODAY; $('cStart').value = TODAY;
+renderDash(); renderUnits(); calc(); renderCRM(); renderPay(); renderFin();
+const h = location.hash.slice(1); const tb = document.querySelector(`nav button[data-t="${h}"]`); if (tb) tb.click();
+}
+</script>
+</body>
+</html>
