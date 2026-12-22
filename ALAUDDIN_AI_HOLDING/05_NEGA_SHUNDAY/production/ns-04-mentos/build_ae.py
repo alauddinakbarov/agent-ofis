@@ -133,7 +133,9 @@ for(var i=0;i<tl.length;i++){ if(tl[i].indexOf("H.264")==0 && tl[i].indexOf("40"
 if(!pick) for(var i=0;i<tl.length;i++){ if(tl[i].indexOf("H.264")==0){pick=tl[i];break;} }
 if(pick) om.applyTemplate(pick); log("template "+pick);
 om.file=new File(BASE+"/out/NS04_mentos.mp4");
-app.project.renderQueue.render(); log("rendered"); app.project.save();
+for(var q=app.project.renderQueue.numItems;q>=1;q--){var it=app.project.renderQueue.item(q); if(it!==rq && it.status==RQItemStatus.QUEUED) it.render=false;}
+log("rq status "+rq.status+" file "+om.file.fsName);
+app.project.renderQueue.render(); log("rendered status "+rq.status+" exists "+(new File(BASE+"/out/NS04_mentos.mp4")).exists); app.project.save();
 }catch(e){log("ERR "+e.toString()+" line "+e.line);}
 try{var lf=new File(BASE+"/ae/build_log.txt"); lf.encoding="UTF-8"; lf.open("w"); lf.write(LOG.join("\n")); lf.close();}catch(e){}
 LOG.join("\n");
