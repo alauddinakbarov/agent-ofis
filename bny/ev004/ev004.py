@@ -431,10 +431,10 @@ def cam(loc, look, lens, fstop=16, focus=None):
 
 def render():
     sc.render.engine = "CYCLES"; cy = sc.cycles
-    cy.samples = int(os.environ.get("SAMPLES", "64")); cy.use_denoising = True; cy.max_bounces = 8
+    cy.samples = int(os.environ.get("SAMPLES", "64")); cy.use_denoising = True; cy.denoising_use_gpu = True; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .015; cy.max_bounces = 8
     try:
         p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "METAL"; p.get_devices()
-        for d in p.devices: d.use = True
+        for d in p.devices: d.use = d.type != "CPU" or os.environ.get("HYBRID") == "1"
         cy.device = "GPU"
     except Exception:
         cy.device = "CPU"
