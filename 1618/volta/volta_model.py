@@ -18,12 +18,12 @@ def interp(pts, x):
     t2, t3 = t * t, t * t * t
     return (2*t3 - 3*t2 + 1) * ys[i] + (t3 - 2*t2 + t) * m0 + (-2*t3 + 3*t2) * ys[i + 1] + (t3 - t2) * m1
 
-L0, L1 = -2.34, 2.34
+L0, L1 = -2.38, 2.38
 AX = (1.40, -1.36)  # old / orqa o'q
-W_PTS = [(-2.34, 0.78), (-2.2, 0.90), (-1.9, 0.955), (-1.36, 0.975), (-0.7, 0.93), (0.2, 0.915), (0.9, 0.935), (1.4, 0.955), (1.95, 0.92), (2.2, 0.82), (2.34, 0.66)]
-ZB_PTS = [(-2.34, 0.34), (-2.15, 0.22), (-1.8, 0.14), (1.8, 0.14), (2.15, 0.18), (2.34, 0.28)]
-BELT_PTS = [(-2.34, 0.78), (-2.1, 0.84), (-1.6, 0.85), (-0.8, 0.80), (0.3, 0.76), (0.9, 0.73), (1.4, 0.68), (1.9, 0.60), (2.2, 0.52), (2.34, 0.44)]
-ROOF_PTS = [(-2.34, 0.80), (-2.1, 0.87), (-1.6, 0.99), (-0.9, 1.12), (-0.2, 1.17), (0.35, 1.13), (0.85, 0.96), (1.15, 0.78), (1.5, 0.71), (1.9, 0.63), (2.2, 0.54), (2.34, 0.45)]
+W_PTS = [(-2.38, 0.62), (-2.32, 0.80), (-2.2, 0.90), (-1.9, 0.955), (-1.36, 0.975), (-0.7, 0.93), (0.2, 0.915), (0.9, 0.935), (1.4, 0.955), (1.95, 0.92), (2.2, 0.83), (2.32, 0.70), (2.38, 0.50)]
+ZB_PTS = [(-2.38, 0.42), (-2.32, 0.34), (-2.15, 0.22), (-1.8, 0.14), (1.8, 0.14), (2.15, 0.18), (2.32, 0.26), (2.38, 0.33)]
+BELT_PTS = [(-2.38, 0.70), (-2.32, 0.78), (-2.1, 0.84), (-1.6, 0.85), (-0.8, 0.80), (0.3, 0.76), (0.9, 0.73), (1.4, 0.68), (1.9, 0.60), (2.2, 0.52), (2.32, 0.45), (2.38, 0.38)]
+ROOF_PTS = [(-2.38, 0.72), (-2.32, 0.80), (-2.1, 0.87), (-1.6, 0.99), (-0.9, 1.12), (-0.2, 1.17), (0.35, 1.13), (0.85, 0.96), (1.15, 0.78), (1.5, 0.71), (1.9, 0.63), (2.2, 0.54), (2.32, 0.46), (2.38, 0.39)]
 GH_PTS = [(-2.34, 0.58), (-1.6, 0.60), (-0.6, 0.62), (0.4, 0.64), (1.0, 0.70), (2.34, 0.74)]
 
 def fender(x):
@@ -228,3 +228,61 @@ def build_exterior(col=None):
     lip = box('VOLTA_Spoiler', (0.16, 1.5, 0.025), (-2.22, 0, 0.885), [M['carbon']], col, bevel=0.01)
     lip.rotation_euler = (0, 0.12, 0)
     return M, body, wheels
+
+
+def build_internals(M, col=None):
+    G = {}
+    def add(g, ob): G.setdefault(g, []).append(ob); return ob
+    # alyumin rama
+    for sgn in (1, -1):
+        add('frame', box('Frame_Rail_%d' % (sgn > 0), (3.7, 0.07, 0.11), (0, sgn * 0.60, 0.30), [M['alu']], col, 0.012))
+    for x in (1.40, 0.62, -0.62, -1.36):
+        add('frame', box('Frame_Cross_%.1f' % x, (0.07, 1.20, 0.08), (x, 0, 0.30), [M['alu']], col, 0.01))
+    # batareya bloki
+    add('battery', box('Battery_Case', (2.30, 1.18, 0.05), (0, 0, 0.18), [M['carbon']], col, 0.01))
+    for i in range(6):
+        for j, sgn in enumerate((1, -1)):
+            x = -0.95 + i * 0.38
+            add('modules', box('Battery_Mod_%d%d' % (i, j), (0.34, 0.52, 0.085), (x, sgn * 0.29, 0.255), [M['cell']], col, 0.008))
+            add('modules', box('Battery_Bus_%d%d' % (i, j), (0.30, 0.04, 0.008), (x, sgn * 0.29, 0.302), [M['copper']], col, 0.0))
+    add('modules', box('Battery_HV', (2.2, 0.035, 0.035), (0, 0, 0.30), [M['orange']], col, 0.01))
+    # elektromotorlar
+    fm = add('motor_f', cyl('Motor_Front', 0.15, 0.34, seg=48, mats=[M['alu']], col=col, bevel=0.02)); fm.location = (1.40, 0, 0.36)
+    add('motor_f', box('Gearbox_Front', (0.22, 0.16, 0.26), (1.40, 0.24, 0.36), [M['rimdark']], col, 0.03))
+    for sgn in (1, -1):
+        rm = add('motor_r', cyl('Motor_Rear_%d' % (sgn > 0), 0.15, 0.30, seg=48, mats=[M['alu']], col=col, bevel=0.02)); rm.location = (-1.36, sgn * 0.20, 0.36)
+        rr = add('motor_r', cyl('Motor_RearRing_%d' % (sgn > 0), 0.155, 0.03, seg=48, mats=[M['ion']], col=col)); rr.location = (-1.36, sgn * 0.20, 0.36)
+    ff = add('motor_f', cyl('Motor_FrontRing', 0.155, 0.03, seg=48, mats=[M['ion']], col=col)); ff.location = (1.40, 0, 0.36)
+    # yarim o'qlar
+    for ax in AX:
+        for sgn in (1, -1):
+            sh = add('shafts', cyl('Shaft_%.1f_%d' % (ax, sgn > 0), 0.028, 0.50, seg=24, mats=[M['chrome']], col=col)); sh.location = (ax, sgn * 0.52, 0.36)
+    # invertor
+    add('inverter', box('Inverter', (0.42, 0.56, 0.13), (-0.98, 0, 0.56), [M['alu']], col, 0.02))
+    add('inverter', box('Inverter_Top', (0.36, 0.48, 0.02), (-0.98, 0, 0.635), [M['carbon']], col, 0.005))
+    for sgn in (1, -1):
+        c = add('inverter', box('Inverter_Cable_%d' % (sgn > 0), (0.38, 0.03, 0.03), (-1.18, sgn * 0.12, 0.48), [M['orange']], col, 0.01)); c.rotation_euler = (0, 0.5, 0)
+    # amortizatorlar
+    for ax in AX:
+        for sgn in (1, -1):
+            d = add('susp', cyl('Damper_%.1f_%d' % (ax, sgn > 0), 0.032, 0.40, seg=24, mats=[M['caliper']], col=col, axis='Z')); d.location = (ax - 0.05 * (1 if ax > 0 else -1), sgn * 0.66, 0.55); d.rotation_euler = (sgn * 0.25, 0, 0)
+            sp = add('susp', cyl('Spring_%.1f_%d' % (ax, sgn > 0), 0.055, 0.22, seg=24, mats=[M['chrome']], col=col, axis='Z')); sp.location = d.location; sp.rotation_euler = d.rotation_euler
+            sp.modifiers.new('wire', 'WIREFRAME').thickness = 0.012
+            arm = add('susp', box('Arm_%.1f_%d' % (ax, sgn > 0), (0.30, 0.34, 0.025), (ax, sgn * 0.62, 0.24), [M['alu']], col, 0.008))
+    # salon
+    for sgn in (1, -1):
+        add('seats', box('Seat_Base_%d' % (sgn > 0), (0.50, 0.46, 0.12), (-0.30, sgn * 0.38, 0.40), [M['leather']], col, 0.04))
+        b = add('seats', box('Seat_Back_%d' % (sgn > 0), (0.12, 0.46, 0.62), (-0.58, sgn * 0.38, 0.70), [M['leather']], col, 0.05)); b.rotation_euler = (0, -0.28, 0)
+        add('seats', box('Seat_Stripe_%d' % (sgn > 0), (0.02, 0.04, 0.56), (-0.52, sgn * 0.38, 0.70), [M['stitch']], col, 0.0)).rotation_euler = (0, -0.28, 0)
+    sw = bpy.data.objects.new('Steering', bpy.data.meshes.new('Steering')); link(sw, col)
+    bm = bmesh.new(); bmesh.ops.create_circle(bm, segments=48, radius=0.18)
+    me = sw.data; bm.to_mesh(me); bm.free()
+    sw.modifiers.new('sk', 'SKIN'); sw.location = (0.32, 0.38, 0.78); sw.rotation_euler = (0, math.radians(-65), 0)
+    sk = sw.modifiers.new('sub', 'SUBSURF'); sk.levels = 2
+    for v in sw.data.skin_vertices[0].data: v.radius = (0.022, 0.022)
+    sw.data.materials.append(M['leather']); add('cockpit', sw)
+    add('cockpit', box('Dash', (0.30, 1.50, 0.16), (0.55, 0, 0.70), [M['carbon']], col, 0.03))
+    add('cockpit', box('Dash_Screen', (0.01, 0.55, 0.10), (0.395, 0, 0.80), [M['ion']], col, 0.0))
+    for o in G['cockpit']:
+        if o.name == 'Dash_Screen': o.data.materials[0] = mat('VOLTA_Screen', (0.0, 0.3, 0.45), emit=(0.0, 0.6, 0.9), estr=3.0)
+    return G
