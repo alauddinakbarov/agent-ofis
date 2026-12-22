@@ -1,0 +1,125 @@
+{
+ "version": 1,
+ "project_id": "hasan-va-aka-ukalar",
+ "dir": "07_HASAN_VA_AKA_UKALAR",
+ "updated": "2026-12-15",
+ "run_id": "hasan-20261215-0645-route-test",
+ "legend": {
+  "working": "shu auditda dalil bor",
+  "risk": "ishlaydi, lekin xavf/kamchilik bor",
+  "broken": "ishlamaydi",
+  "off": "o'chiq/publish qilinmagan",
+  "present": "o'rnatilgan, funksional test qilinmagan",
+  "untested": "tekshirilmadi",
+  "missing": "yo'q"
+ },
+ "brand_card": "brand/brand-card.md",
+ "isolation": "Faqat shu loyiha brend kartasi, fayllari, ovozlari va YouTube credential'i ('xasan va aka ukalar'). Boshqa loyiha brendi, kanali yoki credential'i ishlatilmaydi.",
+ "approval_required": ["elevenlabs", "higgsfield", "fal", "veo", "kling", "youtube_upload", "n8n_production_change", "file_delete", "n8n_temur_llm"],
+ "agents": [
+  {
+   "id": "claude-project-chat",
+   "name": "Claude Project chati (Hasan va aka-ukalar)",
+   "where": "claude.ai Project, ko'rsatma: ../INTEGRATIONS/claude_projects/07_HASAN_VA_AKA_UKALAR.md",
+   "does": "Mavzu variantlari, ssenariy, qo'shiq matni, reja; topshiriqni holding_topshiriqlar/mac_navbat ga yozadi",
+   "uses_skills": ["hasan-aka-ukalar-video-qoidalari"],
+   "uses_programs": ["n8n konnektori", "ElevenLabs/Higgsfield konnektorlari (pullik, 'ha' bilan)"],
+   "status": "working",
+   "note": "Repo fayllarini o'qiy olmaydi; qoidalar Project Instructions'da"
+  },
+  {
+   "id": "claude-code-cloud",
+   "name": "Claude Code (bulut)",
+   "where": "claude.ai/code, repo agent-ofis",
+   "does": "Raskadrovka, QC, brand_check, hujjatlar, PR",
+   "uses_skills": ["hasan-aka-ukalar-studio", "hasan-aka-ukalar-video-qoidalari", "quality-control"],
+   "uses_programs": ["python3", "ffmpeg", "bpy", "n8n MCP", "gh"],
+   "status": "working",
+   "note": "2026-12-15: run_tests.sh 4/4, run_all.sh ALL PASS"
+  },
+  {
+   "id": "claude-code-mac",
+   "name": "Claude Code (Mac, headless)",
+   "where": "mac_navbat python job -> 01_AUTOMATION_LAB/scripts/holding_run.py --project hasan-va-aka-ukalar",
+   "does": "Skill talab qiladigan Mac ishlari (Blender, QC)",
+   "uses_skills": ["hasan-aka-ukalar-studio", "quality-control"],
+   "uses_programs": ["Claude Code", "Blender", "ffmpeg"],
+   "status": "working",
+   "note": "Dry-run rc 0 (mac_navbat #145). Ruxsatlar ro'yxatida aerender yo'q: AE renderini bu runner qila olmaydi, oddiy mac_navbat python job qiladi"
+  },
+  {
+   "id": "mac-worker",
+   "name": "Mac worker (mac_navbat)",
+   "where": "n8n jadval jsxRYankWBUfVZyL -> Mac ~/AgentOfis",
+   "does": "Blender render, After Effects aerender, ffmpeg, Python; natija Google Drive'ga",
+   "uses_skills": [],
+   "uses_programs": ["Blender 5.3", "Adobe After Effects 2027 (aerender)", "ffmpeg", "Python"],
+   "status": "working",
+   "note": "#145 41 s da bajarildi. Token xavfi: ../INTEGRATIONS/n8n_inventory.md"
+  },
+  {
+   "id": "temur",
+   "name": "TEMUR (n8n)",
+   "where": "n8n 0KuWuNEMdH802MVz",
+   "does": "Ko'p bo'limli ish: Kreativ (ssenariy), Video studiya (ovoz), Rasm studiyasi",
+   "uses_skills": [],
+   "uses_programs": ["n8n", "LLM"],
+   "status": "untested",
+   "note": "Bu loyiha uchun chaqirilmadi: LLM tokeni sarflaydi, faqat egasi so'rasa"
+  },
+  {
+   "id": "youtube-joylash",
+   "name": "Hasan va aka-ukalar — YouTube joylash",
+   "where": "n8n RfyTKgdBQfZx0Wvs (webhook POST hasan-aka-ukalar-joylash)",
+   "does": "videoUrl dan yuklab, YouTube'ga Made for Kids qilib joylaydi",
+   "uses_skills": [],
+   "uses_programs": ["n8n", "YouTube (credential 'xasan va aka ukalar')"],
+   "status": "risk",
+   "note": "Nofaol, faqat qo'lda/MCP. Exec 3225, 3227, 3361 muvaffaqiyatli. privacy 'public' (egasi qarori); faqat video loyiha chatida ko'rsatilib, tasdiqlangandan keyin chaqiriladi; notifySubscribers=true; 3361 da Sorov node'iga pinData bo'lgan. Thumbnail biriktirmaydi"
+  }
+ ],
+ "skills": [
+  {
+   "name": "hasan-aka-ukalar-video-qoidalari",
+   "path": "claude.ai account skill (synced)",
+   "tasks": ["epizod ish tartibi 1-8", "kredit qoidalari", "AE montaj", "joylash"],
+   "status": "working",
+   "note": "Egasining asosiy qoidalari; brend kartasidan keyin ikkinchi o'rinda"
+  },
+  {
+   "name": "hasan-aka-ukalar-studio",
+   "path": "07_HASAN_VA_AKA_UKALAR/.claude/skills/hasan-aka-ukalar-studio",
+   "tasks": ["storyboard.py", "brand_check.py", "ko'z qoidasi (references/eyes-rule.md)"],
+   "status": "working",
+   "last_test": "2026-12-15 run_tests.sh 4/4 PASS"
+  },
+  {
+   "name": "quality-control",
+   "path": "SHARED_SKILLS/quality-control",
+   "tasks": ["qc_check.py video --profile youtube-4k", "isolation_check.py"],
+   "status": "working",
+   "last_test": "2026-12-15 isolation PASS"
+  }
+ ],
+ "excluded_skills": [
+  {"name": "pc-video-fon-tizimi", "reason": "Bu nimadan yasalgan (PC) loyihasiniki; temur.py plan 3d_render uchun taklif qiladi"},
+  {"name": "sochniy-video-darajasi", "reason": "Explainer reel loyihalariniki"},
+  {"name": "bu-nimadan-yasalgan-video", "reason": "Boshqa kanal"},
+  {"name": "nega-shunday-reels-qoidalari", "reason": "Boshqa kanal"}
+ ],
+ "programs": [
+  {"name": "ElevenLabs (eleven_v3, Music)", "for": "qo'shiq, ovozlar", "cost": "paid", "status": "working", "evidence": "account usage o'qildi; voice_id lar noma'lum"},
+  {"name": "Higgsfield (Seedance)", "for": "video kadrlar", "cost": "paid", "status": "untested", "note": "kadr ovozi o'chiriladi"},
+  {"name": "fal Nano Banana Pro (n8n YAjlFJPcBuz4RF3s)", "for": "namunali rasm", "cost": "paid", "status": "off"},
+  {"name": "Blender 5.3 (Mac)", "for": "3D model, render", "cost": "free", "status": "present"},
+  {"name": "Adobe After Effects 2027 + aerender (Mac)", "for": "yakuniy montaj", "cost": "free", "status": "working", "evidence": "#291: 4K H.264 real render, Baloo 2/Nunito, brand_check PASS (tests/ae_brand_test.py, osascript DoScript)"},
+  {"name": "ffmpeg", "for": "QC, Shorts kesish", "cost": "free", "status": "working"},
+  {"name": "Baloo 2, Nunito shriftlari", "for": "sarlavha yozuvlari (AE)", "cost": "free", "status": "working", "evidence": "#147 o'rnatildi; #291 AE'da Baloo2-ExtraBold, Nunito-Bold ishladi"}
+ ],
+ "routes": {
+  "inbox": "n8n holding_topshiriqlar TW0JyjDFydqLdVcb",
+  "mac": "n8n mac_navbat jsxRYankWBUfVZyL",
+  "temur": "n8n 0KuWuNEMdH802MVz",
+  "publish": "n8n RfyTKgdBQfZx0Wvs"
+ }
+}
