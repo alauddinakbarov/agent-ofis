@@ -882,7 +882,7 @@ def temp_pair(cam):
     cam()
 
 def M25(): temp_pair(lambda: camera(Vector((0, 0, 16)), 110, 8, -6, 0, lens=50))
-def M25b(): temp_pair(lambda: camera(Vector((0, 0, 14)), 92, 14, 6, 12, lens=50))
+def M25b(): temp_pair(lambda: camera(Vector((0, 0, 14)), 118, 14, 6, 12, lens=50))
 def M26():  # logo: shesterna + qizil nuqta
     paper_set(cell=0.5); studio()
     teeth = 12; r0, r1 = 0.9, 1.15
