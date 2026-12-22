@@ -1,0 +1,216 @@
+{
+ "fps": 30,
+ "total_frames": 1778,
+ "shots": [
+  {
+   "shot": "M1",
+   "start": 0.0,
+   "end": 2.05,
+   "f_in": 0,
+   "frames": 61
+  },
+  {
+   "shot": "M2",
+   "start": 2.05,
+   "end": 3.4,
+   "f_in": 61,
+   "frames": 41
+  },
+  {
+   "shot": "M3",
+   "start": 3.4,
+   "end": 4.46,
+   "f_in": 102,
+   "frames": 32
+  },
+  {
+   "shot": "M4",
+   "start": 4.46,
+   "end": 5.88,
+   "f_in": 134,
+   "frames": 42
+  },
+  {
+   "shot": "M5",
+   "start": 5.88,
+   "end": 7.71,
+   "f_in": 176,
+   "frames": 55
+  },
+  {
+   "shot": "M6",
+   "start": 7.71,
+   "end": 9.68,
+   "f_in": 231,
+   "frames": 59
+  },
+  {
+   "shot": "M7",
+   "start": 9.68,
+   "end": 11.0,
+   "f_in": 290,
+   "frames": 40
+  },
+  {
+   "shot": "M8a",
+   "start": 11.0,
+   "end": 13.1,
+   "f_in": 330,
+   "frames": 63
+  },
+  {
+   "shot": "M8b",
+   "start": 13.1,
+   "end": 14.52,
+   "f_in": 393,
+   "frames": 43
+  },
+  {
+   "shot": "M9",
+   "start": 14.52,
+   "end": 16.4,
+   "f_in": 436,
+   "frames": 56
+  },
+  {
+   "shot": "M10",
+   "start": 16.4,
+   "end": 17.72,
+   "f_in": 492,
+   "frames": 40
+  },
+  {
+   "shot": "M11",
+   "start": 17.72,
+   "end": 20.19,
+   "f_in": 532,
+   "frames": 74
+  },
+  {
+   "shot": "M12",
+   "start": 20.19,
+   "end": 21.82,
+   "f_in": 606,
+   "frames": 49
+  },
+  {
+   "shot": "M13",
+   "start": 21.82,
+   "end": 24.44,
+   "f_in": 655,
+   "frames": 78
+  },
+  {
+   "shot": "M14",
+   "start": 24.44,
+   "end": 26.44,
+   "f_in": 733,
+   "frames": 60
+  },
+  {
+   "shot": "M15",
+   "start": 26.44,
+   "end": 28.42,
+   "f_in": 793,
+   "frames": 60
+  },
+  {
+   "shot": "M16a",
+   "start": 28.42,
+   "end": 30.94,
+   "f_in": 853,
+   "frames": 75
+  },
+  {
+   "shot": "M16b",
+   "start": 30.94,
+   "end": 32.69,
+   "f_in": 928,
+   "frames": 53
+  },
+  {
+   "shot": "M17a",
+   "start": 32.69,
+   "end": 34.43,
+   "f_in": 981,
+   "frames": 52
+  },
+  {
+   "shot": "M17b",
+   "start": 34.43,
+   "end": 36.52,
+   "f_in": 1033,
+   "frames": 63
+  },
+  {
+   "shot": "M18",
+   "start": 36.52,
+   "end": 38.16,
+   "f_in": 1096,
+   "frames": 49
+  },
+  {
+   "shot": "M19",
+   "start": 38.16,
+   "end": 40.75,
+   "f_in": 1145,
+   "frames": 77
+  },
+  {
+   "shot": "M20",
+   "start": 40.75,
+   "end": 42.73,
+   "f_in": 1222,
+   "frames": 60
+  },
+  {
+   "shot": "M21",
+   "start": 42.73,
+   "end": 44.77,
+   "f_in": 1282,
+   "frames": 61
+  },
+  {
+   "shot": "M22",
+   "start": 44.77,
+   "end": 47.46,
+   "f_in": 1343,
+   "frames": 81
+  },
+  {
+   "shot": "M23",
+   "start": 47.46,
+   "end": 49.53,
+   "f_in": 1424,
+   "frames": 62
+  },
+  {
+   "shot": "M24",
+   "start": 49.53,
+   "end": 52.17,
+   "f_in": 1486,
+   "frames": 79
+  },
+  {
+   "shot": "M25",
+   "start": 52.17,
+   "end": 55.06,
+   "f_in": 1565,
+   "frames": 87
+  },
+  {
+   "shot": "M25b",
+   "start": 55.06,
+   "end": 56.66,
+   "f_in": 1652,
+   "frames": 48
+  },
+  {
+   "shot": "M26",
+   "start": 56.66,
+   "end": 59.27,
+   "f_in": 1700,
+   "frames": 78
+  }
+ ]
+}
