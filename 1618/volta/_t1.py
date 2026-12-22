@@ -225,6 +225,7 @@ def build_exterior(col=None):
         ms = box('VOLTA_MirrorArm_%s' % ('L' if sgn > 0 else 'R'), (0.06, 0.10, 0.02), (0.80, sgn * (side_y(0.80, 0.80) + 0.03), 0.83), [M['black']], col, bevel=0.008)
         hd = box('VOLTA_Handle_%s' % ('L' if sgn > 0 else 'R'), (0.22, 0.01, 0.018), (-0.15, sgn * (side_y(-0.15, 0.70) + 0.004), 0.70), [M['black']], col, bevel=0.004)
         ch = box('VOLTA_ChargeDoor', (0.13, 0.01, 0.09), (-1.75, -(side_y(-1.75, 0.70) + 0.002), 0.70), [M['black']], col, bevel=0.01) if sgn < 0 else None
+    box('VOLTA_Intake', (0.06, 1.15, 0.11), (2.335, 0, 0.30), [M['black']], col, bevel=0.03)
     lip = box('VOLTA_Spoiler', (0.16, 1.5, 0.025), (-2.22, 0, 0.885), [M['carbon']], col, bevel=0.01)
     lip.rotation_euler = (0, 0.12, 0)
     return M, body, wheels
@@ -341,12 +342,12 @@ def environment(M):
     for v in bm.verts: v.co = Vector((v.co.x * 160 - 40, v.co.y * 40, 0))
     road = bm_obj('Road', bm, smooth=False)
     m = D.materials.new('Road_Wet'); m.use_nodes = True; n = m.node_tree.nodes; l = m.node_tree.links
-    b = n['Principled BSDF']; b.inputs['Base Color'].default_value = (0.018, 0.019, 0.021, 1)
+    b = n['Principled BSDF']; b.inputs['Base Color'].default_value = (0.010, 0.011, 0.012, 1)
     tc = n.new('ShaderNodeTexCoord')
     nz = n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.35; nz.inputs['Detail'].default_value = 6
     l.new(tc.outputs['Object'], nz.inputs['Vector'])
     cr = n.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position = 0.42; cr.color_ramp.elements[1].position = 0.58
-    cr.color_ramp.elements[0].color = (0.03, 0.03, 0.03, 1); cr.color_ramp.elements[1].color = (0.42, 0.42, 0.42, 1)
+    cr.color_ramp.elements[0].color = (0.035, 0.035, 0.035, 1); cr.color_ramp.elements[1].color = (0.24, 0.24, 0.24, 1)
     l.new(nz.outputs['Fac'], cr.inputs['Fac']); l.new(cr.outputs['Color'], b.inputs['Roughness'])
     nz2 = n.new('ShaderNodeTexNoise'); nz2.inputs['Scale'].default_value = 60; nz2.inputs['Detail'].default_value = 3
     l.new(tc.outputs['Object'], nz2.inputs['Vector'])
@@ -371,17 +372,18 @@ def environment(M):
             h = box('Lamp_%d_%d' % (k, sgn > 0), (0.7, 0.35, 0.08), (x, sgn * 7.7, 6.5), [lampm], bevel=0.02)
     # uzoqdagi shahar chiroqlari
     random.seed(7)
-    for i in range(120):
-        x = random.uniform(-160, -60); y = random.uniform(-60, 60); z = random.uniform(0.5, 18)
-        o = box('City_%d' % i, (0.25, 0.25, 0.25), (x, y, z), [lampm if random.random() < 0.7 else lampc], bevel=0)
+    for i in range(320):
+        x = random.uniform(-170, -55); y = random.uniform(-130, 130); z = random.uniform(0.5, 4 + 30 * random.random() ** 2)
+        sz = random.uniform(0.15, 0.5)
+        o = box('City_%d' % i, (sz, sz, sz), (x, y, z), [lampm if random.random() < 0.65 else lampc], bevel=0)
     # yorug'lik
     def area(name, loc, rot, size, energy, col, shape='RECTANGLE', sy=None):
         L = D.lights.new(name, 'AREA'); L.shape = shape; L.size = size; L.size_y = sy or size; L.energy = energy; L.color = col
         o = link(D.objects.new(name, L)); o.location = loc; o.rotation_euler = rot; return o
-    area('Key_Top', (0.3, 0, 5.2), (0, 0, 0), 5.0, 900, (0.92, 0.96, 1.0), sy=2.2)
+    area('Key_Top', (0.3, 0, 5.2), (0, 0, 0), 5.0, 520, (0.92, 0.96, 1.0), sy=2.2)
     area('Strip_L', (0.0, 4.2, 1.4), (R(-90), 0, 0), 5.5, 350, (0.85, 0.93, 1.0), sy=0.25)
     area('Strip_R', (0.0, -4.2, 1.4), (R(90), 0, 0), 5.5, 350, (0.85, 0.93, 1.0), sy=0.25)
-    area('Rim_Ion', (-4.5, 0, 1.2), (0, R(-90), 0), 3.0, 900, (0.0, 0.75, 1.0), sy=1.2)
+    area('Rim_Ion', (-4.5, 0, 1.2), (0, R(-90), 0), 3.0, 900, (0.0, 0.75, 1.0), sy=1.2).visible_glossy = False
     area('Front_Fill', (6.0, -3.0, 1.0), (R(80), 0, R(60)), 2.0, 120, (1.0, 0.9, 0.8))
     # faralar nuri
     for sgn in (1, -1):
@@ -429,10 +431,11 @@ def explode(G):
                 for kp in fc.keyframe_points:
                     if abs(kp.co.x - BACK0) < 0.5: kp.interpolation = 'EXPO'; kp.easing = 'EASE_IN'
 
+def xpos(f):
+    t = min(max((f - 1) / 109.0, 0), 1); return -46.0 * (1 - t) ** 2.2
+
 def drive(car, wheels):
     # 1..110: -46 m dan 0 gacha sekinlashib keladi
-    def xpos(f):
-        t = min(max((f - 1) / 109.0, 0), 1); return -46.0 * (1 - t) ** 2.2
     for f in range(1, 112, 2):
         car.location = (xpos(f), 0, 0); car.keyframe_insert('location', frame=f)
     car.location = (0, 0, 0); car.keyframe_insert('location', frame=600)
@@ -451,8 +454,8 @@ def camera():
     def dirv(az, el):
         a, e = R(az), R(el); return Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
     # az: X o'qidan (mashina oldi) soat strelkasiga teskari; -60 = old-o'ng tomoni
-    CK = [(1, (0.8, 0, 0.55), -38, 4, 8.6, 42, 2.8),
-          (90, (0.4, 0, 0.6), -46, 6, 8.2, 42, 2.8),
+    CK = [(f, (xpos(f) + 0.6, 0, 0.55), -30 - 16 * (f - 1) / 109.0, 4 + 2 * (f - 1) / 109.0, 8.4, 42, 2.8) for f in range(1, 104, 6)]
+    CK += [
           (150, (0, 0, 0.9), -58, 20, 11.5, 40, 5.6),
           (200, (0, 0, 1.0), -62, 24, 14.5, 38, 8.0),
           (320, (0, 0, 0.95), -70, 22, 15.0, 38, 8.0),

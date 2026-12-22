@@ -225,6 +225,7 @@ def build_exterior(col=None):
         ms = box('VOLTA_MirrorArm_%s' % ('L' if sgn > 0 else 'R'), (0.06, 0.10, 0.02), (0.80, sgn * (side_y(0.80, 0.80) + 0.03), 0.83), [M['black']], col, bevel=0.008)
         hd = box('VOLTA_Handle_%s' % ('L' if sgn > 0 else 'R'), (0.22, 0.01, 0.018), (-0.15, sgn * (side_y(-0.15, 0.70) + 0.004), 0.70), [M['black']], col, bevel=0.004)
         ch = box('VOLTA_ChargeDoor', (0.13, 0.01, 0.09), (-1.75, -(side_y(-1.75, 0.70) + 0.002), 0.70), [M['black']], col, bevel=0.01) if sgn < 0 else None
+    box('VOLTA_Intake', (0.06, 1.15, 0.11), (2.335, 0, 0.30), [M['black']], col, bevel=0.03)
     lip = box('VOLTA_Spoiler', (0.16, 1.5, 0.025), (-2.22, 0, 0.885), [M['carbon']], col, bevel=0.01)
     lip.rotation_euler = (0, 0.12, 0)
     return M, body, wheels
