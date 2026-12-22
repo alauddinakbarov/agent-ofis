@@ -101,13 +101,24 @@ def environment(M):
         sp = D.lights.new('Head_%d' % (sgn > 0), 'SPOT'); sp.energy = 900; sp.color = (0.55, 0.88, 1.0); sp.spot_size = R(55); sp.spot_blend = 0.6
         o = link(D.objects.new('Head_%d' % (sgn > 0), sp)); o.location = (2.3, sgn * 0.55, 0.52); o.rotation_euler = (0, R(-84), 0)
         o.parent = D.objects['VOLTA_Car']
+    # kalit nur faqat mashinaga (yo'lda oq dog' bo'lmasin)
+    cc = D.collections.new('CarParts')
+    car = D.objects['VOLTA_Car']
+    for o in D.objects:
+        q = o
+        while q.parent: q = q.parent
+        if q == car and o.type == 'MESH': cc.objects.link(o)
+    kt = D.objects['Key_Top']
+    try:
+        kt.light_linking.receiver_collection = cc; kt.light_linking.blocker_collection = cc
+    except Exception as e: print('light link', e)
     return road
 
 # ---------------- animatsiya ----------------
 EXP = {  # guruh: (boshlanish kadri, siljish vektori)
-    'body': (172, (0, 0, 2.15)),
-    'cockpit': (204, (0, 0, 1.30)),
-    'seats': (204, (0, 0, 0.95)),
+    'body': (172, (0, 0, 1.80)),
+    'cockpit': (204, (0, 0, 1.10)),
+    'seats': (204, (0, 0, 0.80)),
     'wheels': (232, None), 'susp': (232, None), 'shafts': (232, None),
     'motor_f': (258, (0.95, 0, 0.05)),
     'motor_r': (258, (-0.95, 0, 0.05)),
@@ -149,13 +160,17 @@ def drive(car, wheels):
     # 1..110: -46 m dan 0 gacha sekinlashib keladi
     for f in range(1, 112, 2):
         car.location = (xpos(f), 0, 0); car.keyframe_insert('location', frame=f)
-    car.location = (0, 0, 0); car.keyframe_insert('location', frame=600)
+    for f, z in [(150, 0.0), (196, 1.15), (BACK0, 1.15), (BACK1 + 6, 0.0), (600, 0.0)]:
+        car.location = (0, 0, z); car.keyframe_insert('location', frame=f)
     for w in wheels:
         sgn = -1 if w.scale.y < 0 else 1
         for f in range(1, 112, 2):
             w.rotation_euler = (0, sgn * xpos(f) / 0.355, 0); w.keyframe_insert('rotation_euler', frame=f)
     for fc in fcurves(car) + [fc for w in wheels for fc in fcurves(w)]:
-        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+        for kp in fc.keyframe_points:
+            kp.interpolation = 'LINEAR' if kp.co.x < 112 else 'BEZIER'
+            kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
+        fc.update()
 
 def camera():
     cam = link(D.objects.new('Cam', D.cameras.new('Cam'))); S.camera = cam
@@ -167,10 +182,10 @@ def camera():
     # az: X o'qidan (mashina oldi) soat strelkasiga teskari; -60 = old-o'ng tomoni
     CK = [(f, (xpos(f) + 0.6, 0, 0.55), -30 - 16 * (f - 1) / 109.0, 4 + 2 * (f - 1) / 109.0, 8.4, 42, 2.8) for f in range(1, 104, 6)]
     CK += [
-          (150, (0, 0, 0.9), -50, 16, 10.5, 40, 5.6),
-          (200, (0, 0, 1.05), -42, 20, 12.0, 38, 8.0),
-          (320, (0, 0, 1.0), -50, 21, 12.2, 38, 8.0),
-          (400, (0, 0, 0.95), -58, 19, 12.0, 38, 8.0),
+          (150, (0, 0, 1.0), -50, 16, 10.8, 40, 5.6),
+          (200, (0, 0, 2.05), -42, 16, 12.6, 38, 8.0),
+          (320, (0, 0, 2.0), -50, 17, 12.8, 38, 8.0),
+          (400, (0, 0, 1.95), -58, 16, 12.6, 38, 8.0),
           (452, (0.3, 0, 0.6), -60, 8, 9.4, 42, 4.0),
           (520, (0.6, 0, 0.55), -34, 5, 8.2, 45, 2.8),
           (600, (0.6, 0, 0.55), -28, 5, 8.0, 45, 2.8)]
