@@ -207,7 +207,7 @@ def build_exterior(col=None):
             try: bo.material_mode = 'TRANSFER'
             except Exception: pass
             c.data.materials.append(M['black'])
-            c.hide_set(True)
+            c.parent = body; c.location = (ax, sgn * 0.95, 0.355); c.hide_set(True)
     wheels = []
     for ax in AX:
         for sgn in (1, -1):
