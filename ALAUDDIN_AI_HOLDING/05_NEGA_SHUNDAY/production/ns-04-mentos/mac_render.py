@@ -66,6 +66,11 @@ if os.environ.get('NS_AE'):
         app = 'Adobe After Effects 2027'  # "Render Engine" ilovasida DoScript yo'q
         try: os.remove(W + '/ae/build_log.txt')
         except Exception: pass
+        cr = subprocess.run(['pgrep', '-f', 'AdobeCrashReport'], capture_output=True, text=True).stdout.strip()
+        if cr:  # AE avvalgi ishdan crash holatida qolgan: navbat ketma-ket, AE hozir hech kimniki emas
+            for pat in ['AdobeCrashReport', 'Adobe After Effects 2027.app/Contents/MacOS']:
+                subprocess.run(['pkill', '-9', '-f', pat])
+            time.sleep(15); print('AE crash holatidan tozalandi'); log.write('AE crash cleared\n')
         t0 = time.time()
         osa = 'with timeout of 7200 seconds\ntell application "%s" to DoScript "$.evalFile(' % app + "'" + jsx + "'" + ')"\nend timeout'
         r = subprocess.run(['osascript', '-e', osa], capture_output=True, text=True, timeout=7300)
@@ -73,6 +78,13 @@ if os.environ.get('NS_AE'):
         msg = 'AE %s rc=%d %.0fs %s | %s' % (app, r.returncode, time.time() - t0, r.stderr[-300:], bl[-600:])
         print(msg); log.write(msg + '\n'); log.flush()
         mp4 = W + '/out/NS04_mentos.mp4'
+        aep = W + '/ae/NS04_mentos.aep'
+        if not os.path.exists(mp4) and os.path.exists(aep):  # zaxira: aerender CLI bilan
+            AER = '/Applications/Adobe After Effects 2027/aerender'
+            t1 = time.time()
+            ra = subprocess.run([AER, '-project', aep, '-comp', 'NS04_mentos', '-output', mp4, '-continueOnMissingFootage'], capture_output=True, text=True, timeout=7000)
+            m2 = 'aerender rc=%d %.0fs exists=%s\n%s\n%s' % (ra.returncode, time.time() - t1, os.path.exists(mp4), ra.stdout[-1500:], ra.stderr[-500:])
+            print(m2); log.write(m2 + '\n'); log.flush()
         if os.path.exists(mp4):
             shutil.copy(mp4, OUT + '/NS04_mentos_AE.mp4')
             subprocess.run([FF, '-y', '-v', 'error', '-i', mp4, '-vf', 'select=not(mod(n\\,60)),scale=216:-1,tile=7x4', '-frames:v', '1', OUT + '/NS04_AE_kadrlar.jpg'])
