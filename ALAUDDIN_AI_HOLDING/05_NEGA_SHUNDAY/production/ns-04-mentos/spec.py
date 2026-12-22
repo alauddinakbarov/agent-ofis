@@ -73,7 +73,6 @@ LABELS = [
     ("M9", "press", "↓", "bosim tushadi", (920, 760), 12, RED),
     ("M9", "cap", "01", "qopqoq ochildi", (110, 640), 4, INK),
     ("M11", "seed", "?", "pufakcha «urug'»i", (540, 1180), 10, RED),
-    ("M12", "mentos", "01", "silliq ko'rinadi", (200, 620), 6, INK),
     ("M14", "pit", "01", "chuqurcha", (300, 600), 6, RED),
     ("M15", "pit", "02", "pufakcha tug'iladi", (300, 600), 6, RED),
     ("M20", "mentos", "01", "Mentos yuzasi", (300, 600), 6, INK),
@@ -103,7 +102,6 @@ text("M7", 6, "KIMYOVIY REAKSIYA?", "B", 60, RED, [285, 620], box=RED)
 text("M13", 6, "MIKROSKOP OSTIDA", "B", 64, RED, [540, 580], box=RED)
 counter("M19", 6, [540, 600], 110, RED, 0.0, 1.28, 2, " kg", 40); text("M19", 6, "OTILIB CHIQQAN ICHIMLIK", "S", 40, INK, [540, 660])
 text("M19", 46, "2 l cola + 30 g Mentos · 6–47 °C da 1,28–1,45 kg", "I", 28, INK2, [540, 700])
-text("M21", 6, "Mentos gaz YARATMAYDI — gazni OZOD qiladi", "B", 46, RED, [540, 1180], box=RED)
 text("M22", 6, "bosim yuqori", "S", 38, INK, [360, 745], just="L"); text("M22", 14, "bosim past", "S", 38, RED, [722, 745], just="R")
 # Genri qonuni: P = K·c (c — erigan gaz miqdori, P — gaz bosimi). Grafik tepada, obyektlar pastda (M23 kamerasi)
 text("M23", 2, "GENRI QONUNI", "B", 64, RED, [540, 570], box=RED)

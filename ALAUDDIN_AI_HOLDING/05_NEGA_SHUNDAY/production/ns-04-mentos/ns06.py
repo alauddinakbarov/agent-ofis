@@ -830,8 +830,8 @@ def M19():  # 1 kg dan ko'p otilib chiqqan: sath tushadi, tarozi strelkasi
     camera(Vector((0, -4, 30)), 110, 10, -10, -4, lens=50)
 
 def mentos_in_liquid(cam, n_mol=26, seed=12):
-    macro_set(); mm = mats()
-    liq = box((60, 60, 40), (0, 0, 5), mm["colaL"], "fx")  # kamera suyuqlik ichida: konfet aniq ko'rinadi
+    studio_s(1.0); mm = mats()
+    liq = box((80, 8, 80), (0, 4.6, 4), mm["colaL"], "fx")  # suyuqlik foni; konfet oldinda — oq rangi aniq ko'rinadi
     m = mentos((0, -1.0, 4.0), r=1.2, rot=(math.radians(75), 0, 0))
     random.seed(seed); c = Vector((0, -1.0, 4.0))
     for i in range(n_mol):  # erigan molekulalar konfet yuzasidagi pufakchalarga oqib keladi
