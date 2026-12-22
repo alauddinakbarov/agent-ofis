@@ -38,3 +38,5 @@
 - ✅ n8n `Mac navbat — API`: avval eski+yangi xesh, worker o'zi yangi tokenga o'tdi (#293 log `[token v2]`, `.agent_token.next` yo'q, yuklash+natija OK), so'ng faqat yangi xesh (publish d269f35a). Eski token o'lik.
 - ✅ worker: rc=0 + fayl yo'q → `tayyor` + ogohlantirish; 0 baytli fayl yuborilmaydi.
 - Ochiq: Mac uyqusi (render paytida uyquni o'chirish — egasi); `/fayl` yuklash timeout (#276–278, katta fayllar, 300 s).
+- ✅ 2026-12-22 08:51 UTC tasdiq: n8n faqat yangi xesh (07:10 dan) — #295–300 hammasi Drive havolalari bilan `tayyor`. Token rotatsiyasi YAKUNLANDI, eski token o'lik.
+- Eslatma: logdagi `[token v1]` belgisi kosmetik xato (belgi har yangi jarayonda v1 dan boshlanadi); worker v3 (`lab-20261222-wfix3`) uni token xeshi prefiksiga almashtiradi.
