@@ -69,17 +69,17 @@ LABELS = [
     ("S6", "hull", "02", "qattiq qobiq · ~0,16 mm", (560, 560), 10, RED),
     ("S7", "k", "01", "don", (260, 600), 4, INK),
     ("S8a", "water", "01", "suv qaynaydi", (820, 560), 6, RED),
-    ("S8b", "p", "↗", "bug' bosimi", (800, 1160), 8, RED),
+    ("S8b", "p", "↗", "bug' bosimi", (930, 560), 8, RED),
     ("S10", "g1", "01", "havo · 1 bar", (230, 560), 4, INK),
     ("S10", "g10", "02", "don ichi · ~10 bar", (860, 560), 18, RED),
-    ("S11", "c", "01", "yoriq", (800, 1180), 8, RED),
+    ("S11", "c", "01", "yoriq", (860, 540), 8, RED),
     ("S13", "k", "01", "don · R ≈ 3,1 mm", (230, 520), 4, INK),
     ("S13", "fl", "02", "popkorn · R ≈ 6,5 mm", (850, 680), 12, RED),
-    ("S14a", "k", "01", "don: zich", (300, 1160), 4, INK),
-    ("S14a", "fl", "02", "ko'pik: 8× siyrak", (840, 1060), 12, RED),
-    ("S17", "leg", "01", "kraxmal «oyog'i»", (820, 1180), 6, RED),
-    ("S18", "leg", "02", "tovaga bosiladi", (820, 1180), 6, RED),
-    ("S19", "top", "↑", "~1 sm", (840, 600), 10, RED),
+    ("S14a", "k", "01", "don: zich", (160, 600), 4, INK),
+    ("S14a", "fl", "02", "ko'pik: 8× siyrak", (930, 640), 12, RED),
+    ("S17", "leg", "01", "kraxmal «oyog'i»", (940, 1230), 6, RED),
+    ("S18", "leg", "02", "tovaga bosiladi", (940, 1230), 6, RED),
+    ("S19", "top", "↑", "~1 sm", (160, 1150), 10, RED),
     ("S25b", "k", "?", "yorilmagan don", (780, 560), 6, RED),
 ]
 labels = []
@@ -90,41 +90,39 @@ for k, key, num, text_, (lx, ly), d0, col in LABELS:
 counters, texts, waves = [], [], []
 def counter(k, d0, pos, size, col, v0, v1, dec, suffix, dur=24):
     f0, f1 = span(k); counters.append(dict(pos=pos, size=size, col=col, v0=v0, v1=v1, dec=dec, suffix=suffix, c0=f0 + d0, c1=f0 + d0 + dur, f0=f0 + d0, f1=f1))
-def text(k, d0, s, font, size, col, pos, just="C", d1=None, typed=False, box=None):
-    f0, f1 = span(k); texts.append(dict(text=s, font=font, size=size, col=col, pos=pos, just=just, f0=f0 + d0, f1=f1 if d1 is None else f0 + d1, typed=typed, box=box))
+def text(k, d0, s, font, size, col, pos, just="C", d1=None, typed=False, box=None, plate=True):
+    f0, f1 = span(k); texts.append(dict(text=s, font=font, size=size, col=col, pos=pos, just=just, f0=f0 + d0, f1=f1 if d1 is None else f0 + d1, typed=typed, box=box, plate=plate))
 def wave(k, d0, pts, col, n=12, width=4, d1=None):
     f0, f1 = span(k); waves.append(dict(pts=pts, col=col, f0=f0 + d0, f1=f1 if d1 is None else f0 + d1, n=n, w=width))
 
 # harorat va bosim hisoblagichlari
-counter("S7", 2, [540, 1120], 120, INK, 20, 100, 0, " °C", 28)
-counter("S9a", 2, [330, 1120], 150, RED, 100, 180, 0, "°C", 30)
+counter("S7", 2, [330, 900], 120, INK, 20, 100, 0, " °C", 28)
+counter("S9a", 2, [330, 900], 150, RED, 100, 180, 0, "°C", 30)
 counter("S9b", 2, [540, 640], 150, RED, 1, 10, 0, " bar", 30); text("S9b", 6, "DON ICHIDAGI BOSIM", "S", 46, INK, [540, 700])
 text("S10", 30, "10× ko'p", "B", 80, RED, [540, 1200], box=RED)
 text("S13", 30, "2× katta", "B", 80, RED, [540, 1160], box=RED)
 for k, ms in (("S17", "6,9 ms"), ("S18", "13,8 ms"), ("S19", "20,7 ms")):
-    text(k, 2, ms, "M", 88, RED, [540, 620]); text(k, 2, "yorilgandan keyin", "I", 32, INK2, [540, 670])
-text("S2", 4, "oppoq, yumshoq popkorn", "S", 50, INK, [540, 1180], box=INK)
-text("S21b", 10, "kichkina bosimli qozon", "B", 70, RED, [540, 1180], box=RED)
+    text(k, 2, ms, "M", 64, RED, [540, 548]); text(k, 2, "yorilgandan keyin", "I", 28, INK2, [540, 590])
 # Klapeyron–Klauzius: to'yingan suv bug'i bosimi p(T) = 1,013·exp(L/R·(1/373,15 − 1/T)), L = 40,65 kJ/mol — hisob
 import math as _m
 def p_bar(Tc): return 1.01325 * _m.exp(40650.0 / 8.314 * (1 / 373.15 - 1 / (Tc + 273.15)))
-text("SLAW", 4, "KLAPEYRON–KLAUZIUS QONUNI", "B", 72, RED, [540, 600], box=RED)
-text("SLAW", 16, "harorat ↑  →  bug' bosimi keskin ↑", "S", 46, INK, [540, 680])
-X0, X1, Y0, Y1 = 170, 910, 840, 540   # grafik: T 100..180 °C (x), p 0..11 bar (y)
+text("SLAW", 4, "KLAPEYRON–KLAUZIUS QONUNI", "B", 50, RED, [700, 580], box=RED)
+text("SLAW", 16, "harorat oshsa — bug' bosimi keskin oshadi", "S", 38, INK, [700, 660])
+X0, X1, Y0, Y1 = 170, 910, 780, 560   # grafik: T 100..180 °C (x), p 0..11 bar (y)
 curve = [[X0 + (X1 - X0) * i / 80, Y0 - (Y0 - Y1) * p_bar(100 + 80 * i / 80) / 11.0] for i in range(81)]
 axes = [[X0, Y1 - 20], [X0, Y0], [X1 + 20, Y0]]
 wave("SLAW2", 2, axes, INK, n=6, width=3); wave("SLAW2", 6, curve, RED, n=40, width=6)
 text("SLAW2", 6, "100 °C · 1 bar", "M", 32, INK, [X0 + 30, Y0 - 50], just="L")
 text("SLAW2", 30, "180 °C · ~%d bar" % round(p_bar(180)), "M", 32, RED, [X1, Y1 - 40], just="R")
-text("SLAW2", 2, "p (bar)", "I", 28, INK2, [X0 - 10, Y1 - 50], just="L")
-text("S25b", 8, "?", "B", 220, RED, [540, 760])
-text("S26", 12, "NEGA SHUNDAY?", "B", 120, INK, [540, 1520])
-text("S26", 18, "Javobingizni izohda yozing", "S", 48, RED, [540, 1590])
+text("SLAW2", 2, "p (bar)", "I", 28, INK2, [X0 - 10, Y1 - 30], just="L")
+text("S25b", 8, "?", "B", 220, RED, [540, 760], plate=False)
+text("S26", 12, "NEGA SHUNDAY?", "B", 120, INK, [540, 1520], plate=False)
+text("S26", 18, "Javobingizni izohda yozing", "S", 48, RED, [540, 1590], plate=False)
 SRC = "Manba: Virot & Ponomarenko 2015, J. R. Soc. Interface"
 SOURCES = {k: SRC for k in ("S5", "S5b", "S6", "S9a", "S9b", "S10", "S13", "S14a", "S17", "S18", "S19", "S21b")}
 SOURCES.update({"S1": "sekinlashtirilgan", "S1b": "sekinlashtirilgan", "S12a": "sekinlashtirilgan", "SDROP": "sekinlashtirilgan",
                 "S10": SRC + " · 1 bar ≈ havo bosimi", "S5": SRC + " · sxema",
-                "SLAW": "Clausius–Clapeyron relation · " + SRC.replace("Manba: ", ""),
+                "SLAW": "Clausius–Clapeyron · Virot & Ponomarenko 2015",
                 "SLAW2": "Hisob: p = 1,013·e^(L/R·(1/373 − 1/T)), L = 40,65 kJ/mol"})
 for k, s in SOURCES.items(): text(k, 0, s, "I", 26, INK2, [W - SAFE_S, SAFE_B + 50], just="R")
 

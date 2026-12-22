@@ -30,6 +30,8 @@ function ell(g,c,sz){var r=g.addProperty("ADBE Vector Shape - Ellipse"); r.prope
 function pathExpr(g,expr){var p=g.addProperty("ADBE Vector Shape - Group"); p.property("ADBE Vector Shape").expression=expr; return p;}
 function trimIn(g,t0,n){var tr=g.addProperty("ADBE Vector Filter - Trim"); var te=tr.property("ADBE Vector Trim End"); te.setValueAtTime(T(t0),0); te.setValueAtTime(T(t0+n),100);}
 function fadeIn(l,t0,n){var o=P(l,"ADBE Opacity"); var v=o.value; o.setValueAtTime(T(t0),0); o.setValueAtTime(T(t0+n),v);}
+function plate(l,t0,t1,px,py){var r=l.sourceRectAtTime(T(t1-1),false); var q=P(l,"ADBE Position").value; var pl=shapeLayer(comp,"plate",t0,t1); var g=grp(pl);
+  rect(g,[q[0]+r.left+r.width/2,q[1]+r.top+r.height/2],[r.width+2*px,r.height+2*py],10); fill(g,"FAF8F3",86); pl.moveAfter(l); fadeIn(pl,t0,5); return pl;}
 function centerAt(l,c){P(l,"ADBE Anchor Point").setValue(c); P(l,"ADBE Position").setValue(c);}
 function popIn(l,t0){var s=P(l,"ADBE Scale"); s.setValueAtTime(T(t0),[70,70]); s.setValueAtTime(T(t0+4),[108,108]); s.setValueAtTime(T(t0+7),[100,100]);}
 function importSeq(path){var io=new ImportOptions(new File(path)); io.sequence=true; io.forceAlphabetical=true; var it=app.project.importFile(io); it.mainSource.conformFrameRate=FPS; return it;}
@@ -90,7 +92,7 @@ pathExpr(g,"var a=thisComp.layer('{nm}').transform.position; createPath([a,[{L["
 var g3=grp(ll); var dot=ell(g3,[0,0],[14,14]); dot.property("ADBE Vector Ellipse Position").expression="thisComp.layer('{nm}').transform.position"; fill(g3,"{col}");
 var g4=grp(ll); ell(g4,[{L["lx"]},{L["ly"]}],[52,52]); stroke(g4,"{col}",3); fill(g4,"{CL["PAPER"]}");
 mkText(comp,{js(L["num"])},FN.M,26,"{col}",[{L["lx"]},{L["ly"] + 9}],JU.C,{L["f0"] + 6},{L["f1"]});
-var lt=mkText(comp,{js(L["text"])},FN.S,44,"{col}",[{tx},{L["ly"] + 15}],{'JU.L' if right else 'JU.R'},{L["f0"] + 8},{L["f1"]}); fadeIn(lt,{L["f0"] + 8},5);
+var lt=mkText(comp,{js(L["text"])},FN.S,44,"{col}",[{tx},{L["ly"] + 15}],{'JU.L' if right else 'JU.R'},{L["f0"] + 8},{L["f1"]}); fadeIn(lt,{L["f0"] + 8},5); plate(lt,{L["f0"] + 8},{L["f1"]},12,6);
 """)
 
 for c in S["counters"]:
@@ -99,24 +101,25 @@ var cl=mkText(comp,"0",FN.M,{c["size"]},"{c["col"]}",{js(c["pos"])},JU.C,{c["f0"
 var sl=cl.property("ADBE Effect Parade").addProperty("ADBE Slider Control").property(1); sl.setValueAtTime(T({c["c0"]}),{c["v0"]}); sl.setValueAtTime(T({c["c1"]}),{c["v1"]});
 try{{sl.setTemporalEaseAtKey(1,[new KeyframeEase(0,33)]); sl.setTemporalEaseAtKey(2,[new KeyframeEase(0,75)]);}}catch(e){{}}
 cl.property("ADBE Text Properties").property("ADBE Text Document").expression={js("var v=effect(1)(1).value; v.toFixed(%d).replace('.',',')+'%s'" % (c["dec"], c["suffix"]))};
+plate(cl,{c["f0"]},{c["f1"]},20,8);
 """)
 
 for t in S["texts"]:
     J.append(f'var tt=mkText(comp,{js(t["text"])},FN.{t["font"]},{t["size"]},"{t["col"]}",{js(t["pos"])},JU.{t["just"]},{t["f0"]},{t["f1"]}); fadeIn(tt,{t["f0"]},5);\n')
+    if t.get("plate", True) and not t["box"]:
+        J.append(f'plate(tt,{t["f0"]},{t["f1"]},{max(10, t["size"] // 4)},{max(5, t["size"] // 8)});\n')
     if t["typed"]:
         J.append(f'tt.property("ADBE Text Properties").property("ADBE Text Document").expression={js("var s=" + js(t["text"]) + "; s.substr(0, Math.floor(Math.max(0,time-inPoint)*24))")};\n')
     if t["box"]:
         J.append(f"""
 var bx=shapeLayer(comp,"box",{t["f0"]},{t["f1"]}); var g=grp(bx); var r_=tt.sourceRectAtTime(T({t["f1"] - 1}),false);
-rect(g,[{t["pos"][0]},{t["pos"][1]}-{t["size"]}*0.3],[r_.width+48,{t["size"]}*1.25],12); stroke(g,"{t["box"]}",3); centerAt(bx,[{t["pos"][0]},{t["pos"][1]}]); popIn(bx,{t["f0"]});
+rect(g,[{t["pos"][0]},{t["pos"][1]}-{t["size"]}*0.3],[r_.width+48,{t["size"]}*1.25],12); stroke(g,"{t["box"]}",3); fill(g,"{CL["PAPER"]}",86); bx.moveAfter(tt); centerAt(bx,[{t["pos"][0]},{t["pos"][1]}]); popIn(bx,{t["f0"]});
 """)
 
 for i, wv in enumerate(S.get("waves", [])):
     pts = [[round(x, 1), round(y, 1)] for x, y in wv["pts"]]
     J.append(f"""
 var wvl=shapeLayer(comp,"wave{i}",{wv["f0"]},{wv["f1"]}); var g=grp(wvl);
-var ax=g.addProperty("ADBE Vector Shape - Group"); var sh=new Shape(); sh.vertices={js([[pts[0][0], 1150], [pts[-1][0], 1150]])}; sh.closed=false; ax.property("ADBE Vector Shape").setValue(sh);
-stroke(g,"{CL["MUTE"]}",2);
 var g2=grp(wvl); var pp=g2.addProperty("ADBE Vector Shape - Group"); var sh2=new Shape(); sh2.vertices={js(pts)}; sh2.closed=false; pp.property("ADBE Vector Shape").setValue(sh2);
 stroke(g2,"{wv["col"]}",{wv["w"]}); trimIn(g2,{wv["f0"]},{wv["n"]});
 """)
