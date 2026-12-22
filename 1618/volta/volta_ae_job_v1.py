@@ -9,9 +9,15 @@ for fn in FONTS:
     if not os.path.exists(dst):
         urllib.request.urlretrieve('https://raw.githubusercontent.com/alauddinakbarov/agent-ofis/claude/project-thread-8hnlm5/media/fonts/' + fn + '.ttf', dst); newf = True
     print('font', fn, os.path.getsize(dst))
-if newf:
-    subprocess.run(['osascript', '-e', 'tell application "Adobe After Effects 2027" to quit saving no'], capture_output=True, text=True, timeout=120)
-    time.sleep(20)
+# AE ni har doim qayta ishga tushiramiz (yangi shriftlar yuklansin); quit osilib qolsa majburan yopamiz.
+try:
+    subprocess.run(['osascript', '-e', 'tell application "Adobe After Effects 2027" to quit saving no'], capture_output=True, text=True, timeout=60)
+except subprocess.TimeoutExpired:
+    print('AE quit timeout -> pkill')
+time.sleep(5)
+r = subprocess.run(['pkill', '-f', 'Adobe After Effects 2027.app/Contents/MacOS'], capture_output=True, text=True)
+print('pkill rc', r.returncode)
+time.sleep(15)
 H = os.path.expanduser('~'); OUT = os.path.abspath(os.environ.get('AGENT_OUT', '.'))
 WD = H + '/AgentOfis/1618/volta'; SEQ = WD + '/frames_v1/f0001.png'
 AEP = WD + '/volta_montage_v1.aep'; MP4 = OUT + '/volta_ae_v1_silent.mp4'
