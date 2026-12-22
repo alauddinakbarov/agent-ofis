@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "project_id": "1618-frames",
+  "updated": "2026-12-15",
+  "owner": "Alauddin",
+  "status_legend": {
+    "active": "mavjud va shu auditda dalil bilan tasdiqlangan",
+    "unverified": "credential yoki belgi bor, lekin profilning o'zi tekshirilmagan",
+    "not_found": "tizimda topilmadi",
+    "planned": "briefda bor, hali yaratilmagan"
+  },
+  "publish_rule": "Har qanday nashr, story, reklama va mijozga yuborish faqat Alauddinning aniq tasdig'idan keyin.",
+  "client_profiles_policy": "Mijozlarning shaxsiy yoki biznes profillari faqat mijozning va Alauddinning alohida yozma ruxsati bilan boshqariladi; ruxsat DECISIONS.md ga yoziladi. Mijoz credentiallari faqat n8n Credentials'da saqlanadi.",
+  "profiles": [
+    {
+      "platform": "instagram",
+      "name": "1618 Frames",
+      "handle": "@1618.frames_",
+      "ig_user_id": "17841462876815340",
+      "status": "active",
+      "n8n_credential": {
+        "name": "1618 frames",
+        "id": "KGJJuKwnOb9hSGwO",
+        "type": "facebookGraphApi"
+      },
+      "n8n_workflows": [
+        "FwCmbDK9TkjipLjB"
+      ],
+      "queue_table": "UNrZyaWtqZloDZ6A",
+      "evidence": "Navbat jadvalidagi 12 qator 2026-12-08..14 da 'posted' (media id bilan); oxirgisi 2026-12-14 07:02 UTC. Graph GET 2026-12-15 (exec 3583): 6 obunachi, 6 media; bio reklama xizmatini taklif qiladi.",
+      "notes": "Akkauntda eski AI-art seriyasi bor. Autoposter'da 1618 tarmog'i uzilgan; jadvaldagi 74 ta qator 2026-12-15 da 'paused' qilindi. Premium pozitsiyaga o'tish qarori egasida.",
+      "display_name_current": "1.618 AI Art & Video"
+    },
+    {
+      "platform": "facebook",
+      "name": "1618 Frames",
+      "handle": null,
+      "status": "not_found",
+      "n8n_credential": {
+        "name": "1618 frames",
+        "id": "KGJJuKwnOb9hSGwO",
+        "type": "facebookGraphApi"
+      },
+      "evidence": "Graph GET 2026-12-15 (exec 3583): token 'Agent ofis System User', me/accounts bo'sh — credentialga hech qanday Facebook sahifasi biriktirilmagan.",
+      "notes": "Sahifa bo'lsa, Meta Business Suite'da System User'ga sahifa assetini biriktirish kerak (egasi)."
+    },
+    {
+      "platform": "youtube",
+      "name": "1618 Frames portfolio",
+      "handle": null,
+      "status": "not_found",
+      "n8n_credential": null,
+      "evidence": "n8n'dagi 4 ta YouTube credential boshqa kanallarga tegishli; 1618 uchun yo'q.",
+      "notes": "Kerak bo'lsa egasi kanal yaratadi va n8n'da alohida credential ulaydi."
+    },
+    {
+      "platform": "behance",
+      "name": "1618 Frames",
+      "handle": null,
+      "status": "not_found",
+      "n8n_credential": null,
+      "evidence": "Integratsiya yoki havola topilmadi.",
+      "notes": "Portfolio 5 loyiha tayyor bo'lgach."
+    },
+    {
+      "platform": "website",
+      "name": "1618 Frames rasmiy sayti",
+      "domain": null,
+      "status": "not_found",
+      "evidence": "Hostinger: websites 0, domains 0 (2026-12-15).",
+      "notes": "Domen xaridi va joylash — egasi ruxsati bilan."
+    },
+    {
+      "platform": "telegram",
+      "name": "1618 Frames biznes aloqa kanali",
+      "handle": null,
+      "status": "not_found",
+      "evidence": "n8n'dagi Telegram credentiallar tasdiq/xabar boti uchun; 1618 kanali topilmadi.",
+      "notes": "Kanalni egasi yaratadi; bot admin qilinsa n8n orqali e'lon qilish mumkin."
+    }
+  ],
+  "client_profiles": []
+}

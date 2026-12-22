@@ -129,14 +129,26 @@
    "dir": "06_1618_FRAMES",
    "name": "1618 Frames",
    "skill": "frames-1618-art",
-   "mission": "Instagram @1618.frames_: oltin nisbat (phi) mavzusidagi AI-art Reels va Story, inglizcha.",
+   "mission": "Premium kreativ agentlik: O'zbekiston va xalqaro bozor uchun CGI commercial, 3D product animation va motion reklama videolari.",
    "channels": [
-    "Instagram: @1618.frames_"
+    "Instagram: @1618.frames_ (aktiv)",
+    "Facebook: tekshirilmagan",
+    "YouTube, Behance, sayt, Telegram: hali yo'q (PROFILE_REGISTRY.json)"
    ],
    "n8n": [
     "FwCmbDK9TkjipLjB"
    ],
-   "existing_skills": [],
+   "existing_skills": [
+    "ai-video-director",
+    "video-use",
+    "remotion-best-practices",
+    "archivision-studio",
+    "social-media-skills:hook-writer",
+    "social-media-skills:ai-voiceover",
+    "small-business:proposal-builder",
+    "small-business:contract-review",
+    "quality-control"
+   ],
    "brand_tokens": [
     "1618.frames_"
    ]
