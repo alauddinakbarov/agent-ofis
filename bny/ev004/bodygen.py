@@ -132,7 +132,7 @@ def build(h=.009):
     A["hand"] = np.where(sd, np.minimum(boxd(X, Z, (275 - 496.5) / 208, (455 - 247) / 208, .112, .021, .02), boxd(X, Z, (491 - 496.5) / 208, (455 - 254) / 208, .112, .021, .02)), big)
     A["rg"] = np.where((g[:, 2] > .2) & (Z > 1.0), polyd(RG, X, Yy), big)
     q = polyd(HOOD, X, Yy); A["hoodl"] = np.where((g[:, 2] > .2) & (X > .7), q, q + np.sign(q) * .5)
-    q = polyd(GATE, Yy, Z); A["gate"] = np.where((X < -1.75) & (Z < 1.2), q, q + np.sign(q) * .5)
+    q = polyd(GATE, Yy, Z); A["gate"] = np.where((X < -1.75) & (Z < 1.12), q, q + np.sign(q) * .5)
     A["lamp"] = lamp(X, Yy, Z); A["tl"] = tlamp(X, Yy, Z); A["gr"] = np.minimum(grille(X, Yy, Z), rgr(X, Yy, Z)); A["vent"] = vent(X, Yy, Z)
     sill = np.interp(X, [-2.4, -2.1, -1.95, -1.85, 1.9, 2.0, 2.4], [.475, .475, .44, .325, .325, .30, .285])
     A["sill"] = Z - sill

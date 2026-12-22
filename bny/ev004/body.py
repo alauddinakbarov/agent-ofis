@@ -174,8 +174,7 @@ def port_in_body(root_):
     """The CCS2 inlet from detail.py set into the left rear fender behind the door."""
     D = np.load(os.path.join(HERE, "body.npz")); p, n_ = Vector(D["fp"][0]), Vector(D["fn"][0]); h = empty("ph", tuple(p - n_ * .024), root_)
     h.rotation_euler = n_.to_track_quat("X", "Z").to_euler(); e = port(h); e.location = (0, 0, .020); e.scale = (1.13, 1.12, 1)
-    box("phb", (.01, .27, .31), (-.034, 0, 0), M["cabin"], .002, parent=h)
-    for sz, lo in (((.014, .010, .25), (-.030, .106, 0)), ((.014, .010, .25), (-.030, -.106, 0)), ((.014, .21, .010), (-.030, 0, .127)), ((.014, .21, .010), (-.030, 0, -.127))): box("phw", sz, lo, M["cabin"], .001, parent=h)
+    box("phb", (.01, .19, .23), (-.045, 0, 0), M["cabin"], .002, parent=h)
     for o in list(e.children):
         if o.name.split(".")[0] in ("panel", "flap"): 
             for c in list(o.children): bpy.data.objects.remove(c)
