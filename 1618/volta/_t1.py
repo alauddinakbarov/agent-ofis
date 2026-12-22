@@ -52,6 +52,15 @@ def section(x):
     p.append((0.0, roof))
     return p
 
+def side_y(x, z):
+    pts = section(x)
+    best = None
+    for (y0, z0), (y1, z1) in zip(pts, pts[1:]):
+        if min(z0, z1) <= z <= max(z0, z1) and z1 != z0:
+            y = y0 + (y1 - y0) * (z - z0) / (z1 - z0)
+            best = y if best is None else max(best, y)
+    return best or 0.9
+
 def make_body(nx=64):
     me = bpy.data.meshes.new('VOLTA_Body'); bm = bmesh.new()
     rows = []
@@ -180,7 +189,7 @@ def assign_body_materials(ob, M):
             # tom markazi bo'yoq, qolgani oyna
             roof_band = abs(y) < 0.38 and -1.0 < x < 0.55 and z > roof - 0.06
             p.material_index = 0 if roof_band else 1
-        if z < interp(ZB_PTS, x) + 0.05: p.material_index = 2
+        if z < interp(ZB_PTS, x) + 0.11 and abs(x) < 2.0: p.material_index = 2
 
 def build_exterior(col=None):
     M = materials()
@@ -194,7 +203,10 @@ def build_exterior(col=None):
         for sgn in (1, -1):
             c = cyl('ArchCut', 0.43, 0.7, seg=64, col=col); c.location = (ax, sgn * 0.95, 0.355)
             c.display_type = 'WIRE'; c.hide_render = True
-            bo = body.modifiers.new('arch%d%d' % (i, sgn > 0), 'BOOLEAN'); bo.object = c; bo.operation = 'DIFFERENCE'; bo.solver = 'EXACT'
+            bo = body.modifiers.new('arch%d%d' % (i, sgn > 0), 'BOOLEAN'); bo.object = c; bo.operation = 'DIFFERENCE'; bo.solver = 'MANIFOLD'
+            try: bo.material_mode = 'TRANSFER'
+            except Exception: pass
+            c.data.materials.append(M['black'])
             c.hide_set(True)
     wheels = []
     for ax in AX:
@@ -208,6 +220,13 @@ def build_exterior(col=None):
     tl = box('VOLTA_TailLED', (0.03, 1.62, 0.03), (-2.28, 0, 0.74), [M['red']], col, bevel=0.01)
     spl = box('VOLTA_Splitter', (0.35, 1.7, 0.03), (2.12, 0, 0.17), [M['carbon']], col, bevel=0.01)
     dif = box('VOLTA_Diffuser', (0.4, 1.5, 0.08), (-2.1, 0, 0.22), [M['carbon']], col, bevel=0.01)
+    for sgn in (1, -1):
+        mr = box('VOLTA_Mirror_%s' % ('L' if sgn > 0 else 'R'), (0.20, 0.10, 0.075), (0.78, sgn * (side_y(0.80, 0.80) + 0.10), 0.86), [M['paint']], col, bevel=0.03)
+        ms = box('VOLTA_MirrorArm_%s' % ('L' if sgn > 0 else 'R'), (0.06, 0.10, 0.02), (0.80, sgn * (side_y(0.80, 0.80) + 0.03), 0.83), [M['black']], col, bevel=0.008)
+        hd = box('VOLTA_Handle_%s' % ('L' if sgn > 0 else 'R'), (0.22, 0.01, 0.018), (-0.15, sgn * (side_y(-0.15, 0.70) + 0.004), 0.70), [M['black']], col, bevel=0.004)
+        ch = box('VOLTA_ChargeDoor', (0.13, 0.01, 0.09), (-1.75, -(side_y(-1.75, 0.70) + 0.002), 0.70), [M['black']], col, bevel=0.01) if sgn < 0 else None
+    lip = box('VOLTA_Spoiler', (0.16, 1.5, 0.025), (-2.22, 0, 0.885), [M['carbon']], col, bevel=0.01)
+    lip.rotation_euler = (0, 0.12, 0)
     return M, body, wheels
 clean()
 M, body, wheels = build_exterior()
