@@ -112,9 +112,9 @@
   {"name": "Higgsfield (Seedance)", "for": "video kadrlar", "cost": "paid", "status": "untested", "note": "kadr ovozi o'chiriladi"},
   {"name": "fal Nano Banana Pro (n8n YAjlFJPcBuz4RF3s)", "for": "namunali rasm", "cost": "paid", "status": "off"},
   {"name": "Blender 5.3 (Mac)", "for": "3D model, render", "cost": "free", "status": "present"},
-  {"name": "Adobe After Effects 2027 + aerender (Mac)", "for": "yakuniy montaj", "cost": "free", "status": "working", "evidence": "mac_navbat #145 topildi, #146 aerender -help ishladi; real render hali yo'q"},
+  {"name": "Adobe After Effects 2027 + aerender (Mac)", "for": "yakuniy montaj", "cost": "free", "status": "working", "evidence": "#291: 4K H.264 real render, Baloo 2/Nunito, brand_check PASS (tests/ae_brand_test.py, osascript DoScript)"},
   {"name": "ffmpeg", "for": "QC, Shorts kesish", "cost": "free", "status": "working"},
-  {"name": "Baloo 2, Nunito shriftlari", "for": "sarlavha yozuvlari (AE)", "cost": "free", "status": "working", "evidence": "#147: ~/Library/Fonts ga o'rnatildi (OFL); AE'da sinalmagan"}
+  {"name": "Baloo 2, Nunito shriftlari", "for": "sarlavha yozuvlari (AE)", "cost": "free", "status": "working", "evidence": "#147 o'rnatildi; #291 AE'da Baloo2-ExtraBold, Nunito-Bold ishladi"}
  ],
  "routes": {
   "inbox": "n8n holding_topshiriqlar TW0JyjDFydqLdVcb",
