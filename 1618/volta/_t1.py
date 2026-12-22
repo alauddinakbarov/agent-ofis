@@ -91,6 +91,7 @@ def link(ob, col=None):
     (col or bpy.context.scene.collection).objects.link(ob); return ob
 
 def bm_obj(name, bm, mats=(), smooth=True, col=None):
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     ob = link(bpy.data.objects.new(name, me), col)
     for m in mats: me.materials.append(m)
