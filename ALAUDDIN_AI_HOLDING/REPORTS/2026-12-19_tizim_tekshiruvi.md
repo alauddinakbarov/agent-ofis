@@ -40,3 +40,5 @@
 - Ochiq: Mac uyqusi (render paytida uyquni o'chirish — egasi); `/fayl` yuklash timeout (#276–278, katta fayllar, 300 s).
 - ✅ 2026-12-22 08:51 UTC tasdiq: n8n faqat yangi xesh (07:10 dan) — #295–300 hammasi Drive havolalari bilan `tayyor`. Token rotatsiyasi YAKUNLANDI, eski token o'lik.
 - Eslatma: logdagi `[token v1]` belgisi kosmetik xato (belgi har yangi jarayonda v1 dan boshlanadi); worker v3 (`lab-20261222-wfix3`) uni token xeshi prefiksiga almashtiradi.
+- ✅ 2026-12-22 17:56 UTC #317 `worker_fix_v3`: yamoq qo'yildi, caffeinate bor, #276–278 dan 6 fayl Drive'ga qayta yuklandi. #322 dan boshlab log belgisi `[token 07e8d4]` — v3 ishlayapti.
+- Kuzatuv (boshqa loyihalar): AE 2027 osilib/crash bo'lyapti (#318, #324, #327: AppleEvent timeout -1712; AdobeCrashReport; "After Effects Installer" tomi ochiq). VOLTA va NS04 montajlari shundan to'xtagan.
