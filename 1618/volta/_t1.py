@@ -86,14 +86,131 @@ def mat(name, col, metal=0.0, rough=0.4, coat=0.0, emit=None, estr=0.0, alpha=1.
     if trans:
         b.inputs['Transmission Weight'].default_value = trans
     return m
+
+def link(ob, col=None):
+    (col or bpy.context.scene.collection).objects.link(ob); return ob
+
+def bm_obj(name, bm, mats=(), smooth=True, col=None):
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    ob = link(bpy.data.objects.new(name, me), col)
+    for m in mats: me.materials.append(m)
+    if smooth:
+        for p in me.polygons: p.use_smooth = True
+    return ob
+
+def cyl(name, r, depth, seg=48, mats=(), col=None, axis='Y', bevel=0.0):
+    bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r, radius2=r, depth=depth)
+    ob = bm_obj(name, bm, mats, smooth=True, col=col)
+    if axis == 'Y': ob.rotation_euler = (math.pi / 2, 0, 0)
+    elif axis == 'X': ob.rotation_euler = (0, math.pi / 2, 0)
+    if bevel:
+        bv = ob.modifiers.new('bv', 'BEVEL'); bv.width = bevel; bv.segments = 3; bv.limit_method = 'ANGLE'
+    ws = ob.modifiers.new('ws', 'WEIGHTED_NORMAL') if False else None
+    return ob
+
+def box(name, size, loc, mats=(), col=None, bevel=0.01):
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts: v.co = Vector((v.co.x * size[0], v.co.y * size[1], v.co.z * size[2]))
+    ob = bm_obj(name, bm, mats, smooth=False, col=col); ob.location = loc
+    if bevel:
+        bv = ob.modifiers.new('bv', 'BEVEL'); bv.width = bevel; bv.segments = 3
+    return ob
+
+def wheel(name, M, col=None):
+    # shina (torus-ga yaqin profil) + 5 qirrali disk + tormoz diski + kaliper
+    root = link(bpy.data.objects.new(name, None), col)
+    R, Wt = 0.355, 0.27
+    bm = bmesh.new()
+    prof = [(0.255, -0.12), (0.30, -0.135), (0.345, -0.125), (R, -0.09), (R, 0.09), (0.345, 0.125), (0.30, 0.135), (0.255, 0.12)]
+    seg = 64; rings = []
+    for k in range(seg):
+        a = 2 * math.pi * k / seg
+        rings.append([bm.verts.new((r * math.cos(a), y, r * math.sin(a))) for (r, y) in prof])
+    for k in range(seg):
+        A, B = rings[k], rings[(k + 1) % seg]
+        for j in range(len(prof) - 1):
+            bm.faces.new((A[j], B[j], B[j + 1], A[j + 1]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    tire = bm_obj(name + '_Tire', bm, [M['rubber']], col=col); tire.parent = root
+    rim = cyl(name + '_Rim', 0.258, 0.20, seg=64, mats=[M['rim']], col=col); rim.parent = root
+    hub = cyl(name + '_Hub', 0.06, 0.24, seg=32, mats=[M['chrome']], col=col); hub.parent = root
+    # spokes
+    for k in range(5):
+        a = 2 * math.pi * k / 5
+        s = box(name + '_Spoke%d' % k, (0.20, 0.05, 0.055), (0, 0, 0), [M['rim']], col=col, bevel=0.012)
+        s.parent = root; s.location = (math.cos(a) * 0.14, -0.115, math.sin(a) * 0.14); s.rotation_euler = (0, -a, 0)
+    face = cyl(name + '_RimFace', 0.245, 0.02, seg=64, mats=[M['rimdark']], col=col); face.parent = root; face.location = (0, -0.095, 0)
+    disc = cyl(name + '_Disc', 0.19, 0.028, seg=64, mats=[M['disc']], col=col); disc.parent = root; disc.location = (0, 0.02, 0)
+    cal = box(name + '_Caliper', (0.13, 0.07, 0.09), (0, 0, 0), [M['caliper']], col=col, bevel=0.02)
+    cal.parent = root; cal.location = (0.12, -0.02, 0.12); cal.rotation_euler = (0, -0.8, 0)
+    return root
+
+def materials(paint=(0.86, 0.88, 0.90)):
+    M = {}
+    M['paint'] = mat('VOLTA_Paint', paint, metal=0.55, rough=0.22, coat=1.0)
+    M['glass'] = mat('VOLTA_Glass', (0.02, 0.025, 0.03), metal=0.0, rough=0.03, coat=1.0)
+    M['black'] = mat('VOLTA_GlossBlack', (0.01, 0.011, 0.012), rough=0.15, coat=1.0)
+    M['carbon'] = mat('VOLTA_Carbon', (0.03, 0.032, 0.035), metal=0.3, rough=0.32, coat=0.8)
+    M['rubber'] = mat('VOLTA_Rubber', (0.02, 0.02, 0.021), rough=0.75)
+    M['rim'] = mat('VOLTA_Rim', (0.55, 0.57, 0.6), metal=1.0, rough=0.22)
+    M['rimdark'] = mat('VOLTA_RimDark', (0.04, 0.045, 0.05), metal=0.8, rough=0.35)
+    M['chrome'] = mat('VOLTA_Chrome', (0.9, 0.92, 0.95), metal=1.0, rough=0.08)
+    M['disc'] = mat('VOLTA_Disc', (0.32, 0.32, 0.33), metal=1.0, rough=0.38)
+    M['caliper'] = mat('VOLTA_Caliper', (0.0, 0.55, 0.85), metal=0.2, rough=0.3, coat=1.0)
+    M['ion'] = mat('VOLTA_IonLED', (0.0, 0.82, 1.0), emit=(0.0, 0.82, 1.0), estr=18.0)
+    M['red'] = mat('VOLTA_TailLED', (0.9, 0.03, 0.05), emit=(1.0, 0.04, 0.06), estr=14.0)
+    M['alu'] = mat('VOLTA_Alu', (0.75, 0.77, 0.8), metal=1.0, rough=0.3)
+    M['copper'] = mat('VOLTA_Copper', (0.85, 0.45, 0.25), metal=1.0, rough=0.25)
+    M['cell'] = mat('VOLTA_Cell', (0.08, 0.1, 0.13), metal=0.4, rough=0.35)
+    M['orange'] = mat('VOLTA_HV', (1.0, 0.42, 0.05), rough=0.4)
+    M['leather'] = mat('VOLTA_Leather', (0.05, 0.05, 0.055), rough=0.55)
+    M['stitch'] = mat('VOLTA_Stitch', (0.0, 0.82, 1.0), emit=(0.0, 0.82, 1.0), estr=1.5)
+    return M
+
+def assign_body_materials(ob, M):
+    me = ob.data
+    me.materials.clear(); me.materials.append(M['paint']); me.materials.append(M['glass']); me.materials.append(M['black'])
+    for p in me.polygons:
+        c = p.center; x, y, z = c
+        belt = interp(BELT_PTS, x); roof = interp(ROOF_PTS, x)
+        cabin = roof - belt > 0.12
+        p.material_index = 0
+        if cabin and z > belt + 0.035:
+            # tom markazi bo'yoq, qolgani oyna
+            roof_band = abs(y) < 0.38 and -1.0 < x < 0.55 and z > roof - 0.06
+            p.material_index = 0 if roof_band else 1
+        if z < interp(ZB_PTS, x) + 0.05: p.material_index = 2
+
+def build_exterior(col=None):
+    M = materials()
+    body = make_body(nx=96); body.name = 'VOLTA_Body'
+    if col: bpy.context.scene.collection.objects.unlink(body); col.objects.link(body)
+    assign_body_materials(body, M)
+    sd = body.modifiers.new('sub', 'SUBSURF'); sd.levels = 2; sd.render_levels = 3
+    for p in body.data.polygons: p.use_smooth = True
+    # g'ildirak arkalari
+    for i, ax in enumerate(AX):
+        for sgn in (1, -1):
+            c = cyl('ArchCut', 0.43, 0.7, seg=64, col=col); c.location = (ax, sgn * 0.95, 0.355)
+            c.display_type = 'WIRE'; c.hide_render = True
+            bo = body.modifiers.new('arch%d%d' % (i, sgn > 0), 'BOOLEAN'); bo.object = c; bo.operation = 'DIFFERENCE'; bo.solver = 'EXACT'
+            c.hide_set(True)
+    wheels = []
+    for ax in AX:
+        for sgn in (1, -1):
+            w = wheel('Wheel_%s_%s' % ('F' if ax > 0 else 'R', 'L' if sgn > 0 else 'R'), M, col)
+            w.location = (ax, sgn * 0.83, 0.355)
+            if sgn > 0: w.scale = (1, -1, 1)
+            wheels.append(w)
+    # LED chiziqlar
+    fl = box('VOLTA_FrontLED', (0.03, 1.5, 0.022), (2.27, 0, 0.50), [M['ion']], col, bevel=0.008)
+    tl = box('VOLTA_TailLED', (0.03, 1.62, 0.03), (-2.28, 0, 0.74), [M['red']], col, bevel=0.01)
+    spl = box('VOLTA_Splitter', (0.35, 1.7, 0.03), (2.12, 0, 0.17), [M['carbon']], col, bevel=0.01)
+    dif = box('VOLTA_Diffuser', (0.4, 1.5, 0.08), (-2.1, 0, 0.22), [M['carbon']], col, bevel=0.01)
+    return M, body, wheels
 clean()
-b = make_body()
-sd = b.modifiers.new('sub', 'SUBSURF'); sd.levels = 2; sd.render_levels = 2
-for p in b.data.polygons: p.use_smooth = True
-b.data.materials.append(mat('Paint', (0.85, 0.87, 0.9), metal=0.6, rough=0.25, coat=1.0))
-cam = bpy.data.objects.new('Cam', bpy.data.cameras.new('Cam')); bpy.context.scene.collection.objects.link(cam)
-cam.location = (6.5, -6.0, 2.6); bpy.context.scene.camera = cam
-tgt = bpy.data.objects.new('T', None); bpy.context.scene.collection.objects.link(tgt); tgt.location = (0, 0, 0.6)
-c = cam.constraints.new('TRACK_TO'); c.target = tgt
-cam.data.lens = 40
-print(len(b.data.vertices))
+M, body, wheels = build_exterior()
+w = bpy.data.worlds.new('W'); bpy.context.scene.world = w; w.use_nodes = True
+w.node_tree.nodes['Background'].inputs[0].default_value = (0.35,0.38,0.42,1)
+s = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun','SUN')); bpy.context.scene.collection.objects.link(s); s.rotation_euler=(0.7,0.2,0.6); s.data.energy=3
+print('ok', len(bpy.data.objects))
