@@ -18,6 +18,17 @@ STEPS = [(8.91, 17.8, "01", "ASOSIY TAXTA · ATX"), (18.04, 37.2, "02", "PROTSES
 PARTS = ["ASOSIY TAXTA", "PROTSESSOR", "TEZKOR XOTIRA", "XOTIRA DISKI", "SOVUTGICH", "KORPUS", "QUVVAT BLOKI", "VIDEOKARTA"]
 CLICKS = [30.75, 37.0, 49.0, 50.3, 65.7, 80.0, 89.1, 94.6, 109.6, 116.8, 120.1, 125.3, 130.1]
 T_ON = 131.63
+EN = os.environ.get("LANG_", "uz") == "en"          # LANG_=en -> English overlays for the "What Is It Made Of?" channel
+TX = {"t1": "BU NIMADAN", "t2": "YASALGAN?", "obj": "KOMPYUTER", "n8": "8 TA QISM", "ord": "TO'G'RI TARTIBDA",
+      "look": "KELING, KO'RIB CHIQAMIZ", "click": "CHIQ!", "bad": "XATO", "good": "TO'G'RI", "sum": "XULOSA",
+      "now": "ENDI SIZ HAM BILASIZ", "send": "DO'STINGIZGA YUBORING", "out": "bny_pc_yigilishi_v4_9x16.mp4"}
+if EN:
+    TX = {"t1": "WHAT IS IT", "t2": "MADE OF?", "obj": "A COMPUTER", "n8": "8 PARTS", "ord": "IN THE RIGHT ORDER",
+          "look": "LET'S TAKE A LOOK", "click": "CLICK!", "bad": "WRONG", "good": "RIGHT", "sum": "RECAP",
+          "now": "NOW YOU KNOW", "send": "SEND IT TO A FRIEND", "out": "wiimo_pc_build_v4_9x16_en.mp4"}
+    STEPS = [(a, b, n, t) for (a, b, n, _), t in zip(STEPS, ["MAINBOARD · ATX", "PROCESSOR · AM5", "MEMORY · DDR5", "STORAGE · M.2",
+             "COOLER", "CASE · ATX", "POWER SUPPLY · ATX 3.1", "GRAPHICS CARD · PCI EXPRESS", "CABLES · 24, 8 AND 16 PIN"])]
+    PARTS = ["MAINBOARD", "PROCESSOR", "MEMORY", "STORAGE", "COOLER", "CASE", "POWER SUPPLY", "GRAPHICS CARD"]
 
 
 def esc(t):
@@ -35,12 +46,12 @@ def overlays(h):
     cx, f = "(w-text_w)/2", []
     top = int(250 * s)
     # intro: the series title, then the hook
-    f.append(dt("BU NIMADAN", cx, top, 104 * s, WHITE, 0.15, 4.3, 8 * s, 0.2))
-    f.append(dt("YASALGAN?", cx, top + 118 * s, 122 * s, YEL, 0.35, 4.3, 8 * s, 0.2))
-    f.append(dt("KOMPYUTER", cx, "h*0.80", 86 * s, WHITE, 1.5, 4.3, 7 * s, 0.2))
-    f.append(dt("8 TA QISM", cx, top, 110 * s, YEL, 4.55, 7.3, 8 * s, 0.25))
-    f.append(dt("TO'G'RI TARTIBDA", cx, top + 128 * s, 70 * s, WHITE, 5.0, 7.3, 6 * s, 0.25))
-    f.append(dt("KELING, KO'RIB CHIQAMIZ", cx, top + 30 * s, 64 * s, WHITE, 7.55, 8.8, 6 * s, 0.2))
+    f.append(dt(TX["t1"], cx, top, 104 * s, WHITE, 0.15, 4.3, 8 * s, 0.2))
+    f.append(dt(TX["t2"], cx, top + 118 * s, 122 * s, YEL, 0.35, 4.3, 8 * s, 0.2))
+    f.append(dt(TX["obj"], cx, "h*0.80", 86 * s, WHITE, 1.5, 4.3, 7 * s, 0.2))
+    f.append(dt(TX["n8"], cx, top, 110 * s, YEL, 4.55, 7.3, 8 * s, 0.25))
+    f.append(dt(TX["ord"], cx, top + 128 * s, 70 * s, WHITE, 5.0, 7.3, 6 * s, 0.25))
+    f.append(dt(TX["look"], cx, top + 30 * s, 64 * s, WHITE, 7.55, 8.8, 6 * s, 0.2))
     # steps
     fs0 = 74 * s
     for t0, t1, num, title in STEPS:
@@ -50,18 +61,18 @@ def overlays(h):
             f.append(dt(title, cx, top + 100 * s, fs, WHITE, t0, t1, 6 * s))
         else:
             f.append(dt(title, cx, top + 30 * s, 64 * s * min(1.0, 22 / len(title)) * 1.05, WHITE, t0, t1, 6 * s))
-    for t0, t1, text, col in ((49.0, 50.3, "CHIQ!", YEL), (127.5, 128.9, "XATO", RED), (130.0, 131.3, "TO'G'RI", GREEN)):
+    for t0, t1, text, col in ((49.0, 50.3, TX["click"], YEL), (127.5, 128.9, TX["bad"], RED), (130.0, 131.3, TX["good"], GREEN)):
         f.append(dt(text, cx, "h*0.78", 110 * s, col, t0, t1, 8 * s, 0.15))
     # conclusion: the eight parts, one by one, then the end card
-    f.append(dt("XULOSA", cx, top - 30 * s, 96 * s, YEL, 134.1, 139.6, 7 * s, 0.2))
+    f.append(dt(TX["sum"], cx, top - 30 * s, 96 * s, YEL, 134.1, 139.6, 7 * s, 0.2))
     for i, p in enumerate(PARTS):
         x = int((60 if i % 2 == 0 else 560) * s)
         y = int(top + (95 + (i // 2) * 70) * s)
-        f.append(dt(f"{i + 1:02d} {p}", x, y, 46 * s, WHITE, 134.7 + i * 0.5, 139.6, 4 * s, 0.2))
-    f.append(dt("ENDI SIZ HAM BILASIZ", cx, top - 10 * s, 68 * s, WHITE, 139.8, 145.8, 6 * s))
-    f.append(dt("BU NIMADAN", cx, top + 90 * s, 96 * s, WHITE, 140.9, 145.8, 8 * s))
-    f.append(dt("YASALGAN?", cx, top + 200 * s, 112 * s, YEL, 141.1, 145.8, 8 * s))
-    f.append(dt("DO'STINGIZGA YUBORING", cx, "h*0.84", 58 * s, WHITE, 142.6, 145.8, 6 * s))
+        f.append(dt(f"{i + 1:02d} {p}", x, y, (41 if EN else 46) * s, WHITE, 134.7 + i * 0.5, 139.6, 4 * s, 0.2))
+    f.append(dt(TX["now"], cx, top - 10 * s, 68 * s, WHITE, 139.8, 145.8, 6 * s))
+    f.append(dt(TX["t1"], cx, top + 90 * s, 96 * s, WHITE, 140.9, 145.8, 8 * s))
+    f.append(dt(TX["t2"], cx, top + 200 * s, 112 * s, YEL, 141.1, 145.8, 8 * s))
+    f.append(dt(TX["send"], cx, "h*0.84", 58 * s, WHITE, 142.6, 145.8, 6 * s))
     return ",".join(f)
 
 
@@ -101,5 +112,5 @@ fc = (f"[0:v]scale=-2:{H},{overlays(H)},fade=t=in:st=0:d=0.3,fade=t=out:st={DUR 
       "[1:a]aresample=48000,volume=1.0[v0];[2:a]volume=0.55[s0];[v0][s0]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.95[a]")
 run(vin + ["-i", VO, "-i", sfxp, "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "16",
            "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "256k", "-t", str(DUR), "-movflags", "+faststart",
-           os.path.join(OUTD, "bny_pc_yigilishi_v4_9x16.mp4")])
+           os.path.join(OUTD, TX["out"])])
 print("DONE", OUTD)
