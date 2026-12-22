@@ -6,37 +6,49 @@ def clean():
     bpy.ops.wm.read_homefile(use_empty=True)
 
 def interp(pts, x):
-    pts = sorted(pts)
-    if x <= pts[0][0]: return pts[0][1]
-    if x >= pts[-1][0]: return pts[-1][1]
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        if x0 <= x <= x1:
-            t = (x - x0) / (x1 - x0); t = t * t * (3 - 2 * t)
-            return y0 + (y1 - y0) * t
+    pts = sorted(pts); xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+    if x <= xs[0]: return ys[0]
+    if x >= xs[-1]: return ys[-1]
+    i = max(k for k in range(len(xs) - 1) if xs[k] <= x)
+    x0, x1 = xs[i], xs[i + 1]; t = (x - x0) / (x1 - x0)
+    def sl(k):
+        k0, k1 = max(k - 1, 0), min(k + 1, len(xs) - 1)
+        return (ys[k1] - ys[k0]) / (xs[k1] - xs[k0])
+    h = x1 - x0; m0, m1 = sl(i) * h, sl(i + 1) * h
+    t2, t3 = t * t, t * t * t
+    return (2*t3 - 3*t2 + 1) * ys[i] + (t3 - 2*t2 + t) * m0 + (-2*t3 + 3*t2) * ys[i + 1] + (t3 - t2) * m1
 
-L0, L1 = -2.32, 2.32
-W_PTS = [(-2.32, 0.80), (-2.15, 0.93), (-1.6, 0.99), (-1.2, 0.985), (0.0, 0.955), (1.2, 0.975), (1.9, 0.94), (2.2, 0.84), (2.32, 0.70)]
-ZB_PTS = [(-2.32, 0.30), (-2.1, 0.19), (-1.6, 0.15), (1.6, 0.15), (2.1, 0.17), (2.32, 0.26)]
-BELT_PTS = [(-2.32, 0.80), (-2.0, 0.86), (-1.4, 0.84), (-0.4, 0.79), (0.6, 0.76), (1.2, 0.72), (1.8, 0.64), (2.2, 0.56), (2.32, 0.46)]
-ROOF_PTS = [(-2.32, 0.84), (-2.0, 0.90), (-1.5, 1.02), (-0.9, 1.15), (-0.25, 1.215), (0.25, 1.20), (0.75, 1.05), (1.1, 0.86), (1.5, 0.74), (1.9, 0.67), (2.2, 0.58), (2.32, 0.47)]
-GH_PTS = [(-2.32, 0.60), (-1.6, 0.66), (-0.6, 0.66), (0.4, 0.68), (1.1, 0.78), (2.32, 0.80)]  # greenhouse top half-width factor
+L0, L1 = -2.34, 2.34
+AX = (1.40, -1.36)  # old / orqa o'q
+W_PTS = [(-2.34, 0.78), (-2.2, 0.90), (-1.9, 0.955), (-1.36, 0.975), (-0.7, 0.93), (0.2, 0.915), (0.9, 0.935), (1.4, 0.955), (1.95, 0.92), (2.2, 0.82), (2.34, 0.66)]
+ZB_PTS = [(-2.34, 0.34), (-2.15, 0.22), (-1.8, 0.14), (1.8, 0.14), (2.15, 0.18), (2.34, 0.28)]
+BELT_PTS = [(-2.34, 0.78), (-2.1, 0.84), (-1.6, 0.85), (-0.8, 0.80), (0.3, 0.76), (0.9, 0.73), (1.4, 0.68), (1.9, 0.60), (2.2, 0.52), (2.34, 0.44)]
+ROOF_PTS = [(-2.34, 0.80), (-2.1, 0.87), (-1.6, 0.99), (-0.9, 1.12), (-0.2, 1.17), (0.35, 1.13), (0.85, 0.96), (1.15, 0.78), (1.5, 0.71), (1.9, 0.63), (2.2, 0.54), (2.34, 0.45)]
+GH_PTS = [(-2.34, 0.58), (-1.6, 0.60), (-0.6, 0.62), (0.4, 0.64), (1.0, 0.70), (2.34, 0.74)]
+
+def fender(x):
+    import math
+    return max(math.exp(-((x - AX[0]) / 0.62) ** 2) * 0.045, math.exp(-((x - AX[1]) / 0.62) ** 2) * 0.07)
 
 def section(x):
-    W = interp(W_PTS, x); zb = interp(ZB_PTS, x); belt = interp(BELT_PTS, x); roof = interp(ROOF_PTS, x)
-    roof = max(roof, belt + 0.02); g = interp(GH_PTS, x)
+    W0 = interp(W_PTS, x); zb = interp(ZB_PTS, x); belt = interp(BELT_PTS, x); roof = interp(ROOF_PTS, x)
+    roof = max(roof, belt + 0.02); g = interp(GH_PTS, x); f = fender(x)
+    W = W0 + f; h = roof - belt; cab = min(h / 0.28, 1.0)
     p = []
     p.append((0.0, zb))
-    p.append((W * 0.70, zb))
-    p.append((W * 0.94, zb + 0.03))
-    p.append((W, zb + 0.16))
-    p.append((W * 1.0, (zb + belt) * 0.5 + 0.02))
-    p.append((W * 0.985, belt - 0.06))
-    p.append((W * 0.95, belt))
-    h = roof - belt
-    p.append((W * (0.95 - 0.08 * min(h / 0.3, 1)), belt + h * 0.12))
-    p.append((W * (0.95 - 0.95 * (1 - g) * 0.55 - 0.12 * min(h / 0.3, 1)), belt + h * 0.55))
-    p.append((W * g * 0.92, belt + h * 0.88))
-    p.append((W * g * 0.55, roof - h * 0.01))
+    p.append((W * 0.62, zb))
+    p.append((W * 0.88, zb + 0.015))
+    p.append((W * 0.965, zb + 0.07))
+    p.append((W * 0.99, zb + 0.18))
+    p.append((W, zb + 0.30))
+    p.append((W * 0.995, (zb + belt) * 0.5 + 0.08))
+    p.append((W * 0.975, belt - 0.07))
+    p.append((W * 0.94 - f * 0.6, belt - 0.015))
+    p.append((W0 * (0.90 - 0.10 * cab), belt + 0.02 + h * 0.06))
+    p.append((W0 * (0.90 - 0.10 * cab - (0.90 - g) * 0.45 * cab), belt + h * 0.40))
+    p.append((W0 * (g + (0.84 - g) * (1 - cab)) * 0.97, belt + h * 0.78))
+    p.append((W0 * g * 0.80, belt + h * 0.95))
+    p.append((W0 * g * 0.42, roof - 0.003))
     p.append((0.0, roof))
     return p
 
