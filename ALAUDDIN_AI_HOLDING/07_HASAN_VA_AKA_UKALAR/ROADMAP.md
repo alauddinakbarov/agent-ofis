@@ -4,7 +4,7 @@
 - [ ] Personajlar: character bible, 3D still, harakat testi (alohida threadda bajarilmoqda).
 - [ ] Ovozlar tanlash (ElevenLabs voice_id), n8n joylashda privacy default — egasi qarori kutilmoqda.
 - [ ] Ritm: haftada 1 ta sifatli epizod (2026-12-15 qaror).
-- [ ] After Effects: aerender orqali kichik sinov loyihasini render qilish (bepul), so'ng ExtendScript yig'ish shabloni.
+- [x] After Effects: 4K sinov render (#291, `tests/ae_brand_test.py`) — ExtendScript yig'ish shabloni sifatida ishlatiladi.
 
 ## Keyin
 - [ ] 2-qism: mavzu (3–4 variant) → ssenariy → qo'shiq → raskadrovka → qoralama → sinov kadri → kadrlar → AE montaj → 4K QC → joylash.

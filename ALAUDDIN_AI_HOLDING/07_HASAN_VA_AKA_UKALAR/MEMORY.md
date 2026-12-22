@@ -13,6 +13,7 @@ Har topshiriq oxirida yangilanadi (xato → sabab → yangi qoida/test → saboq
 - 2026-12-10: bir xil fayl ikki marta yuklangan, id FPUY190ezwY va oXIC6znBrRM (manba: n8n exec 3225, 3227). Takrorligi YouTube'da tekshirilmagan.
 - Mac'da Adobe After Effects 2027 va aerender bor; Baloo 2 va Nunito ~/Library/Fonts ga o'rnatildi (manba: mac_navbat #147, 2026-12-15).
 - Ritm: haftada 1 ta sifatli video (egasi qarori 2026-12-15). Ovozlar keyin tanlanadi.
+- AE montaj yo'li ishlaydi: `tests/ae_brand_test.py` (osascript DoScript → renderQueue H.264 4K), mac_navbat #291, 2026-12-22.
 - Agent/dastur/skill xaritasi: `PROFILE_REGISTRY.json`.
 
 ## Qarorlar
