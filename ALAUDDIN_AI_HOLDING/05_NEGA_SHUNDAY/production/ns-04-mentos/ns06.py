@@ -766,7 +766,7 @@ def M13():  # «mikroskopda g'adir-budur»: yuzaga yaqinlashish
 
 def M14():  # son-sanoqsiz mayda chuqurchalar
     micro_world(); micro_cam(0, 20, 64, 20, 32)
-    px, py, pr = PITS[5]; ANCH["pit"] = Vector((px, py, 0.2))
+    px, py, pr = min(PITS, key=lambda q: (q[0] - 2) ** 2 + (q[1] + 2) ** 2); ANCH["pit"] = Vector((px, py, 0.2))
 
 def M15():  # har chuqurchada pufakcha tug'iladi va o'sadi
     micro_world(); micro_cam(0, 24, 52, 36, 48)
@@ -774,7 +774,7 @@ def M15():  # har chuqurchada pufakcha tug'iladi va o'sadi
     for i, (px, py, pr) in enumerate(PITS):
         fb = random.randint(1, max(2, FR - 20))
         bubble_life((px, py, -0.2), fb, 0.1, pr * 1.3, rise=6.0, grow_t=0.8, seed=i)
-    px, py, pr = PITS[3]; ANCH["pit"] = Vector((px, py, 0.6))
+    px, py, pr = min(PITS, key=lambda q: (q[0] - 2) ** 2 + (q[1] + 2) ** 2); ANCH["pit"] = Vector((px, py, 0.6))
 
 FALL_T, FALL_SLOW = 0.7, 6.1  # maqola: Mentos 2 l shisha tubiga o'rtacha 0,7 s da yetadi
 def fall_z(t):
