@@ -315,7 +315,11 @@ def ease(idb, interp='BEZIER', handle='AUTO_CLAMPED'):
         fc.update()
 
 def build_all():
+    global S
     clean()
+    S = bpy.context.scene
+    S.frame_start, S.frame_end = 1, 600; S.render.fps = 25
+    S.render.resolution_x, S.render.resolution_y = 1080, 1920
     M, body, wheels = build_exterior()
     G = build_internals(M)
     car = link(bpy.data.objects.new('VOLTA_Car', None))
