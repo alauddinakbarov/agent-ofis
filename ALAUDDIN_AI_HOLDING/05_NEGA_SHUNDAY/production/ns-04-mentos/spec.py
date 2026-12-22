@@ -68,12 +68,12 @@ for ci, ch in enumerate(chunks):
 
 # ---- yorliqlar: (kadr, anchor, raqam, matn, label nuqtasi, kechikish kadr, rang) — label nuqtasi obyektdan tashqarida ----
 LABELS = [
-    ("M8a", "mol", "01", "erigan CO\u2082", (200, 600), 6, RED),
-    ("M8a", "press", "02", "bosim yuqori", (900, 600), 14, INK),
-    ("M9", "press", "↓", "bosim tushadi", (900, 640), 12, RED),
-    ("M9", "cap", "01", "qopqoq ochildi", (200, 600), 4, INK),
+    ("M8a", "mol", "01", "erigan gaz", (150, 700), 6, RED),
+    ("M8a", "press", "02", "bosim yuqori", (920, 700), 14, INK),
+    ("M9", "press", "↓", "bosim tushadi", (920, 760), 12, RED),
+    ("M9", "cap", "01", "qopqoq ochildi", (110, 640), 4, INK),
     ("M11", "seed", "?", "pufakcha «urug'»i", (540, 1180), 10, RED),
-    ("M12", "mentos", "01", "silliq ko'rinadi", (300, 1150), 6, INK),
+    ("M12", "mentos", "01", "silliq ko'rinadi", (200, 620), 6, INK),
     ("M14", "pit", "01", "chuqurcha", (300, 600), 6, RED),
     ("M15", "pit", "02", "pufakcha tug'iladi", (300, 600), 6, RED),
     ("M20", "mentos", "01", "Mentos yuzasi", (300, 600), 6, INK),
@@ -96,21 +96,19 @@ def wave(k, d0, pts, col, n=12, width=4, d1=None):
 SLOW = 6.1
 a0, a1 = span("M16a"); b0, b1 = span("M16b")
 tA = (a1 - a0) / FPS / SLOW; tB = tA + (b1 - b0) / FPS / SLOW
-counter("M16a", 0, [190, 900], 110, RED, 0.0, round(tA, 2), 2, " s", a1 - a0)
-counter("M16b", 0, [190, 900], 110, RED, round(tA, 2), round(min(tB, 0.7), 2), 2, " s", b1 - b0)
-text("M16a", 0, "real vaqt", "I", 30, INK2, [190, 960]); text("M16b", 0, "real vaqt", "I", 30, INK2, [190, 960])
-text("M17b", 4, "0,7 s — idish tagida", "B", 64, RED, [540, 1170], box=RED)
-text("M7", 6, "KIMYOVIY REAKSIYA?", "B", 72, RED, [540, 600], box=RED)
-text("M10", 6, "gaz chiqishga intiladi", "S", 44, INK, [540, 1180])
+counter("M16a", 0, [210, 900], 76, RED, 0.0, round(tA, 2), 2, " s", a1 - a0)
+counter("M16b", 0, [210, 900], 76, RED, round(tA, 2), round(min(tB, 0.7), 2), 2, " s", b1 - b0)
+text("M16a", 0, "real vaqt", "I", 30, INK2, [210, 950]); text("M16b", 0, "real vaqt", "I", 30, INK2, [210, 950])
+text("M7", 6, "KIMYOVIY REAKSIYA?", "B", 60, RED, [285, 620], box=RED)
 text("M13", 6, "MIKROSKOP OSTIDA", "B", 64, RED, [540, 580], box=RED)
 counter("M19", 6, [540, 600], 110, RED, 0.0, 1.28, 2, " kg", 40); text("M19", 6, "OTILIB CHIQQAN ICHIMLIK", "S", 40, INK, [540, 660])
 text("M19", 46, "2 l cola + 30 g Mentos · 6–47 °C da 1,28–1,45 kg", "I", 28, INK2, [540, 700])
 text("M21", 6, "Mentos gaz YARATMAYDI — gazni OZOD qiladi", "B", 46, RED, [540, 1180], box=RED)
-text("M22", 6, "yopiq: bosim yuqori", "S", 40, INK, [270, 1190]); text("M22", 14, "ochiq: bosim past", "S", 40, RED, [810, 1190])
+text("M22", 6, "bosim yuqori", "S", 38, INK, [360, 745], just="L"); text("M22", 14, "bosim past", "S", 38, RED, [722, 745], just="R")
 # Genri qonuni: P = K·c (c — erigan gaz miqdori, P — gaz bosimi). Grafik tepada, obyektlar pastda (M23 kamerasi)
-text("M23", 2, "GENRI QONUNI", "B", 64, RED, [540, 520], box=RED)
-text("M23", 10, "P = K · c", "M", 60, INK, [540, 600])
-GX0, GX1, GY0, GY1 = 300, 780, 790, 650
+text("M23", 2, "GENRI QONUNI", "B", 64, RED, [540, 570], box=RED)
+text("M23", 10, "P = K · c", "M", 60, INK, [540, 670])
+GX0, GX1, GY0, GY1 = 320, 760, 1000, 760
 wave("M23", 14, [[GX0, GY1 - 10], [GX0, GY0], [GX1 + 10, GY0]], INK, n=6, width=3)
 wave("M23", 18, [[GX0, GY0], [GX1, GY1]], RED, n=20, width=6)
 text("M23", 18, "bosim P", "I", 28, INK2, [GX1 + 10, GY0 + 30], just="R"); text("M23", 18, "erigan gaz c", "I", 28, INK2, [GX0 - 10, GY1 - 20], just="L")

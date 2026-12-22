@@ -652,7 +652,7 @@ def M1():  # HOOK: ko'pik favvorasi otilib chiqadi (sekin harakat x4), ilk kadrd
 
 def M2():  # oddiy gazli ichimlik (yopiq shisha), sekin dolly-in
     big_set(); bottle()
-    camera(Vector((0, 0, 16)), 78, 10, -28, -18, lens=50, dist1=68)
+    camera(Vector((0, 0, 21)), 84, 10, -28, -18, lens=50, dist1=74)
 
 def M3():  # bitta konfet: Mentos makro, aylanadi
     macro_set(); m = mentos((0, 0, 0.42)); m["ease"] = 1
@@ -686,11 +686,11 @@ def gauge_side(keys, loc=(9.5, 0, 18)):
 
 def M8a():  # yopiq shisha kesimi: CO2 bosim ostida eritilgan (molekulalar), manometr yuqori
     big_set(); root, lq, cp = half_bottle(); molecules_in(root, 70); gauge_side(((1, 8.0), (FR, 8.0)))
-    camera(Vector((2.5, 0, 16)), 80, 6, -8, -2, lens=50)
+    camera(Vector((2.5, 0, 22)), 84, 6, -8, -2, lens=50)
 
 def M8b():  # yaqinroq: molekulalar suyuqlikda
     big_set(); root, lq, cp = half_bottle(); molecules_in(root, 70); gauge_side(((1, 8.0), (FR, 8.0)))
-    camera(Vector((0, 0, 12)), 34, 4, 2, 10, lens=50)
+    camera(Vector((0, 0, 17)), 52, 4, 2, 10, lens=50)
 
 def M9():  # qopqoq ochiladi: bosim tushadi
     big_set(); root, lq, cp = half_bottle(); molecules_in(root, 70); gauge_side(((1, 8.0), (14, 8.0), (34, 0.3), (FR, 0.3)))
@@ -698,13 +698,13 @@ def M9():  # qopqoq ochiladi: bosim tushadi
     key(cp, "rotation_euler", 16, (0, 0, math.radians(-300))); key(cp, "location", 16, (0, 0, 31.4)); key(cp, "location", 30, (0, 0, 36.0))
     key(cp, "rotation_euler", 30, (0, 0, math.radians(-400)))
     ANCH["cap"] = ("capr", Vector((0, 0, 1.0)))
-    camera(Vector((2.5, 0, 20)), 70, 8, -6, 0, lens=50)
+    camera(Vector((2.5, 0, 25)), 80, 8, -6, 0, lens=50)
 
 def M10():  # gaz chiqishga intiladi: molekulalar yuqoriga, sathda pufakcha bo'lib chiqadi
     big_set(); root, lq, cp = half_bottle(cap=False); molecules_in(root, 70, drift=(0, 0, 6.0), escape_top=23.6)
     random.seed(4)
     for i in range(18): bubble_life((random.uniform(-3, 3), random.uniform(0.3, 2), 23.0), random.randint(1, FR - 10), 0.05, 0.25, rise=3.0, grow_t=0.3, top=24.2)
-    camera(Vector((0, 0, 18)), 50, 8, -4, 4, lens=50)
+    camera(Vector((0, 0, 22)), 62, 8, -4, 4, lens=50)
 
 def M11():  # urug' kerak: silliq devor yonida molekulalar to'planib pufakcha hosil qilmoqchi, lekin u yo'qoladi
     macro_set(); mm = mats()
@@ -796,8 +796,8 @@ def fall_scene(t_off, f_total, cam):
     ANCH["mentos"] = ("mentos", Vector((0, 0, 0)))
     cam()
 
-def M16a(): fall_scene(0.0, None, lambda: camera(Vector((0, 0, 17)), 62, 6, -6, 0, lens=50))
-def M16b(): fall_scene(SH["M16a"]["frames"] / FPS / FALL_SLOW, None, lambda: camera(Vector((0, 0, 7)), 30, 6, 4, 10, lens=50))
+def M16a(): fall_scene(0.0, None, lambda: camera(Vector((0, 0, 22)), 80, 6, -6, 0, lens=50))
+def M16b(): fall_scene(SH["M16a"]["frames"] / FPS / FALL_SLOW, None, lambda: camera(Vector((0, 0, 14)), 80, 6, 4, 10, lens=50))
 
 def trail_scene(cam, seed=8):
     big_set(); root, lq, cp = half_bottle(cap=False)
@@ -812,8 +812,8 @@ def trail_scene(cam, seed=8):
     ANCH["mentos"] = ("mentos", Vector((0, 0, 0)))
     cam()
 
-def M17a(): trail_scene(lambda: camera(Vector((0, 0, 12)), 55, 6, 6, 12, lens=50))
-def M17b(): trail_scene(lambda: camera(Vector((0, 0, 14)), 24, 2, 14, 20, lens=50), seed=9)
+def M17a(): trail_scene(lambda: camera(Vector((0, 0, 19)), 70, 6, 6, 12, lens=50))
+def M17b(): trail_scene(lambda: camera(Vector((0, 0, 14)), 42, 2, 14, 20, lens=50), seed=9)
 
 def M18():  # tajriba: 2 l shisha tarozida, favvora boshlanadi
     big_set(); scale_platform((0, 0, 0), keys=((1, 2.05), (FR, 1.6)))
@@ -831,7 +831,7 @@ def M19():  # 1 kg dan ko'p otilib chiqqan: sath tushadi, tarozi strelkasi
 
 def mentos_in_liquid(cam, n_mol=26, seed=12):
     macro_set(); mm = mats()
-    liq = box((14, 8, 10), (0, 0, 5), mm["colaL"], "fx")
+    liq = box((60, 60, 40), (0, 0, 5), mm["colaL"], "fx")  # kamera suyuqlik ichida: konfet aniq ko'rinadi
     m = mentos((0, -1.0, 4.0), r=1.2, rot=(math.radians(75), 0, 0))
     random.seed(seed); c = Vector((0, -1.0, 4.0))
     for i in range(n_mol):  # erigan molekulalar konfet yuzasidagi pufakchalarga oqib keladi
@@ -860,12 +860,12 @@ def henry_scene(cam):
     gauge((9, -1, 36.5), keys=((1, 0.3), (FR, 0.3)), vmax=10, r=2.2, name="pR")
     cam()
 
-def M22(): henry_scene(lambda: camera(Vector((0, 0, 20)), 95, 6, -4, 2, lens=50))
-def M23(): henry_scene(lambda: camera(Vector((0, 0, 31)), 110, 4, 3, 7, lens=50))  # obyektlar pastda, tepada c–P grafigi (AE)
+def M22(): henry_scene(lambda: camera(Vector((0, 0, 27)), 100, 6, -4, 2, lens=50))
+def M23(): henry_scene(lambda: camera(Vector((0, 0, 42)), 118, 4, 3, 7, lens=50))  # obyektlar pastda, tepada c–P grafigi (AE)
 
 def M24():  # bosim tushdi — gaz tashqariga shoshiladi: past burchakdan favvora
     big_set(18.0); bottle(cap=False, level_keys=((1, 0.9), (FR, 0.7))); frame_fountain(-15, 1.5, n=320, seed=17)
-    camera(Vector((0, 0, 70)), 160, 14, 120, 132, lens=50)
+    camera(Vector((0, 0, 70)), 160, 12, -14, -4, lens=50)
 
 def temp_pair(cam):
     """Savol: sovuq (6 °C, muz ichida) va iliq (47 °C) cola — maqoladagi harorat sinovlari."""
