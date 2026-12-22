@@ -32,3 +32,9 @@
 - ✅ `Mac navbat — API`: «Fayllarni ajratish» 0 baytni o'tkazadi (publish); 3 ta eski workflow nofaol; 12 qator `bekor`.
 - ⏳ Token rotatsiyasi `lab-20261219-sec2` (#285) navbatda. Mac navbati 19.12 14:07–20.12 06:29 UTC va 20.12 09:16 UTC dan beri to'xtagan/juda sekin (#277 19+ soat «ishlanmoqda»). Ehtimoliy sabab: Mac uyqusi (macOS monotonic soat uyquda yurmaydi → worker 3 soatlik TIMEOUT ham ishlamaydi). Egasi: uyquni o'chirish / Mac'ni tekshirish.
 - #276: render tayyor, lekin Drive yuklash `read operation timed out` (Mac → n8n /fayl, 300 s). Kuzatish kerak.
+
+## Yakun (2026-12-22)
+- ✅ #285 `sec_rotate_step2`: worker.py yamog'i qo'yildi (sha tekshirildi, zaxira `worker.py.bak-20261219`), yangi token Mac'da (600). Yangi xesh `07e8d40c…`.
+- ✅ n8n `Mac navbat — API`: avval eski+yangi xesh, worker o'zi yangi tokenga o'tdi (#293 log `[token v2]`, `.agent_token.next` yo'q, yuklash+natija OK), so'ng faqat yangi xesh (publish d269f35a). Eski token o'lik.
+- ✅ worker: rc=0 + fayl yo'q → `tayyor` + ogohlantirish; 0 baytli fayl yuborilmaydi.
+- Ochiq: Mac uyqusi (render paytida uyquni o'chirish — egasi); `/fayl` yuklash timeout (#276–278, katta fayllar, 300 s).
