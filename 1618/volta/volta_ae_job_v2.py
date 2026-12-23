@@ -54,9 +54,10 @@ try {
   var hero = c.layers.add(FT[5]); hero.audioEnabled = false; hero.startTime = 15.0;
   hero.property("ADBE Transform Group").property("ADBE Scale").setValue([150,150]);
   hero.timeRemapEnabled = true; var tr = hero.property("ADBE Time Remapping");
-  while (tr.numKeys > 0) tr.removeKey(1);
-  tr.setValueAtTime(15.0, 0.0); tr.setValueAtTime(22.0, 4.95);
   hero.outPoint = D;
+  tr.setValueAtTime(22.0, 4.95);
+  var kEnd = tr.nearestKeyIndex(20.04); if (Math.abs(tr.keyTime(kEnd) - 22.0) > 0.01) tr.removeKey(kEnd);
+  L("hero keys=" + tr.numKeys);
   L("cuts ok");
   // drop paytida oq chaqnash
   var fl = c.layers.addSolid([1,1,1], "FLASH", W, Hh, 1); var fo = fl.property("ADBE Transform Group").property("ADBE Opacity");
