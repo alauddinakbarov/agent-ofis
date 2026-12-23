@@ -1,16 +1,15 @@
-"""05 Kosmonavt: kadr kesimlari diktor so'z vaqtlaridan (B varianti, tezlashtirilMAYDI).
+"""05 Kosmonavt: kadr kesimlari diktor so'z vaqtlaridan (A varianti — egasi 23-dek tanladi; tezlashtirilMAYDI).
 python3 make_shots.py -> shots.json, diktor_words.json"""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); FPS = 30
 W = json.load(open(os.path.join(HERE, "diktor_words_raw.json")))
 json.dump(W, open(os.path.join(HERE, "diktor_words.json"), "w"), ensure_ascii=False)
-CUTS = [  # savol -> kirish -> tushuntirish -> Nyuton qonuni -> savol
-    ("K1", 0.0), ("K2", 2.76), ("K3", 5.96), ("K4", 9.79),
-    ("K5", 12.24), ("K6", 14.77), ("K7", 17.48), ("K8", 18.54), ("K9", 20.36), ("K10", 23.73),
-    ("K11", 26.21), ("K12", 28.72), ("K13", 31.64), ("K14", 34.32), ("K15a", 37.16), ("K15b", 39.40),
-    ("K16", 41.32), ("K17", 44.27), ("K18", 46.94), ("K19", 48.13), ("K20", 50.52),
-    ("K21", 53.56), ("K22", 56.00), ("K23", 58.10)]
-END = 58.10 + 1.7
+CUTS = [  # savol -> kirish -> tushuntirish -> Nyuton qonuni -> savol (A varianti so'z vaqtlari, tools/align_take.py)
+    ("K1", 0.00), ("K2", 2.77), ("K3", 5.99), ("K4", 10.00), ("K5", 12.58), ("K6", 15.12),
+    ("K7", 17.86), ("K8", 18.96), ("K9", 20.97), ("K10", 24.25), ("K11", 26.47), ("K12", 29.15),
+    ("K13", 32.08), ("K14", 34.93), ("K15a", 37.64), ("K15b", 39.93), ("K16", 41.76), ("K17", 44.59),
+    ("K18", 47.30), ("K19", 48.44), ("K20", 50.86), ("K21", 53.91), ("K22", 56.01), ("K23", 57.86)]
+END = 57.86 + 1.7
 shots = []
 for i, (k, t) in enumerate(CUTS):
     t1 = CUTS[i + 1][1] if i + 1 < len(CUTS) else END

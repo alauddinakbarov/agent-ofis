@@ -1,173 +1,173 @@
 {
  "fps": 30,
- "total_frames": 1794,
+ "total_frames": 1787,
  "shots": [
   {
    "shot": "K1",
    "start": 0.0,
-   "end": 2.76,
+   "end": 2.77,
    "f_in": 0,
    "frames": 83
   },
   {
    "shot": "K2",
-   "start": 2.76,
-   "end": 5.96,
+   "start": 2.77,
+   "end": 5.99,
    "f_in": 83,
-   "frames": 96
+   "frames": 97
   },
   {
    "shot": "K3",
-   "start": 5.96,
-   "end": 9.79,
-   "f_in": 179,
-   "frames": 115
+   "start": 5.99,
+   "end": 10.0,
+   "f_in": 180,
+   "frames": 120
   },
   {
    "shot": "K4",
-   "start": 9.79,
-   "end": 12.24,
-   "f_in": 294,
-   "frames": 73
+   "start": 10.0,
+   "end": 12.58,
+   "f_in": 300,
+   "frames": 77
   },
   {
    "shot": "K5",
-   "start": 12.24,
-   "end": 14.77,
-   "f_in": 367,
-   "frames": 76
+   "start": 12.58,
+   "end": 15.12,
+   "f_in": 377,
+   "frames": 77
   },
   {
    "shot": "K6",
-   "start": 14.77,
-   "end": 17.48,
-   "f_in": 443,
-   "frames": 81
+   "start": 15.12,
+   "end": 17.86,
+   "f_in": 454,
+   "frames": 82
   },
   {
    "shot": "K7",
-   "start": 17.48,
-   "end": 18.54,
-   "f_in": 524,
-   "frames": 32
+   "start": 17.86,
+   "end": 18.96,
+   "f_in": 536,
+   "frames": 33
   },
   {
    "shot": "K8",
-   "start": 18.54,
-   "end": 20.36,
-   "f_in": 556,
-   "frames": 55
+   "start": 18.96,
+   "end": 20.97,
+   "f_in": 569,
+   "frames": 60
   },
   {
    "shot": "K9",
-   "start": 20.36,
-   "end": 23.73,
-   "f_in": 611,
-   "frames": 101
+   "start": 20.97,
+   "end": 24.25,
+   "f_in": 629,
+   "frames": 99
   },
   {
    "shot": "K10",
-   "start": 23.73,
-   "end": 26.21,
-   "f_in": 712,
-   "frames": 74
+   "start": 24.25,
+   "end": 26.47,
+   "f_in": 728,
+   "frames": 66
   },
   {
    "shot": "K11",
-   "start": 26.21,
-   "end": 28.72,
-   "f_in": 786,
-   "frames": 76
-  },
-  {
-   "shot": "K12",
-   "start": 28.72,
-   "end": 31.64,
-   "f_in": 862,
-   "frames": 87
-  },
-  {
-   "shot": "K13",
-   "start": 31.64,
-   "end": 34.32,
-   "f_in": 949,
-   "frames": 81
-  },
-  {
-   "shot": "K14",
-   "start": 34.32,
-   "end": 37.16,
-   "f_in": 1030,
-   "frames": 85
-  },
-  {
-   "shot": "K15a",
-   "start": 37.16,
-   "end": 39.4,
-   "f_in": 1115,
-   "frames": 67
-  },
-  {
-   "shot": "K15b",
-   "start": 39.4,
-   "end": 41.32,
-   "f_in": 1182,
-   "frames": 58
-  },
-  {
-   "shot": "K16",
-   "start": 41.32,
-   "end": 44.27,
-   "f_in": 1240,
-   "frames": 88
-  },
-  {
-   "shot": "K17",
-   "start": 44.27,
-   "end": 46.94,
-   "f_in": 1328,
+   "start": 26.47,
+   "end": 29.15,
+   "f_in": 794,
    "frames": 80
   },
   {
+   "shot": "K12",
+   "start": 29.15,
+   "end": 32.08,
+   "f_in": 874,
+   "frames": 88
+  },
+  {
+   "shot": "K13",
+   "start": 32.08,
+   "end": 34.93,
+   "f_in": 962,
+   "frames": 86
+  },
+  {
+   "shot": "K14",
+   "start": 34.93,
+   "end": 37.64,
+   "f_in": 1048,
+   "frames": 81
+  },
+  {
+   "shot": "K15a",
+   "start": 37.64,
+   "end": 39.93,
+   "f_in": 1129,
+   "frames": 69
+  },
+  {
+   "shot": "K15b",
+   "start": 39.93,
+   "end": 41.76,
+   "f_in": 1198,
+   "frames": 55
+  },
+  {
+   "shot": "K16",
+   "start": 41.76,
+   "end": 44.59,
+   "f_in": 1253,
+   "frames": 85
+  },
+  {
+   "shot": "K17",
+   "start": 44.59,
+   "end": 47.3,
+   "f_in": 1338,
+   "frames": 81
+  },
+  {
    "shot": "K18",
-   "start": 46.94,
-   "end": 48.13,
-   "f_in": 1408,
-   "frames": 36
+   "start": 47.3,
+   "end": 48.44,
+   "f_in": 1419,
+   "frames": 34
   },
   {
    "shot": "K19",
-   "start": 48.13,
-   "end": 50.52,
-   "f_in": 1444,
-   "frames": 72
+   "start": 48.44,
+   "end": 50.86,
+   "f_in": 1453,
+   "frames": 73
   },
   {
    "shot": "K20",
-   "start": 50.52,
-   "end": 53.56,
-   "f_in": 1516,
+   "start": 50.86,
+   "end": 53.91,
+   "f_in": 1526,
    "frames": 91
   },
   {
    "shot": "K21",
-   "start": 53.56,
-   "end": 56.0,
-   "f_in": 1607,
-   "frames": 73
-  },
-  {
-   "shot": "K22",
-   "start": 56.0,
-   "end": 58.1,
-   "f_in": 1680,
+   "start": 53.91,
+   "end": 56.01,
+   "f_in": 1617,
    "frames": 63
   },
   {
+   "shot": "K22",
+   "start": 56.01,
+   "end": 57.86,
+   "f_in": 1680,
+   "frames": 56
+  },
+  {
    "shot": "K23",
-   "start": 58.1,
-   "end": 59.800000000000004,
-   "f_in": 1743,
+   "start": 57.86,
+   "end": 59.56,
+   "f_in": 1736,
    "frames": 51
   }
  ]

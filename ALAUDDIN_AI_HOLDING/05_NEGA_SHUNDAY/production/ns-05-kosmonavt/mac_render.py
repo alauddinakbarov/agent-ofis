@@ -5,7 +5,7 @@
 import subprocess, os, json, time, shutil
 try: subprocess.Popen(['caffeinate', '-ims', '-w', str(os.getpid())])  # uzun render paytida Mac uxlamasin
 except Exception as ex: print('caffeinate', ex)
-H = os.path.expanduser('~'); D = H + '/AgentOfis/holding'; W = H + '/AgentOfis/nega/ns05'
+H = os.path.expanduser('~'); D = H + '/AgentOfis/holding'; W = H + '/AgentOfis/nega/ns05a'
 BR = 'FETCH_HEAD';  # Mac klonida origin/<branch> kuzatuvchi ref yo'q
 P = 'ALAUDDIN_AI_HOLDING/05_NEGA_SHUNDAY/production/ns-05-kosmonavt/'
 B = '/Applications/Blender.app/Contents/MacOS/Blender'

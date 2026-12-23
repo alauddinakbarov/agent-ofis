@@ -7,7 +7,7 @@ python3 build_ae4.py OVERLAY_JSON OUT_JSX [BASE]
 import json, sys
 
 OV, OUT = sys.argv[1], sys.argv[2]
-BASE = sys.argv[3] if len(sys.argv) > 3 else "~/AgentOfis/nega/ns05"
+BASE = sys.argv[3] if len(sys.argv) > 3 else "~/AgentOfis/nega/ns05a"
 S = json.load(open(OV)); FPS = S["FPS"]; CL = S["colors"]
 DISSOLVE = {"K4": 5, "K6": 6, "K11": 5, "K15a": 5, "K17": 5, "K21": 5, "K23": 6}  # oldingi kadrdan ustma-ust o'tish (kadr)
 def js(x): return json.dumps(x, ensure_ascii=False)

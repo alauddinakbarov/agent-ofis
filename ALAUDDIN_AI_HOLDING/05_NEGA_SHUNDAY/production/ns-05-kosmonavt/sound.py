@@ -29,7 +29,7 @@ CUES = [
     ("whoosh_zoom", T("K21") - 0.1, -11, None), ("ui_pop", T("K22", 6), -14, None), ("reveal_ding", T("K23", 12), -11, None),
 ]
 MUSIC = "musiqa.mp3"  # kutubxona: v4/audio/musiqa_1.mp3 (eleven_music_v2_5, 60 s; 04 da ishlatilmagan)
-VO = "diktor_05.mp3"  # B varianti, egasi ma'qullagan ovoz, tezlashtirishsiz
+VO = "takeA.mp3"  # A varianti — egasi 23-dek 09:23Z tanladi, tezlashtirishsiz
 
 def ff(args):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-y"] + args, capture_output=True, text=True)

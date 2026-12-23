@@ -2,7 +2,7 @@
 # Bulut QC uchun nusxa 9 MB bo'laklarga bo'linadi (Drive ulagichi 10 MB dan katta faylni yuklamaydi); uzunlik va sha256 chop etiladi.
 # Mac klonida git push huquqi yo'q (18-dek saboq) — push qilinmaydi.
 import subprocess, os, shutil, hashlib
-H = os.path.expanduser('~'); W = H + '/AgentOfis/nega/ns05'
+H = os.path.expanduser('~'); W = H + '/AgentOfis/nega/ns05a'
 FF = next((x for x in (shutil.which('ffmpeg'), H + '/AgentOfis/tools/bin/ffmpeg', '/opt/homebrew/bin/ffmpeg', '/usr/local/bin/ffmpeg') if x and os.path.exists(x)), 'ffmpeg')
 OUT = os.environ.get('AGENT_OUT', W + '/out')
 src = W + '/out/NS05_kosmonavt.mp4'; ig = W + '/out/NS05_kosmonavt_instagram.mp4'
