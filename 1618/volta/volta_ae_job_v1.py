@@ -40,7 +40,26 @@ LB = json.load(open(WD + '/labels.json'))
 rows = []
 for L in LB['labels']:
     pts = [[round((p[0] - 1) / 25.0, 3), p[3], p[4]] for p in L['pts']]
-    rows.append([L['text'], L['side'], round((L['in'] - 1) / 25.0, 3), round((L['out'] - 1) / 25.0, 3), pts])
+    vis = [q for q in pts if (L['in'] - 1) / 25.0 <= q[0] <= (L['out'] - 1) / 25.0] or pts
+    ax = sum(q[1] for q in vis) / len(vis); ay = sum(q[2] for q in vis) / len(vis)
+    rows.append([L['text'], 'L' if ax < 540 else 'R', round((L['in'] - 1) / 25.0, 3), round((L['out'] - 1) / 25.0, 3), pts, ay, ax])
+# tomonlar muvozanati (har biri <= 7), keyin ustun ichida y bo'yicha tartib va min oraliq
+for _ in range(12):
+    nl = sum(1 for r in rows if r[1] == 'L')
+    if nl > 7: c = min((r for r in rows if r[1] == 'L'), key=lambda r: -r[6]); c[1] = 'R'
+    elif len(rows) - nl > 7: c = min((r for r in rows if r[1] == 'R'), key=lambda r: r[6]); c[1] = 'L'
+    else: break
+GAP, Y0, Y1 = 70, 330, 1560
+for sd in 'LR':
+    col = sorted([r for r in rows if r[1] == sd], key=lambda r: r[5])
+    ys = [min(max(r[5], Y0), Y1) for r in col]
+    for k in range(1, len(ys)): ys[k] = max(ys[k], ys[k - 1] + GAP)
+    over = ys[-1] - Y1 if ys else 0
+    if over > 0: ys = [y - over for y in ys]
+    for k in range(len(ys) - 2, -1, -1): ys[k] = min(ys[k], ys[k + 1] - GAP)
+    for r, y in zip(col, ys): r[5] = round(y, 1)
+for r in rows: print('label', r[0], r[1], r[5])
+rows = [r[:6] for r in rows]
 DATA = json.dumps(rows, ensure_ascii=True)
 J = r'''
 var log = new File("%(LOG)s"); log.encoding = "UTF-8"; log.open("w");
@@ -102,37 +121,34 @@ try {
   // ---- part labels ----
   for (var i=0;i<LBL.length;i++){
     var R = LBL[i]; var name = R[0], side = R[1], tin = R[2], tout = R[3], P = R[4];
-    var sgn = (side == "L") ? -1 : 1; var LEN = 120;
-    var times = [], tpos = [], lpos = [];
+    var TY = R[5]; var EX = (side == "L") ? 292 : 788; var LX = (side == "L") ? EX + 14 : EX - 14;
+    var times = [], shp = [], dpos = [];
     for (var j=0;j<P.length;j++){
       times.push(P[j][0]);
-      lpos.push([P[j][1], P[j][2]]);
-      tpos.push([P[j][1] + sgn*(LEN+16), P[j][2] + 10]);
+      var sh = new Shape(); sh.vertices = [[P[j][1], P[j][2]], [LX, TY - 11]]; sh.inTangents = [[0,0],[0,0]]; sh.outTangents = [[0,0],[0,0]]; sh.closed = false;
+      shp.push(sh); dpos.push([P[j][1], P[j][2]]);
     }
-    // leader line + dot
     var sl = c.layers.addShape(); sl.name = "LINE_" + i;
+    sl.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([0,0]);
+    sl.property("ADBE Transform Group").property("ADBE Position").setValue([0,0]);
     var cont = sl.property("ADBE Root Vectors Group");
     var g = cont.addProperty("ADBE Vector Group"); var gv = g.property("ADBE Vectors Group");
-    var pth = gv.addProperty("ADBE Vector Shape - Group"); var ls = new Shape();
-    ls.vertices = [[0,0],[sgn*LEN,0]]; ls.inTangents = [[0,0],[0,0]]; ls.outTangents = [[0,0],[0,0]]; ls.closed = false;
-    pth.property("ADBE Vector Shape").setValue(ls);
-    var st = gv.addProperty("ADBE Vector Graphic - Stroke"); st.property("ADBE Vector Stroke Color").setValue(WHITE); st.property("ADBE Vector Stroke Width").setValue(2.2);
+    var pth = gv.addProperty("ADBE Vector Shape - Group"); pth.property("ADBE Vector Shape").setValuesAtTimes(times, shp);
+    var st = gv.addProperty("ADBE Vector Graphic - Stroke"); st.property("ADBE Vector Stroke Color").setValue(ION); st.property("ADBE Vector Stroke Width").setValue(1.8);
     var tm = gv.addProperty("ADBE Vector Filter - Trim"); var te = tm.property("ADBE Vector Trim End");
-    te.setValueAtTime(tin, 0); te.setValueAtTime(tin+0.4, 100);
+    te.setValueAtTime(tin, 0); te.setValueAtTime(tin+0.45, 100);
     var g2 = cont.addProperty("ADBE Vector Group"); var gv2 = g2.property("ADBE Vectors Group");
-    var el = gv2.addProperty("ADBE Vector Shape - Ellipse"); el.property("ADBE Vector Ellipse Size").setValue([11,11]);
+    var el = gv2.addProperty("ADBE Vector Shape - Ellipse"); el.property("ADBE Vector Ellipse Size").setValue([12,12]);
+    el.property("ADBE Vector Ellipse Position").setValuesAtTimes(times, dpos);
     var fl = gv2.addProperty("ADBE Vector Graphic - Fill"); fl.property("ADBE Vector Fill Color").setValue(ION);
-    var spos = sl.property("ADBE Transform Group").property("ADBE Position"); spos.setValuesAtTimes(times, lpos);
     var sop = sl.property("ADBE Transform Group").property("ADBE Opacity");
     sop.setValueAtTime(tin, 0); sop.setValueAtTime(tin+0.15, 100); sop.setValueAtTime(tout-0.3, 100); sop.setValueAtTime(tout, 0);
-    // text
-    var t = mkText("LBL_" + i, name, 36, 10, WHITE, F2, side=="L" ? ParagraphJustification.RIGHT_JUSTIFY : ParagraphJustification.LEFT_JUSTIFY);
-    var tp = t.property("ADBE Transform Group").property("ADBE Position"); tp.setValuesAtTimes(times, tpos);
+    var t = mkText("LBL_" + i, name, 34, 20, WHITE, F2, side=="L" ? ParagraphJustification.RIGHT_JUSTIFY : ParagraphJustification.LEFT_JUSTIFY);
+    t.property("ADBE Transform Group").property("ADBE Position").setValue([EX, TY]);
     var top_ = t.property("ADBE Transform Group").property("ADBE Opacity");
     top_.setValueAtTime(tin+0.2, 0); top_.setValueAtTime(tin+0.6, 100); top_.setValueAtTime(tout-0.3, 100); top_.setValueAtTime(tout, 0);
-    // soft shadow for legibility
     var ds = t.property("ADBE Effect Parade").addProperty("ADBE Drop Shadow");
-    setp(ds, "ADBE Drop Shadow-0001", DEEP); setp(ds, "ADBE Drop Shadow-0002", 140); setp(ds, "ADBE Drop Shadow-0004", 2); setp(ds, "ADBE Drop Shadow-0005", 10);
+    setp(ds, "ADBE Drop Shadow-0001", DEEP); setp(ds, "ADBE Drop Shadow-0002", 200); setp(ds, "ADBE Drop Shadow-0004", 2); setp(ds, "ADBE Drop Shadow-0005", 14);
   }
   L("labels " + LBL.length);
   // ---- end card ----
@@ -173,6 +189,8 @@ subprocess.run([FF, '-y', '-v', 'error', '-i', MP4, '-i', AUD, '-map', '0:v', '-
 IG = OUT + '/volta_gte_v1_ig_9x16.mp4'
 subprocess.run([FF, '-y', '-v', 'error', '-i', FIN, '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-b:v', '3.4M', '-maxrate', '4.5M', '-bufsize', '8M', '-pix_fmt', 'yuv420p', '-r', '25', '-g', '50', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', IG], check=True)
 subprocess.run([FF, '-y', '-v', 'error', '-i', FIN, '-vf', 'select=not(mod(n\\,40)),scale=216:-1,tile=5x3', '-frames:v', '1', '-q:v', '3', OUT + '/volta_v1_kadrlar.jpg'], check=True)
+for ss, nm in [('9.6', 'lbl_a'), ('11.6', 'lbl_b'), ('14.5', 'lbl_c')]:
+    subprocess.run([FF, '-y', '-v', 'error', '-ss', ss, '-i', FIN, '-frames:v', '1', '-q:v', '3', '-vf', 'scale=540:-1', OUT + '/volta_v1_%s.jpg' % nm], check=True)
 for ss, nm in [('13.2', 'labels'), ('23.0', 'endcard'), ('2.6', 'hook')]:
     subprocess.run([FF, '-y', '-v', 'error', '-ss', ss, '-i', FIN, '-frames:v', '1', '-q:v', '3', '-vf', 'scale=540:-1', OUT + '/volta_v1_%s.jpg' % nm], check=True)
 os.remove(MP4)
