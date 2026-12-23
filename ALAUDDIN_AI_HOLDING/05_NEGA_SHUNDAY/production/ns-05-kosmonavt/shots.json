@@ -1,0 +1,174 @@
+{
+ "fps": 30,
+ "total_frames": 1794,
+ "shots": [
+  {
+   "shot": "K1",
+   "start": 0.0,
+   "end": 2.76,
+   "f_in": 0,
+   "frames": 83
+  },
+  {
+   "shot": "K2",
+   "start": 2.76,
+   "end": 5.96,
+   "f_in": 83,
+   "frames": 96
+  },
+  {
+   "shot": "K3",
+   "start": 5.96,
+   "end": 9.79,
+   "f_in": 179,
+   "frames": 115
+  },
+  {
+   "shot": "K4",
+   "start": 9.79,
+   "end": 12.24,
+   "f_in": 294,
+   "frames": 73
+  },
+  {
+   "shot": "K5",
+   "start": 12.24,
+   "end": 14.77,
+   "f_in": 367,
+   "frames": 76
+  },
+  {
+   "shot": "K6",
+   "start": 14.77,
+   "end": 17.48,
+   "f_in": 443,
+   "frames": 81
+  },
+  {
+   "shot": "K7",
+   "start": 17.48,
+   "end": 18.54,
+   "f_in": 524,
+   "frames": 32
+  },
+  {
+   "shot": "K8",
+   "start": 18.54,
+   "end": 20.36,
+   "f_in": 556,
+   "frames": 55
+  },
+  {
+   "shot": "K9",
+   "start": 20.36,
+   "end": 23.73,
+   "f_in": 611,
+   "frames": 101
+  },
+  {
+   "shot": "K10",
+   "start": 23.73,
+   "end": 26.21,
+   "f_in": 712,
+   "frames": 74
+  },
+  {
+   "shot": "K11",
+   "start": 26.21,
+   "end": 28.72,
+   "f_in": 786,
+   "frames": 76
+  },
+  {
+   "shot": "K12",
+   "start": 28.72,
+   "end": 31.64,
+   "f_in": 862,
+   "frames": 87
+  },
+  {
+   "shot": "K13",
+   "start": 31.64,
+   "end": 34.32,
+   "f_in": 949,
+   "frames": 81
+  },
+  {
+   "shot": "K14",
+   "start": 34.32,
+   "end": 37.16,
+   "f_in": 1030,
+   "frames": 85
+  },
+  {
+   "shot": "K15a",
+   "start": 37.16,
+   "end": 39.4,
+   "f_in": 1115,
+   "frames": 67
+  },
+  {
+   "shot": "K15b",
+   "start": 39.4,
+   "end": 41.32,
+   "f_in": 1182,
+   "frames": 58
+  },
+  {
+   "shot": "K16",
+   "start": 41.32,
+   "end": 44.27,
+   "f_in": 1240,
+   "frames": 88
+  },
+  {
+   "shot": "K17",
+   "start": 44.27,
+   "end": 46.94,
+   "f_in": 1328,
+   "frames": 80
+  },
+  {
+   "shot": "K18",
+   "start": 46.94,
+   "end": 48.13,
+   "f_in": 1408,
+   "frames": 36
+  },
+  {
+   "shot": "K19",
+   "start": 48.13,
+   "end": 50.52,
+   "f_in": 1444,
+   "frames": 72
+  },
+  {
+   "shot": "K20",
+   "start": 50.52,
+   "end": 53.56,
+   "f_in": 1516,
+   "frames": 91
+  },
+  {
+   "shot": "K21",
+   "start": 53.56,
+   "end": 56.0,
+   "f_in": 1607,
+   "frames": 73
+  },
+  {
+   "shot": "K22",
+   "start": 56.0,
+   "end": 58.1,
+   "f_in": 1680,
+   "frames": 63
+  },
+  {
+   "shot": "K23",
+   "start": 58.1,
+   "end": 59.800000000000004,
+   "f_in": 1743,
+   "frames": 51
+  }
+ ]
+}
