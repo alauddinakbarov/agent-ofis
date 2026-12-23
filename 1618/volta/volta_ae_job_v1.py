@@ -9,15 +9,24 @@ for fn in FONTS:
     if not os.path.exists(dst):
         urllib.request.urlretrieve('https://raw.githubusercontent.com/alauddinakbarov/agent-ofis/claude/project-thread-8hnlm5/media/fonts/' + fn + '.ttf', dst); newf = True
     print('font', fn, os.path.getsize(dst))
-# AE ni har doim qayta ishga tushiramiz (yangi shriftlar yuklansin); quit osilib qolsa majburan yopamiz.
-try:
-    subprocess.run(['osascript', '-e', 'tell application "Adobe After Effects 2027" to quit saving no'], capture_output=True, text=True, timeout=60)
-except subprocess.TimeoutExpired:
-    print('AE quit timeout -> pkill')
-time.sleep(5)
-r = subprocess.run(['pkill', '-f', 'Adobe After Effects 2027.app/Contents/MacOS'], capture_output=True, text=True)
-print('pkill rc', r.returncode)
-time.sleep(15)
+# AE: crash holatini tozalash, qayta ochish va javob berishini kutish (GUI faqat AEP yasaydi, render aerender CLI bilan).
+for pat in ['AdobeCrashReport', 'Adobe After Effects 2027.app/Contents/MacOS']:
+    print('pkill', pat, subprocess.run(['pkill', '-9', '-f', pat]).returncode)
+time.sleep(10)
+subprocess.run(['open', '-a', 'Adobe After Effects 2027'])
+ready = False
+for k in range(24):
+    time.sleep(10)
+    try:
+        q = subprocess.run(['osascript', '-e', 'with timeout of 15 seconds\ntell application "Adobe After Effects 2027" to DoScript "1"\nend timeout'], capture_output=True, text=True, timeout=25)
+        if q.returncode == 0: ready = True; break
+        print('wait', k, q.stderr.strip()[-120:])
+    except subprocess.TimeoutExpired:
+        print('wait', k, 'timeout')
+print('AE ready', ready)
+if not ready:
+    subprocess.run(['screencapture', '-x', os.path.abspath(os.environ.get('AGENT_OUT', '.')) + '/ae_ekran.png'])
+    raise SystemExit('AE javob bermadi (dialog/crash oynasi bo`lishi mumkin)')
 H = os.path.expanduser('~'); OUT = os.path.abspath(os.environ.get('AGENT_OUT', '.'))
 WD = H + '/AgentOfis/1618/volta'; SEQ = WD + '/frames_v1/f0001.png'
 AEP = WD + '/volta_montage_v1.aep'; MP4 = OUT + '/volta_ae_v1_silent.mp4'
@@ -135,13 +144,6 @@ try {
   txt("CTA2", "Direct\u2019ga murojaat qiling", 42, 0, ION, 540, 1380, F2, 21.7);
   txt("STUDIO", "1618 FRAMES", 24, 500, GREY, 540, 1640, FB, 21.9);
   app.project.save(new File("%(AEP)s")); L("saved aep");
-  var rq = app.project.renderQueue.items.add(c);
-  var om = rq.outputModule(1); var t = om.templates; var pick = null;
-  for (var i=0;i<t.length;i++){ if (/H\.264/.test(t[i]) && /40/.test(t[i])) { pick = t[i]; break; } }
-  if (!pick) for (var i=0;i<t.length;i++){ if (/H\.264/.test(t[i])) { pick = t[i]; break; } }
-  L("template=" + pick); if (pick) om.applyTemplate(pick);
-  om.file = new File("%(MP4)s");
-  app.project.renderQueue.render(); L("render status=" + rq.status);
   app.project.close(CloseOptions.DO_NOT_SAVE_CHANGES);
   app.endSuppressDialogs(false);
 } catch (e) { L("ERROR " + e.toString() + " line " + e.line); try { app.project.close(CloseOptions.DO_NOT_SAVE_CHANGES); } catch(x){} }
@@ -152,6 +154,16 @@ osa = 'with timeout of 3000 seconds\ntell application "Adobe After Effects 2027"
 p = subprocess.run(['osascript', '-e', osa], capture_output=True, text=True, timeout=3100)
 print('osascript', p.returncode, p.stdout[-500:], p.stderr[-800:])
 print(open(LOG).read()[-3000:] if os.path.exists(LOG) else 'NO LOG')
+if not os.path.exists(AEP) or 'saved aep' not in (open(LOG).read() if os.path.exists(LOG) else ''): raise SystemExit('AEP yo`q')
+try:
+    subprocess.run(['osascript', '-e', 'tell application "Adobe After Effects 2027" to quit saving no'], capture_output=True, timeout=60)
+except subprocess.TimeoutExpired:
+    pass
+time.sleep(5); subprocess.run(['pkill', '-9', '-f', 'Adobe After Effects 2027.app/Contents/MacOS']); time.sleep(5)
+AER = APP + '/aerender'
+t1 = time.time()
+ra = subprocess.run([AER, '-project', AEP, '-comp', 'VOLTA_GT-E_v1', '-output', MP4], capture_output=True, text=True, timeout=5400)
+print('aerender rc', ra.returncode, '%.0fs' % (time.time() - t1), ra.stdout[-800:], ra.stderr[-400:])
 if not os.path.exists(MP4): raise SystemExit('mp4 yo`q')
 AUD = WD + '/volta_mix_v1.m4a'
 subprocess.run(['curl', '-sSL', '-o', AUD, 'https://raw.githubusercontent.com/alauddinakbarov/agent-ofis/3a60de6/media/volta-mix-v1.m4a'], check=True)
