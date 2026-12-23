@@ -115,8 +115,14 @@ log.close();
 ''' % dict(LOG=LOG, WD=WD, AEP=AEP, CUTS=json.dumps(CUTS))
 open(jsx, 'w', encoding='utf-8').write(J)
 osa = 'with timeout of 1800 seconds\ntell application "Adobe After Effects 2027" to DoScript "$.evalFile(' + "'" + jsx + "'" + ')"\nend timeout'
-p = subprocess.run(['osascript', '-e', osa], capture_output=True, text=True, timeout=1900)
-print('osascript', p.returncode, p.stdout[-300:], p.stderr[-500:])
+time.sleep(20)
+for att in range(3):
+    p = subprocess.run(['osascript', '-e', osa], capture_output=True, text=True, timeout=1900)
+    print('osascript', att, p.returncode, p.stdout[-300:], p.stderr[-500:])
+    time.sleep(3)
+    if os.path.exists(LOG) and 'saved aep' in open(LOG).read(): break
+    if os.path.exists(LOG) and 'ERROR' in open(LOG).read(): break
+    time.sleep(15)
 lg = open(LOG).read() if os.path.exists(LOG) else 'NO LOG'; print(lg[-2500:])
 if 'saved aep' not in lg: raise SystemExit('AEP yo`q')
 try:
