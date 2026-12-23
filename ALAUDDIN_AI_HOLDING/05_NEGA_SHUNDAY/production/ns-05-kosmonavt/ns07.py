@@ -21,7 +21,7 @@ FR = SH[SHOT]["frames"]
 FPS = 30
 W, H = (540, 960) if MODE in ("preview", "still", "draft") else (1080, 1920)
 if MODE == "stillfull": MODE = "still"; W, H = 1080, 1920
-if MODE == "draft" and os.environ.get("NS_RES"): W, H = map(int, os.environ["NS_RES"].split("x"))
+if MODE in ("draft", "full", "still") and os.environ.get("NS_RES"): W, H = map(int, os.environ["NS_RES"].split("x"))  # masalan 2160x3840 (4K)
 U = 1.0  # 1 birlik = 1 sm
 G = 981.0  # sm/s2
 
@@ -64,7 +64,7 @@ sc.frame_start, sc.frame_end = 1, FR
 sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGB"
 sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "None"
 sc.render.use_freestyle = True; sc.render.line_thickness_mode = "ABSOLUTE"
-LT = 2.4 if W >= 1000 else 1.3
+LT = 2.4 * W / 1080.0 if W >= 1000 else 1.3  # chiziq qalinligi o'lchamga mos (4K da 4,8 px)
 
 def T(sec):  # soniya -> kadr
     return 1 + sec * FPS
