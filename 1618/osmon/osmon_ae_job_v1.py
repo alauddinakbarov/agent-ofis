@@ -117,8 +117,8 @@ log.close();
 ''' % dict(LOG=LOG, WD=WD, AEP=AEP, CUTS=json.dumps(CUTS))
 open(jsx, 'w', encoding='utf-8').write(J)
 osa = 'with timeout of 1800 seconds\ntell application "Adobe After Effects 2027" to DoScript "$.evalFile(' + "'" + jsx + "'" + ')"\nend timeout'
-time.sleep(20)
-for att in range(3):
+time.sleep(45)
+for att in range(5):
     p = subprocess.run(['osascript', '-e', osa], capture_output=True, text=True, timeout=1900)
     print('osascript', att, p.returncode, p.stdout[-300:], p.stderr[-500:])
     time.sleep(3)
