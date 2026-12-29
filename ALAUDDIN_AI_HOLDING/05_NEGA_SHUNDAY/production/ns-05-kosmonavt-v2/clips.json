@@ -1,0 +1,184 @@
+{
+ "_izoh": "AI kadrlar: start = boshlang'ich rasm (Higgsfield job id), dur = video uzunligi (s), prompt = harakat/kamera. Video: seedance_2_6 omni_reference, 9:16, 1080p, ovozsiz. url/job keyin to'ldiriladi.",
+ "hero": "59bfae3f-baa0-4cfe-8c06-037d64556989",
+ "clips": {
+  "A1": {
+   "start": "59bfae3f-baa0-4cfe-8c06-037d64556989",
+   "dur": 5,
+   "prompt": "Realistic microgravity motion inside the space station: the woman astronaut floats slowly toward the camera, her hair drifting weightlessly, the pen beside her hand slowly spinning in the air, her arms relaxed. Slow smooth dolly-in. Keep her face, clothes and the station interior exactly as in the start image. No text."
+  },
+  "A2": {
+   "start": "832443d5-f254-4888-89f0-6d036eeebe96",
+   "dur": 4,
+   "prompt": "In the clinic, the doctor's hand slowly lowers the white headpiece of the stadiometer until it gently touches the top of her head; she stands still and blinks, a slight calm smile. Static camera with a very slow push-in. Keep her identity exactly as in the start image. No text."
+  },
+  "A3": {
+   "start": "8530cdbd-8a95-4ff0-9755-c028be5d4fb4",
+   "dur": 4,
+   "prompt": "Inside the space station, the crewmate holds the flat ruler level on top of her head and pulls the yellow tape measure straight down beside her body to read it; her hair floats gently in microgravity and she smiles slightly. The camera slowly pushes in. Keep her identity exactly as in the start image. No text."
+  },
+  "A5": {
+   "start": "2610f820-0b2a-421a-8e43-f1acf31a85cf",
+   "dur": 6,
+   "prompt": "On Earth, the woman walks forward along the sunny sidewalk carrying the heavy backpack, her steps feel the weight, leaves move in a light breeze, her shadow moves with her. High-angle camera slowly cranes down and follows her. Keep her identity exactly as in the start image. No text."
+  },
+  "A7": {
+   "start": "8bc85b88-e6fe-46f5-9cf9-e3a7b955b81e",
+   "dur": 4,
+   "prompt": "Smooth timelapse in the office: sunlight moves across the room from afternoon to sunset, shadows lengthen and turn deep orange, while she gradually slouches lower and more tired in her chair, rubbing her lower back. Static camera. Keep her identity exactly as in the start image. No text."
+  },
+  "A8": {
+   "start": "19511410-8128-4c9a-9fc4-f15f323eda6e",
+   "dur": 4,
+   "prompt": "At night she sleeps calmly on her back, her chest slowly rising and falling with breathing, soft blue moonlight across the bed. Very slow push-in from directly above. Keep her identity exactly as in the start image. No text."
+  },
+  "A9": {
+   "start": "aae07cf1-c9b6-44d6-a0dd-2315203ec804",
+   "dur": 4,
+   "prompt": "The International Space Station glides slowly forward in orbit above the Earth, clouds drift below, sunlight glints on the solar arrays, the station keeps its exact real shape. Camera slowly follows alongside. Realistic, smooth, no text."
+  },
+  "A10": {
+   "start": "1917ad88-6c5b-4c8d-a4f6-cf8145789fb1",
+   "dur": 4,
+   "prompt": "She floats completely weightless in the middle of the module, not touching anything, slowly drifting and rotating a few degrees, arms floating forward, knees bent, hair floating, eyes closed, totally relaxed. The camera slowly orbits around her. Keep her identity exactly as in the start image. No text."
+  },
+  "M13": {
+   "start": "29dcbb59-e796-457a-8cc6-1f0c7b3edd56",
+   "end": "cde7ee7a-9f7a-4e7a-8f0e-a103fee15163",
+   "dur": 6,
+   "prompt": "The anatomical spine model slowly and smoothly straightens: its S-shaped curves gently flatten and the column lengthens slightly upward. Every bone keeps its shape, the discs keep their thickness. Static camera, same paper background and lighting, nothing else moves. No text."
+  },
+  "A12": {
+   "start": "862775c2-cc81-4618-a431-cc76e86a04e2",
+   "dur": 4,
+   "prompt": "The MRI table slowly slides her into the scanner bore, the ring light glows softly. Slow push-in. Keep her identity exactly as in the start image. No text."
+  },
+  "A14": {
+   "start": "2d384e69-9d84-4f86-9cfa-bceac3be7887",
+   "dur": 5,
+   "prompt": "The Earth rotates slowly, clouds move across oceans and continents, the Moon hangs still in the distance against black space. Very slow push-in. Realistic, majestic, no text."
+  },
+  "A15": {
+   "start": "4d1c1ea2-64a8-4c73-b6fe-6561235d8fcb",
+   "dur": 4,
+   "prompt": "The capsule descends slowly under the large round parachute, which sways gently, toward the snowy steppe at sunrise, the helicopter flies in the distance. Camera slowly tilts down following the capsule. Realistic, no text."
+  },
+  "A16": {
+   "start": "2a6eead2-be0f-4113-a077-7c1945caef54",
+   "dur": 6,
+   "prompt": "Slow majestic crane-up over the still lunar surface with footprints toward the Earth hanging above the horizon in the black sky, long black shadows, no dust moving. Realistic, no text."
+  }
+ },
+ "stills": {
+  "S6": {
+   "img": "5aab3254-3ca1-470e-958a-d156f1837a9b",
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "pan": [
+    0,
+    -20
+   ],
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3MVGfnOP00cFghc1qVCanLAaTcJ/hf_20261229_072904_5aab3254-3ca1-470e-958a-d156f1837a9b.png"
+  },
+  "S7": {
+   "img": "a397f2e8-30b3-4ed5-a408-beb69b10d9dc",
+   "zoom": [
+    1.04,
+    1.12
+   ],
+   "pan": [
+    0,
+    0
+   ],
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3MVGfnOP00cFghc1qVCanLAaTcJ/hf_20261229_072902_a397f2e8-30b3-4ed5-a408-beb69b10d9dc.png"
+  },
+  "S8": {
+   "img": "29dcbb59-e796-457a-8cc6-1f0c7b3edd56",
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "pan": [
+    0,
+    0
+   ],
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3MVGfnOP00cFghc1qVCanLAaTcJ/hf_20261229_072902_29dcbb59-e796-457a-8cc6-1f0c7b3edd56.png"
+  },
+  "S15": {
+   "img": "c0c0bd23-e4c3-4099-8ece-11a99f1f88ab",
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "pan": [
+    0,
+    0
+   ],
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3MVGfnOP00cFghc1qVCanLAaTcJ/hf_20261229_072905_c0c0bd23-e4c3-4099-8ece-11a99f1f88ab.png"
+  }
+ },
+ "use": {
+  "A1": [
+   "A1",
+   0.0
+  ],
+  "A2": [
+   "A2",
+   0.2
+  ],
+  "A3": [
+   "A3",
+   0.1
+  ],
+  "A5": [
+   "A5",
+   0.0
+  ],
+  "A7": [
+   "A7",
+   0.2
+  ],
+  "A8": [
+   "A8",
+   0.8
+  ],
+  "A9": [
+   "A9",
+   0.1
+  ],
+  "A10": [
+   "A10",
+   0.5
+  ],
+  "M13": [
+   "M13",
+   0.3
+  ],
+  "A12": [
+   "A12",
+   1.0
+  ],
+  "A5b": [
+   "A5",
+   3.1
+  ],
+  "A14": [
+   "A14",
+   0.4
+  ],
+  "A1b": [
+   "A1",
+   2.95
+  ],
+  "A15": [
+   "A15",
+   0.5
+  ],
+  "A16": [
+   "A16",
+   1.0
+  ]
+ }
+}

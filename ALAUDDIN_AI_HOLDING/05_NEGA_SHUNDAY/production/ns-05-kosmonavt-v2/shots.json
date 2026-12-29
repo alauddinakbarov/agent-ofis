@@ -1,0 +1,153 @@
+{
+ "fps": 30,
+ "total_frames": 1809,
+ "shots": [
+  {
+   "shot": "A1",
+   "start": 0.0,
+   "end": 2.92,
+   "f_in": 0,
+   "frames": 88
+  },
+  {
+   "shot": "A2",
+   "start": 2.92,
+   "end": 6.52,
+   "f_in": 88,
+   "frames": 108
+  },
+  {
+   "shot": "A3",
+   "start": 6.52,
+   "end": 10.24,
+   "f_in": 196,
+   "frames": 111
+  },
+  {
+   "shot": "K4",
+   "start": 10.24,
+   "end": 12.68,
+   "f_in": 307,
+   "frames": 73
+  },
+  {
+   "shot": "A5",
+   "start": 12.68,
+   "end": 15.4,
+   "f_in": 380,
+   "frames": 82
+  },
+  {
+   "shot": "S6",
+   "start": 15.4,
+   "end": 18.24,
+   "f_in": 462,
+   "frames": 85
+  },
+  {
+   "shot": "S7",
+   "start": 18.24,
+   "end": 19.36,
+   "f_in": 547,
+   "frames": 34
+  },
+  {
+   "shot": "S8",
+   "start": 19.36,
+   "end": 21.25,
+   "f_in": 581,
+   "frames": 57
+  },
+  {
+   "shot": "A7",
+   "start": 21.25,
+   "end": 24.88,
+   "f_in": 638,
+   "frames": 108
+  },
+  {
+   "shot": "A8",
+   "start": 24.88,
+   "end": 26.96,
+   "f_in": 746,
+   "frames": 63
+  },
+  {
+   "shot": "A9",
+   "start": 26.96,
+   "end": 30.72,
+   "f_in": 809,
+   "frames": 113
+  },
+  {
+   "shot": "A10",
+   "start": 30.72,
+   "end": 32.72,
+   "f_in": 922,
+   "frames": 60
+  },
+  {
+   "shot": "M13",
+   "start": 32.72,
+   "end": 38.21,
+   "f_in": 982,
+   "frames": 164
+  },
+  {
+   "shot": "A12",
+   "start": 38.21,
+   "end": 39.96,
+   "f_in": 1146,
+   "frames": 53
+  },
+  {
+   "shot": "S15",
+   "start": 39.96,
+   "end": 42.4,
+   "f_in": 1199,
+   "frames": 73
+  },
+  {
+   "shot": "A5b",
+   "start": 42.4,
+   "end": 45.08,
+   "f_in": 1272,
+   "frames": 80
+  },
+  {
+   "shot": "A14",
+   "start": 45.08,
+   "end": 49.32,
+   "f_in": 1352,
+   "frames": 128
+  },
+  {
+   "shot": "A1b",
+   "start": 49.32,
+   "end": 51.32,
+   "f_in": 1480,
+   "frames": 60
+  },
+  {
+   "shot": "A15",
+   "start": 51.32,
+   "end": 54.44,
+   "f_in": 1540,
+   "frames": 93
+  },
+  {
+   "shot": "A16",
+   "start": 54.44,
+   "end": 59.3,
+   "f_in": 1633,
+   "frames": 146
+  },
+  {
+   "shot": "LOGO",
+   "start": 59.3,
+   "end": 60.3,
+   "f_in": 1779,
+   "frames": 30
+  }
+ ]
+}
